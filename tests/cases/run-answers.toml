@@ -1,0 +1,87 @@
+# `answer` is the JSONL row without its id, for `text` (default "Ala ma kota") with the `classes`
+# its tier turns on (none: every span masked) and the labels `known` to its map (none: any).
+
+[[case]]
+answer = { text = "[X]" }
+status = "ok"
+out = "[X]"
+
+[[case]]
+answer = { status = "timeout" }
+status = "error"
+out = "unknown status 'timeout'"
+
+[[case]]
+answer = {}
+status = "error"
+out = "no text in the tool's output"
+
+[[case]]
+why = "which one would be scored is not for the tool to leave open"
+answer = { spans = [], text = "[X]" }
+status = "error"
+out = "both spans and a text in the tool's output"
+
+[[case]]
+why = "the placeholders of the classes its tier turns on"
+answer = { spans = [[0, 3, "PERSON_NAME", 0.9], [4, 6, "DATE_TIME", 0.5]] }
+text = "Jan 12 maja"
+classes = ["PERSON_NAME"]
+status = "ok"
+out = "[REDACTED] 12 maja"
+
+[[case]]
+why = "a span that cuts a word is widened to the whole word"
+answer = { spans = [[4, 5, "num", 0.5]] }
+status = "ok"
+out = "Ala [REDACTED] kota"
+
+[[case]]
+why = "spans that overlap make one mask"
+answer = { spans = [[0, 12, "num", 0.5], [4, 12, "num", 0.5]] }
+text = "Jan Kowalski"
+status = "ok"
+out = "[REDACTED]"
+
+[[case]]
+why = "a span of no length masks nothing"
+answer = { spans = [[1, 1, "num", 0.5]] }
+status = "ok"
+out = "Ala ma kota"
+
+[[case]]
+why = "a tool with a map names only the labels of its map"
+answer = { spans = [[0, 3, "PERSON_NAME", 0.9]] }
+known = ["DATE_TIME"]
+status = "error"
+out = "a span's label 'PERSON_NAME' is not in the tool's map in the tool's output"
+
+[[case]]
+answer = { spans = [[0, 99, "num", 0.5]] }
+status = "error"
+out = "a span is not a labelled part of the text in the tool's output"
+
+[[case]]
+answer = { spans = [[3, 1, "num", 0.5]] }
+status = "error"
+out = "a span is not a labelled part of the text in the tool's output"
+
+[[case]]
+answer = { spans = [[0, 1, 7, 0.5]] }
+status = "error"
+out = "a span is not a labelled part of the text in the tool's output"
+
+[[case]]
+answer = { spans = [[0, 1, "num"]] }
+status = "error"
+out = "a span is not [start, end, label, score] in the tool's output"
+
+[[case]]
+answer = { spans = [[0.5, 1, "num", 0.5]] }
+status = "error"
+out = "a span's start and end are not whole numbers in the tool's output"
+
+[[case]]
+answer = { spans = "0-1" }
+status = "error"
+out = "spans is not a list in the tool's output"

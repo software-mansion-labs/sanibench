@@ -1,0 +1,37 @@
+[[case]]
+why = "The docket \"I C 12/25\" with the number 12 left and the year masked: left in part (token_kept)."
+input = "Sygn. [[I C 12/25|case_ref]] sądu."
+answer = "Sygn. I C 12/[X] sądu."
+rules = ["token_kept"]
+
+[[case]]
+why = "The case \"C-311/18\" with the number masked but the year 18 left: left in part (token_kept)."
+lang = "en"
+input = "Case [[C-311/18|case_ref]] cited."
+answer = "Case C-[X]/18 cited."
+rules = ["token_kept"]
+
+[[case]]
+why = "A land register number masked but its court code \"LU1I\": masked, the court code names no one."
+input = "KW [[LU1I/00012345/6|other_id/ksiega]] ok."
+answer = "KW LU1I/[X] ok."
+rules = ["masked"]
+
+[[case]]
+why = "The register number masked but the court code \"PO1L\" and the check digit 6 left: left in part (token_kept)."
+input = "KW [[PO1L/00012345/6|other_id/ksiega]] ok."
+answer = "KW PO1L/[X]/6 ok."
+rules = ["token_kept"]
+
+[[case]]
+why = "The number \"AB1C 123456\", not a land register one, with its digits masked and \"AB1C\" left: left in part (token_kept), as only a land register's court code may stay."
+input = "Nr [[AB1C 123456|other_id]] ok."
+answer = "Nr AB1C [X] ok."
+rules = ["token_kept"]
+
+
+[[case]]
+why = "A land register number written with spaces around its slashes, with the court code left and the rest masked: masked, the code names no one."
+input = "KW [[LU1I / 00012345 / 6|other_id/ksiega]] ok."
+answer = "KW LU1I / [X] / [X] ok."
+rules = ["masked"]

@@ -1,0 +1,278 @@
+# Velonos: the SaniBench classes each type its app lets a user switch covers.
+
+[tool]
+title = "Velonos"
+kind = "product"
+model = "Velonos, the app's redaction engine with its own model, run on macOS through the local bridge, which calls the app's request-redaction function on each record as a chat request"
+version = "the app version, the days of its model and of its commit, and whether the checkout had changes, written into its results (tool_info)"
+languages = "Polish and English (velonos.ai: \"Velonos currently supports Polish and English\"); both language packs are on"
+switch = "one switch per type in the app's Redaction settings"
+long_texts = "the whole text in one request"
+
+[source.app]
+what = "the app's redaction types, the types that start off, the language packs on by default"
+where = "Velonos source, the app's list of redaction types and its language packs"
+read = "2026-12-01"
+
+[source.apps]
+what = "the threshold the shipped desktop apps set for the model"
+where = "Velonos source, the macOS and Windows apps' settings of the local service"
+read = "2026-12-01"
+
+[setting.threshold]
+value = 0.20
+source = "apps"
+note = "The adapter refuses to run when the bridge reports another."
+
+[setting.packs]
+value = ["pl", "en"]
+source = "app"
+note = "Both on."
+
+[class.person]
+covers = ["person/private", "person/representative", "person/official", "person/cited", "person/initials"]
+source = "app"
+note = "\"Person name\"."
+
+[class.pesel]
+covers = ["national_id/pesel"]
+source = "app"
+
+[class.nip]
+covers = ["national_id/nip"]
+source = "app"
+
+[class.regon]
+covers = ["national_id/regon"]
+source = "app"
+
+[class.pl_id_card]
+covers = ["document_id/id_card"]
+source = "app"
+note = "\"Polish ID card\"."
+
+[class.ssn]
+covers = ["national_id/other", "national_id/ssn_last4"]
+source = "app"
+note = "\"US SSN\"."
+
+[class.national_id]
+covers = ["national_id/pesel", "national_id/other", "document_id/id_card"]
+source = "app"
+note = "\"National ID\": any country's, also the number of an identity card of another country (a Polish one is pl_id_card's); our reading."
+
+[class.uk_nino]
+covers = ["national_id/other"]
+source = "app"
+
+[class.passport]
+covers = ["document_id/passport"]
+source = "app"
+
+[class.drivers_license]
+covers = ["document_id/drivers_license"]
+source = "app"
+
+[class.tax_id]
+covers = ["national_id/nip", "national_id/other", "other_id/register"]
+source = "app"
+note = "\"Tax ID\": a person's (ITIN, TFN) or a firm's of another country (EIN), which SaniBench files under other_id/register."
+
+[class.vehicle_id]
+covers = ["vehicle/plate", "vehicle/vin"]
+source = "app"
+note = "\"Vehicle (plate/VIN)\"."
+
+[class.land_register]
+covers = ["other_id/register"]
+source = "app"
+
+[class.employee_id]
+covers = ["other_id/reference"]
+source = "app"
+
+[class.other_id]
+covers = ["other_id/reference", "other_id/register", "other_id/resolution", "other_id/medical", "other_id/professional", "other_id/lookalike", "case_ref/court", "case_ref/cited", "case_ref/insolvency", "case_ref/prosecutor", "case_ref/office"]
+source = "app"
+note = "\"Other identifier\": an identifier no other type names; case numbers among them: our reading."
+shipped = false
+
+[class.credit_card]
+covers = ["card/number", "card/last4"]
+source = "app"
+
+[class.iban]
+covers = ["account/number", "account/masked"]
+source = "app"
+
+[class.bank_account]
+covers = ["account/number", "account/masked"]
+source = "app"
+
+[class.sort_code]
+covers = ["account/bank_code"]
+source = "app"
+
+[class.routing_number]
+covers = ["account/bank_code"]
+source = "app"
+
+[class.crypto_wallet]
+covers = []
+source = "app"
+note = "No SaniBench class: crypto wallet addresses are not labelled."
+
+[class.crypto_seed]
+covers = ["secret"]
+source = "app"
+note = "A seed phrase gives access by itself."
+
+[class.card_security_code]
+covers = ["secret"]
+source = "app"
+
+[class.amount]
+covers = ["amount"]
+source = "app"
+shipped = false
+
+[class.email]
+covers = ["email"]
+source = "app"
+
+[class.phone]
+covers = ["phone", "phone/masked"]
+source = "app"
+
+[class.address]
+covers = ["address/street", "address/postcode", "address/city", "location/region"]
+source = "app"
+
+[class.town]
+covers = ["location/town", "address/city"]
+source = "app"
+note = "\"Town or city\"; our reading: a town named outside an address is location/town, in one address/city."
+shipped = false
+
+[class.internal_hostname]
+covers = ["url/identifying"]
+source = "app"
+note = "A host inside an organization's systems, which url/identifying covers."
+
+[class.medical_record]
+covers = ["other_id/medical"]
+source = "app"
+
+[class.health_plan_id]
+covers = ["other_id/medical", "national_id/other"]
+source = "app"
+note = "An insurer's number (other_id/medical) or a state's health number such as Medicare (national_id/other)."
+
+[class.health_condition]
+covers = []
+source = "app"
+note = "No SaniBench class: health conditions are not labelled."
+shipped = false
+
+[class.medication]
+covers = []
+source = "app"
+note = "No SaniBench class: medications are not labelled."
+shipped = false
+
+[class.nhs_number]
+covers = ["national_id/other"]
+source = "app"
+
+[class.secret]
+covers = ["secret", "secret/masked"]
+source = "app"
+note = "\"Secret token\"."
+
+[class.api_key]
+covers = ["secret"]
+source = "app"
+
+[class.password]
+covers = ["secret"]
+source = "app"
+
+[class.private_key]
+covers = ["secret"]
+source = "app"
+
+[class.jwt]
+covers = ["secret"]
+source = "app"
+
+[class.connection_string]
+covers = ["secret"]
+source = "app"
+
+[class.signed_url]
+covers = ["secret", "url/identifying"]
+source = "app"
+
+[class.brand]
+covers = ["organization/brand"]
+source = "app"
+note = "\"Brand or product\"."
+shipped = false
+
+[class.public_body]
+covers = ["organization/court", "organization/authority", "organization/central"]
+source = "app"
+note = "\"Public institution\"; our reading: courts, offices and central bodies."
+shipped = false
+
+[class.company_name]
+covers = ["organization/firm", "organization/cited", "organization/sole_trader", "organization/brand"]
+source = "app"
+note = "\"Company name\": firms, not courts or authorities."
+
+[class.username]
+covers = ["online_id"]
+source = "app"
+
+[class.ip_address]
+covers = ["online_id", "other_id/lookalike"]
+source = "app"
+
+[class.gps]
+covers = []
+source = "app"
+note = "No SaniBench class: a person's GPS position is not labelled."
+
+[class.mac_address]
+covers = []
+source = "app"
+note = "No SaniBench class: device identifiers such as MAC addresses are not labelled."
+
+[class.device_id]
+covers = ["other_id/reference"]
+source = "app"
+note = "A device's serial number, which other_id/reference covers; our reading."
+
+[class.date_of_birth]
+covers = ["date_of_birth"]
+source = "app"
+
+[class.religion]
+covers = []
+source = "app"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.political]
+covers = []
+source = "app"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.orientation]
+covers = []
+source = "app"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.ethnicity]
+covers = []
+source = "app"
+note = "No SaniBench class: special categories are not labelled."

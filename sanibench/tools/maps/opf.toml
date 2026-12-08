@@ -1,0 +1,87 @@
+# OpenAI Privacy Filter: the SaniBench classes (sanibench/dataset/classes.toml) each category covers.
+
+[tool]
+title = "OpenAI Privacy Filter"
+kind = "model"
+model = "OpenAI Privacy Filter (OPF): the checkpoint openai/privacy-filter through its package opf"
+version = "opf at commit f7f00ca7fb869683eb732c010299d901457f19c3; checkpoint openai/privacy-filter, original/, Hugging Face revision 7ffa9a043d54d1be65afb281eddf0ffbe629385b, model.safetensors sha256 9c262cbe68a0c8a50590a648ef8341a2b7d3be1fa11dfb79893fe0b03ce57b5c"
+languages = "\"Primarily English; selected multilingual robustness evaluation reported\""
+switch = "none at runtime; a category is switched off by leaving its spans out of the result"
+long_texts = "the whole text in one call: the context window is set to 128,000 tokens (the checkpoint's default_n_ctx, the vendor's on cuda); on the CPU the package would set 4,096 and cut a longer text into windows without overlap"
+
+[source.readme]
+what = "the package's README: the 8 span categories, Viterbi decoding, the static label policy, the operating-point parameters"
+where = "https://github.com/openai/privacy-filter/blob/f7f00ca7fb869683eb732c010299d901457f19c3/README.md"
+read = "2026-11-14"
+
+[source.labels]
+what = "the category version the checkpoint uses (v2) and its classes"
+where = "opf/_common/label_space.py at f7f00ca; original/config.json of the checkpoint (num_labels 33)"
+read = "2026-12-01"
+
+[source.api]
+what = "OPF()'s defaults: decode_mode viterbi, output_mode typed, device cuda, context_window_length None (4,096 on cpu, the checkpoint's default_n_ctx otherwise); the result's detected_spans with their labels; the six Viterbi transition biases, all 0"
+where = "opf/_api.py, opf/_core/runtime.py (_resolve_n_ctx) and opf/_core/decoding.py at f7f00ca; original/config.json and original/viterbi_calibration.json of the checkpoint"
+read = "2026-12-01"
+
+[source.card]
+what = "the model card of 22.4.2026: section 6.1 Label Taxonomy, what each category holds; 2.3.2 Operating-Point Calibration"
+where = "https://cdn.openai.com/pdf/c66281ed-b638-456a-8ce1-97e9f5264a90/OpenAI-Privacy-Filter-Model-Card.pdf"
+read = "2026-11-14"
+
+[source.ours]
+what = "SaniBench's choices where the vendor gives none"
+where = "external_tools/openai_privacy_filter/sanitize.py"
+read = "2026-12-01"
+
+[setting.decode]
+value = "viterbi"
+source = "api"
+note = "The six transition biases (transition_bias_background_stay, _background_to_start, _inside_to_continue, _inside_to_end, _end_to_background, _end_to_start; opf/_core/decoding.py) are all 0, as in the checkpoint's viterbi_calibration.json."
+
+[setting.context_window]
+value = 128000
+source = "ours"
+note = "The checkpoint's default_n_ctx, the vendor's value on cuda; on the CPU the package sets 4,096 and cuts a longer text into windows without overlap. Ours, so that no text is cut."
+
+[setting.device]
+value = "cpu"
+source = "ours"
+note = "The vendor's default is cuda; ours, for every model: a rerun gives the same answers."
+
+[class.private_person]
+covers = ["person/private", "person/representative", "person/official", "person/cited", "person/initials", "online_id"]
+source = "readme"
+note = "The card's 6.1: \"The name of a private person, including usernames and handles that identify a specific person.\""
+
+[class.private_address]
+covers = ["address/street", "address/postcode", "address/city", "location/region"]
+source = "readme"
+note = "The card's 6.1: \"A specific location or address associated with a private person.\""
+
+[class.private_email]
+covers = ["email"]
+source = "readme"
+
+[class.private_phone]
+covers = ["phone", "phone/masked"]
+source = "readme"
+
+[class.private_url]
+covers = ["url/identifying", "url", "online_id"]
+source = "readme"
+note = "The card's 6.1: \"A web URL or IP address that is meant for a private audience or identifies a private person.\""
+
+[class.private_date]
+covers = ["date_of_birth", "date/personal"]
+source = "readme"
+note = "The card's 6.1: \"The date of birth, birth year, or other datetime that identifies a private person.\" OPF has no class for dates of birth alone."
+
+[class.account_number]
+covers = ["account/number", "account/masked", "card/number", "card/last4"]
+source = "readme"
+note = "The card's 6.1: \"A credit card number, bank account number, or other account identifier.\""
+
+[class.secret]
+covers = ["secret", "secret/masked"]
+source = "readme"

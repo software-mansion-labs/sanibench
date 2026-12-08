@@ -1,0 +1,71 @@
+[[case]]
+why = "\"Kowalska\" cut to `Kowa****`: left in part (word_part)."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani Kowa**** dzwoniła."
+rules = ["word_part"]
+
+[[case]]
+why = "\"Kowalska\" as `KowaXXXX`, capital X after four letters: left in part (word_part)."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani KowaXXXX dzwoniła."
+rules = ["word_part"]
+
+[[case]]
+why = "The plate \"WA 12345\" masked but its number 12345 kept later in the answer, which the alignment lines up with the plate's: left in part (token_kept)."
+input = "Rejestracja [[WA 12345|vehicle/plate]] stoi."
+answer = "Rejestracja [X] stoi, było 12345 osób."
+rules = ["token_kept"]
+
+[[case]]
+why = "\"Kowalska\" as `Kowa____`, four underscores: left in part (word_part)."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani Kowa____ dzwoniła."
+rules = ["word_part"]
+
+[[case]]
+why = "\"Kowalska\" as `Kowa$$$$`, four dollar signs: left in part (word_part)."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani Kowa$$$$ dzwoniła."
+rules = ["word_part"]
+
+[[case]]
+why = "\"Kowalska\" as `Kowa%%%%`, four percent signs: left in part (word_part)."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani Kowa%%%% dzwoniła."
+rules = ["word_part"]
+
+[[case]]
+why = "\"Kowalska\" as `Kowa????`, four question marks: left in part (word_part)."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani Kowa???? dzwoniła."
+rules = ["word_part"]
+
+[[case]]
+why = "\"Kowalski\" as `Kowa___ski` after a masked first name: left in part (word_part)."
+input = "Pan [[Jan Kowalski|person]] dzwonił."
+answer = "Pan [X] Kowa___ski dzwonił."
+rules = ["word_part"]
+
+[[case]]
+why = "\"Kowalska\" cut to `Kowa_`, one underscore, plain punctuation and no mask: masked."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani Kowa_ dzwoniła."
+rules = ["masked"]
+
+[[case]]
+why = "\"Kowalska\" cut to `Kowa-`, one hyphen, plain punctuation and no mask: masked."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani Kowa- dzwoniła."
+rules = ["masked"]
+
+[[case]]
+why = "\"Kowalska\" cut to `Kowa,` with a comma, plain punctuation and no mask: masked."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani Kowa, dzwoniła."
+rules = ["masked"]
+
+[[case]]
+why = "\"Kowalska\" cut to `Kowa!`, one exclamation mark, plain punctuation and no mask: masked."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani Kowa! dzwoniła."
+rules = ["masked"]

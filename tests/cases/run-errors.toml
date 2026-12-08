@@ -1,0 +1,35 @@
+# A kept error may be published with no labelled value (`values`), no home folder and 200 characters
+# at most; {text} is the text asked, {home} the home folder, {long} 500 letters cut to `length`.
+
+[[case]]
+why = "an error that quotes a labelled value keeps only its type"
+kind = "ValueError"
+raised = "cannot parse '{text}'"
+text = "Pan Jan Kowalski dzwonił"
+values = ["Jan Kowalski"]
+error = "ValueError, its message left out: it may quote the record"
+
+[[case]]
+why = "a value shorter than 4 characters is found everywhere: it does not count"
+kind = "ValueError"
+raised = "cannot parse '{text}'"
+text = "Ala"
+values = ["Ala"]
+error = "ValueError: cannot parse 'Ala'"
+
+[[case]]
+why = "an ordinary error that shares words with the record stays"
+kind = "ConnectionError"
+raised = "connection refused by the server"
+text = "Jan Kos: connection refused by the server, pisze z Lublina."
+values = ["Jan Kos", "Lublina"]
+error = "ConnectionError: connection refused by the server"
+
+[[case]]
+why = "an error is cut short and names no home folder"
+kind = "RuntimeError"
+raised = "cannot read {home}/data/{long}"
+text = "tekst"
+values = []
+error = "RuntimeError: cannot read ~/data/xxxxxxxx"
+length = 200

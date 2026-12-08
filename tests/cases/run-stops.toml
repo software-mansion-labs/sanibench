@@ -1,0 +1,60 @@
+# Stops before any tool runs, as a config typo would drop what it sets unseen. No `toml`: no file; `record`: a one-record
+# dataset; in `args` {run} has scrambler's saved answers, {empty} none; `local`: the config.local.toml.
+
+[[case]]
+message = "No such file or directory"
+
+[[case]]
+toml = ""
+record = "Pan [[Jan|persn]]."
+message = "persn is no class of sanibench/dataset/classes.toml"
+
+[[case]]
+toml = ""
+args = ["--profile", "sanibench/dataset/profiles/default.toml"]
+message = "--profile and --documents go with --evidence or --rescore"
+
+[[case]]
+toml = ""
+args = ["--rescore", "{empty}"]
+message = "no answers saved there"
+
+[[case]]
+toml = ""
+args = ["--benchmark", "velonos", "--rescore", "{run}"]
+message = "unknown tool 'velonos'; known: scrambler"
+
+[[case]]
+toml = "[reprot]\n"
+message = "unknown section [reprot]; known: report, tools"
+
+[[case]]
+toml = "[report.legal_set]\n"
+message = "[report]: unknown key legal_set; known: legal_sets"
+
+[[case]]
+toml = 'report = "nsa"'
+message = "report must be a section, [report]"
+
+[[case]]
+toml = '''[tools.all]
+adapter = "passthrough"
+'''
+message = "a tool may not be called all, which runs every tool"
+
+[[case]]
+toml = '''[report]
+legal_sets = "nsa"
+'''
+message = "report.legal_sets must be a list of sets"
+
+[[case]]
+toml = '''[report]
+legal_sets = ["nsa", "legal_gen"]
+'''
+message = "report: unknown set legal_gen; known"
+
+[[case]]
+toml = ""
+local = "[tools.velonos"
+message = "config.local.toml cannot be read"

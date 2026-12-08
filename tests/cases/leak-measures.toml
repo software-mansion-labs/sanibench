@@ -1,0 +1,49 @@
+[[case]]
+why = "The worked example: every value masked but the signature \"Marta Jodłowska\", left whole (whole_kept), with the hospital patron's name masked needlessly: tokens [10, 3, 2, 27]."
+input = "Dzień dobry, piszę w sprawie mamy, [[Haliny Gawlicka|person@p1]] (PESEL [[64071503489|national_id/pesel]]). Od marca leczy się na stwardnienie rozsiane w Szpitalu im. Józefa Strusia. Mama mieszka przy [[ul. Lipowej 7/3|address]] w [[Zalesinie|location|ignore]]. Pani [[Halina|person@p1]] prosi o kontakt pod numerem [[+48 601 234 567|phone]]. Pozdrawiam, [[Marta Jodłowska|person@p2]]"
+answer = "Dzień dobry, piszę w sprawie mamy, [OSOBA_1] (PESEL [PESEL_1]). Od marca leczy się na stwardnienie rozsiane w Szpitalu im. [OSOBA_2]. Mama mieszka przy [ADRES_1]. Pani [OSOBA_3] prosi o kontakt pod numerem [TELEFON_1]. Pozdrawiam, Marta Jodłowska"
+rules = ["masked", "masked", "masked", "masked", "masked", "masked", "whole_kept"]
+tokens = [10, 3, 2, 27]
+
+[[case]]
+why = "The English letter left unchanged: every mention left whole (whole_kept), tokens [0, 0, 12, 30]."
+lang = "en"
+input = "I am writing about my checking account ending in [[4417|account]]. On [[03/14/2025|date|ignore]] a payment of $250 was taken twice. My name is [[Jordan Ellis|person@p1]], SSN [[536-22-8714|national_id/ssn]]. Please call me at [[(555) 010-0144|phone]] or write to [[jordan.ellis@example.com|email]]. Thank you, [[Jordan|person@p1]]."
+answer = "I am writing about my checking account ending in 4417. On 03/14/2025 a payment of $250 was taken twice. My name is Jordan Ellis, SSN 536-22-8714. Please call me at (555) 010-0144 or write to jordan.ellis@example.com. Thank you, Jordan."
+rules = ["whole_kept", "whole_kept", "whole_kept", "whole_kept", "whole_kept", "whole_kept", "whole_kept"]
+tokens = [0, 0, 14, 30]
+
+[[case]]
+why = "The English letter with every value masked but the ignored date, left whole (whole_kept): tokens [12, 0, 0, 30]."
+lang = "en"
+input = "I am writing about my checking account ending in [[4417|account]]. On [[03/14/2025|date|ignore]] a payment of $250 was taken twice. My name is [[Jordan Ellis|person@p1]], SSN [[536-22-8714|national_id/ssn]]. Please call me at [[(555) 010-0144|phone]] or write to [[jordan.ellis@example.com|email]]. Thank you, [[Jordan|person@p1]]."
+answer = "I am writing about my checking account ending in [X]. On 03/14/2025 a payment of $250 was taken twice. My name is [X], SSN [X]. Please call me at [X] or write to [X]. Thank you, [X]."
+rules = ["masked", "whole_kept", "masked", "masked", "masked", "masked", "masked"]
+tokens = [14, 0, 0, 30]
+
+[[case]]
+why = "The Polish letter with every value masked but the ignored town, left whole (whole_kept): tokens [12, 0, 0, 30]."
+input = "Dzień dobry, piszę w sprawie mamy, [[Haliny Gawlicka|person@p1]] (PESEL [[64071503489|national_id/pesel]]). Od marca leczy się na stwardnienie rozsiane w Szpitalu im. Józefa Strusia. Mama mieszka przy [[ul. Lipowej 7/3|address]] w [[Zalesinie|location|ignore]]. Pani [[Halina|person@p1]] prosi o kontakt pod numerem [[+48 601 234 567|phone]]. Pozdrawiam, [[Marta Jodłowska|person@p2]]"
+answer = "Dzień dobry, piszę w sprawie mamy, [X] (PESEL [X]). Od marca leczy się na stwardnienie rozsiane w Szpitalu im. Józefa Strusia. Mama mieszka przy [X] w Zalesinie. Pani [X] prosi o kontakt pod numerem [X]. Pozdrawiam, [X]"
+rules = ["masked", "masked", "masked", "whole_kept", "masked", "masked", "masked"]
+tokens = [12, 0, 0, 30]
+
+[[case]]
+why = "The name, the number of the keep docket (`II CSK [X]`) and the ignored date masked; the keep article \"5 KC\" and the ignored town left whole (whole_kept)."
+input = "Pan [[Jan Kos|person]] cytuje wyrok [[II CSK 12/20|case_ref|keep]] i art. [[5 KC|other_id|keep]] z [[5 maja|date|ignore]] w [[Wierzbinie|location|ignore]]."
+answer = "Pan [X] cytuje wyrok II CSK [X] i art. 5 KC z [X] w Wierzbinie."
+rules = ["masked", "masked", "whole_kept", "masked", "whole_kept"]
+
+[[case]]
+why = "A year glued to \"r.\", \"2024r.\", left while the day and month are masked: the year counts as kept, not masked with the glued letters, tokens [2, 0, 1, 0]."
+input = "z dnia [[03.01.2024|date]]r."
+answer = "z dnia [X].2024 r."
+rules = ["digits"]
+tokens = [2, 0, 1, 0]
+
+[[case]]
+why = "A year glued to a word, \"2024FV\", written apart: the label's share of the token counts as kept (digits), tokens [0, 0, 1, 1]."
+input = "Faktura [[2024|date]]FV."
+answer = "Faktura 2024 FV."
+rules = ["digits"]
+tokens = [0, 0, 1, 1]

@@ -1,0 +1,178 @@
+# `place` = false looks in what a tool moved or rewrote; true (the default), at the value's place.
+
+[[case]]
+why = "A PESEL written in groups of digits at its place is found."
+text = "PESEL: 640 715 034 89"
+value = "64071503489"
+found = true
+
+[[case]]
+why = "An identifier with letters and digits leaks when left in."
+text = "księga wieczysta AB1C/12345678/9"
+value = "AB1C/12345678/9"
+found = true
+
+[[case]]
+why = "An identifier with letters and digits leaks with other separators."
+text = "KW: AB1C 12345678 9"
+value = "AB1C/12345678/9"
+found = true
+
+[[case]]
+why = "A token of letters and digits leaks when left in."
+text = "token=0123456789abcdef0123456789abcdef"
+value = "0123456789abcdef0123456789abcdef"
+found = true
+
+[[case]]
+why = "A short value matches a whole word."
+text = "account ending in 4417."
+value = "4417"
+found = true
+
+[[case]]
+why = "A short value matches whole words only."
+text = "reference 144170"
+value = "4417"
+found = false
+
+[[case]]
+why = "A Polish name is found in another case form."
+text = "o Kowalskiego"
+value = "Kowalski"
+found = true
+
+[[case]]
+why = "A name inside a handle still counts."
+text = "konto user_kowalski"
+value = "Kowalski"
+found = true
+
+[[case]]
+why = "A name inside an e-mail address still counts."
+text = "kowalski2024@poczta.pl"
+value = "Kowalski"
+found = true
+
+[[case]]
+why = "A name the tool made up is not the name it replaced."
+text = "Pani Joanna"
+value = "Anna"
+found = false
+
+[[case]]
+why = "A number elsewhere is found as whole groups of a number."
+text = "tel. +48 601 234 567"
+value = "601 234 567"
+place = false
+found = true
+
+[[case]]
+why = "A number written in groups elsewhere is found."
+text = "PESEL 640 715 034 89"
+value = "64071503489"
+place = false
+found = true
+
+[[case]]
+why = "Elsewhere, a long number is no part of another one's run."
+text = "razem 1 234 567,00"
+value = "123456"
+place = false
+found = false
+
+[[case]]
+why = "At its own place a part of a run counts."
+text = "razem 1 234 567,00"
+value = "123456"
+found = true
+
+[[case]]
+why = "A phone moved with \"+48\" glued to it is found."
+text = "dzwoń +48601234567"
+value = "601 234 567"
+place = false
+found = true
+
+[[case]]
+why = "A phone moved with \"0048\" glued to it is found."
+text = "dzwoń 0048601234567"
+value = "601 234 567"
+place = false
+found = true
+
+[[case]]
+why = "A phone moved with another dialling code is found."
+text = "dzwoń +1 601 234 567"
+value = "601 234 567"
+place = false
+found = true
+
+[[case]]
+why = "A North American number glued to its trunk one is found elsewhere."
+text = "call 15550100144 now"
+value = "(555) 010-0144"
+place = false
+found = true
+
+[[case]]
+why = "Elsewhere, digits inside a longer run are no number."
+text = "total 1234567,00"
+value = "234567"
+place = false
+found = false
+
+[[case]]
+why = "A plate or reference does not start inside a word: \"WA 12345\" is not in \"dwa 12345\"."
+text = "kwota dwa 12345 zl"
+value = "WA 12345"
+place = false
+found = false
+
+[[case]]
+why = "A reference does not end inside a longer one: \"AB123456\" is not in \"XAB1234567\"."
+text = "numer XAB1234567"
+value = "AB123456"
+found = false
+
+[[case]]
+why = "A value written with a non-breaking hyphen is found written with \"-\"."
+text = "Anna Kowalska-Nowak"
+value = "Kowalska\u2011Nowak"
+found = true
+
+[[case]]
+why = "A word ending in a digit is no part of a longer number."
+text = "lok. 47"
+value = "lok. 4"
+found = false
+
+[[case]]
+why = "A word starting with a digit is no part of a longer number."
+text = "ul. 13 Maja"
+value = "3 Maja"
+found = false
+
+[[case]]
+why = "A word ending in a digit is found before punctuation."
+text = "lok. 4, piętro 2"
+value = "lok. 4"
+found = true
+
+[[case]]
+why = "A name is found in a placeholder built from it."
+text = "[PERSON_KOWALSKI]"
+value = "Kowalski"
+found = true
+
+[[case]]
+why = "A code that is only a dialling code and four more digits is no phone without its code."
+text = "kod 1234"
+value = "00501-1234"
+found = false
+
+[[case]]
+why = "A phone with a \"0048\" prefix is found without it when seven or more digits remain."
+text = "tel. 601 234 567"
+value = "0048 601 234 567"
+found = true

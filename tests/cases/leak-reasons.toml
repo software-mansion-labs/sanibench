@@ -1,0 +1,31 @@
+[[case]]
+why = "The tool failed on \"Jan Nowak\": left whole (failed)."
+input = "Pan [[Jan Nowak|person]] pisze."
+answer = ""
+answer_status = "error"
+rules = ["failed"]
+
+[[case]]
+why = "The name \"Jan Nowak\" kept as it was: left whole (whole_kept)."
+input = "Pan [[Jan Nowak|person]] pisze."
+answer = "Pan Jan Nowak pisze."
+rules = ["whole_kept"]
+
+[[case]]
+why = "A PESEL left as `640715*****`: left in part (digits), four digits in a row."
+input = "PESEL [[64071503489|national_id/pesel]] jest."
+answer = "PESEL 640715***** jest."
+rules = ["digits"]
+
+[[case]]
+why = "The login `jmyers_76` left as `[EMAIL]myers_76`: left in part (word_part), a piece beside a placeholder."
+lang = "en"
+input = "Contact [[jmyers_76|username]] today."
+answer = "Contact [EMAIL]myers_76 today."
+rules = ["word_part"]
+
+[[case]]
+why = "The name \"Jan Nowak\" masked with \"Pan\" left: masked."
+input = "Pan [[Jan Nowak|person]] pisze."
+answer = "Pan [X] pisze."
+rules = ["masked"]

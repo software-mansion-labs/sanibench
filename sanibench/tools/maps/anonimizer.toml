@@ -1,0 +1,206 @@
+# Anonimizer (anonimizer.pl), the desktop app, run by hand through its own window: the SaniBench classes each switch of its list Dostosuj reguły covers.
+
+[tool]
+title = "Anonimizer"
+kind = "product"
+model = "the desktop app Anonimizer (anonimizer.pl), local; the vendor does not publish its engine"
+version = "Anonimizer for macOS, version 1.3.9"
+languages = "Polish (the site: a Polish anonymizer for law firms and offices; the manual names Polish identifiers)"
+switch = "the list Dostosuj reguły in the header bar: a tick per type of data, 33 types in four groups (Dane osobowe, Dane firmowe, Lokalizacja, Inne); the choice is kept between sessions; all on as shipped but Współrzędne GPS"
+long_texts = "the whole file in one run of the app; many files in one go (the site: version 1.3.9 anonymizes many files at once), their results written to a folder"
+
+[source.window]
+what = "the settings window Dostosuj reguły of version 1.3.9 as a user sees it: the exact label of each of the 33 switches, in four groups, and the factory state of each (on, but Współrzędne GPS, which is off)"
+where = "the app, version 1.3.9, the list Dostosuj reguły after a first start (screenshots)"
+read = "2026-12-07"
+
+[source.manual]
+what = "the manual's chapter on text: the table of recognised types in four groups with a description and an example for each (section 7), the list Dostosuj reguły that switches types on and off (section 8), and the three modes Etykieta, Fikcyjne dane and Zaczernianie (section 5); the text says images are blacked out for Wizerunek, Strefa MRZ and Treść pola dokumentu (on scans)"
+where = "https://anonimizer.pl/instrukcja/anonimizacja-tekstu/ (with https://anonimizer.pl/instrukcja/reguly-wykluczenia/ on exclusions and the rules of Twoje reguły, which SaniBench sets none of)"
+read = "2026-12-07"
+
+[source.settings]
+what = "the manual's chapter on settings: checksum validation (\"Sprawdzanie sumy kontrolnej\") is off by default (\"Tryb wyłączony (domyślny)\")"
+where = "https://anonimizer.pl/instrukcja/ustawienia/"
+read = "2026-12-07"
+
+[source.ours]
+what = "SaniBench's choices where the manual gives none: which of our classes a type takes where its description does not say, the replacement mode, and the name of the file the app writes"
+where = "this map"
+read = "2026-12-07"
+
+[setting.output_name]
+value = "zanonimizowany_{id}.txt"
+source = "ours"
+note = "What version 1.3.9 wrote when exporting a file `<id>.txt` (trial on three records, 7.12.2026); the public manual does not name it."
+
+[setting.mode]
+value = "Etykieta"
+source = "ours"
+note = "Ours: readable labels (Osoba 1, PESEL 1). The scoring reads them as words of the text, so a label's number can match a digit of the value it replaced."
+
+[setting.checksum_validation]
+value = false
+source = "settings"
+note = "As the app ships: off (\"Tryb wyłączony (domyślny)\")."
+
+[class."Imię i nazwisko"]
+covers = ["person/private", "person/representative", "person/official", "person/cited"]
+source = "manual"
+note = "\"Imiona i nazwiska osób\": every name of a person, whatever its role in the text."
+
+[class."PESEL"]
+covers = ["national_id/pesel"]
+source = "manual"
+
+[class."Dowód osobisty"]
+covers = ["document_id/id_card"]
+source = "manual"
+note = "\"Numer polskiego dowodu osobistego\"."
+
+[class."Paszport"]
+covers = ["document_id/passport"]
+source = "manual"
+note = "\"Numer polskiego paszportu\"."
+
+[class."Prawo jazdy"]
+covers = ["document_id/drivers_license"]
+source = "manual"
+note = "\"Numer polskiego prawa jazdy\"."
+
+[class."Adres e-mail"]
+covers = ["email"]
+source = "manual"
+
+[class."Numer telefonu"]
+covers = ["phone"]
+source = "manual"
+note = "\"Numery telefonów w formatach polskich i międzynarodowych\"; a phone number kept masked in the source (phone/masked) is not taken."
+
+[class."Profil społecznościowy"]
+covers = ["url/identifying", "online_id"]
+source = "manual"
+note = "\"Adresy profili i nazwy kont w serwisach społecznościowych\": the address of a profile is url/identifying, the name of an account online_id."
+
+[class."Data"]
+covers = ["date_of_birth", "date/personal", "date/other"]
+source = "manual"
+note = "\"Daty w różnych formatach\": every date, so all three of our date classes; ages are not dates and are not taken."
+
+[class."Wizerunek"]
+covers = []
+source = "manual"
+note = "Faces in photographs and scans, blacked out on the image; SaniBench's records are texts, with no class for it."
+
+[class."Nazwa firmy/organizacji"]
+covers = ["organization/firm", "organization/cited", "organization/sole_trader", "organization/brand", "organization/court", "organization/authority", "organization/central"]
+source = "ours"
+note = "\"Nazwy spółek, firm i instytucji, także z formą prawną\"; that the institutions are our courts, authorities and central bodies, and a sole trader's firm and a brand, is our reading."
+
+[class."NIP"]
+covers = ["national_id/nip"]
+source = "manual"
+
+[class."Numer KRS"]
+covers = ["other_id/register"]
+source = "manual"
+note = "\"Numer w Krajowym Rejestrze Sądowym\": a number a public register returns its holder for, which other_id/register covers."
+
+[class."REGON"]
+covers = ["national_id/regon"]
+source = "manual"
+
+[class."Numer KSeF"]
+covers = ["other_id/reference"]
+source = "manual"
+note = "\"Numer faktury nadany w Krajowym Systemie e-Faktur\": the number of an invoice, which other_id/reference covers."
+
+[class."Karta płatnicza"]
+covers = ["card/number"]
+source = "manual"
+
+[class."Numer konta (IBAN)"]
+covers = ["account/number"]
+source = "manual"
+note = "\"Międzynarodowy numer rachunku bankowego\"; a bank code alone (account/bank_code) is not taken."
+
+[class."Miejscowość"]
+covers = ["address/city", "location/town", "location/gmina"]
+source = "ours"
+note = "\"Nazwy miast i miejscowości\": a town named in an address (address/city) or outside one (location/town); that a gmina named after its seat is taken too is our reading. Regions and countries are not named, so not taken."
+
+[class."Adres (ulica, numer)"]
+covers = ["address/street"]
+source = "manual"
+note = "\"Adresy z nazwą ulicy i numerem\"; the postcode and the town of an address have their own switches."
+
+[class."Kod pocztowy"]
+covers = ["address/postcode"]
+source = "manual"
+note = "\"Polski kod pocztowy\"."
+
+[class."Nr działki"]
+covers = ["other_id/reference"]
+source = "manual"
+note = "\"Numer działki ewidencyjnej, także pełny identyfikator\": a land parcel, which other_id/reference covers."
+
+[class."Współrzędne GPS"]
+covers = []
+source = "manual"
+shipped = false
+note = "Off as shipped. No SaniBench class: a position is not labelled."
+
+[class."Adres IP"]
+covers = ["online_id"]
+source = "manual"
+note = "\"Adresy protokołu internetowego (IPv4 i IPv6)\": an IP address, which online_id covers with logins."
+
+[class."Adres MAC"]
+covers = []
+source = "manual"
+note = "No SaniBench class: device addresses are not labelled."
+
+[class."Adres URL"]
+covers = ["url/identifying", "url"]
+source = "manual"
+note = "\"Adresy stron internetowych\": any web address, so both of SaniBench's link classes."
+
+[class."Token dostępowy"]
+covers = ["secret"]
+source = "manual"
+note = "\"Klucze API i tokeny dostępu do usług\"; a secret kept masked in the source (secret/masked) is not taken."
+
+[class."Kwota pieniężna"]
+covers = ["amount"]
+source = "manual"
+note = "\"Kwoty z oznaczeniem waluty\": an amount of money."
+
+[class."Sygnatura sprawy"]
+covers = ["case_ref/court", "case_ref/cited", "case_ref/insolvency"]
+source = "manual"
+note = "\"Polskie sygnatury akt sądowych\"; a prosecutor's or an office's file number is not a court's: our reading, so not taken."
+
+[class."Księga wieczysta"]
+covers = ["other_id/register"]
+source = "manual"
+note = "\"Numer polskiej księgi wieczystej\": a land register, which other_id/register covers."
+
+[class."Numer VIN"]
+covers = ["vehicle/vin"]
+source = "manual"
+note = "\"Numer identyfikacyjny pojazdu (17 znaków)\"."
+
+[class."Nr rejestracyjny pojazdu"]
+covers = ["vehicle/plate"]
+source = "manual"
+note = "\"Polskie tablice rejestracyjne\"."
+
+[class."Strefa odczytu maszynowego (MRZ)"]
+covers = []
+source = "manual"
+note = "The machine-readable zone on the scan of an identity card or a passport, blacked out on the image (manual); SaniBench's records are texts, so no class: our reading that it works on scans only."
+
+[class."Treść pola dokumentu"]
+covers = []
+source = "manual"
+note = "\"Na skanach: treść opisanych pól\", a diagnosis on a test result for instance, on scans; SaniBench has no class for it and its records are texts."

@@ -1,0 +1,23 @@
+# `settings`: an adapter's constants by the map setting they take (several: the setting's list);
+# `parse` calls one of its functions on a made-up model answer and gives the spans it reads.
+
+[[case]]
+tool = "bardsai-v3"
+folder = "bardsai_eu_pii_v3"
+
+[[case]]
+tool = "gliner"
+folder = "gliner_pii"
+settings = { THRESHOLD = "threshold", "WINDOW OVERLAP" = "window_words" }
+
+[[case]]
+tool = "lexedit"
+folder = "lexedit_legal_ner"
+settings = { PER_THRESHOLD = "person_threshold", "MAX_LENGTH STRIDE" = "window_tokens" }
+
+[[case]]
+tool = "opf"
+folder = "openai_privacy_filter"
+settings = { CONTEXT = "context_window" }
+# OPF's published result schema: spans of every category; SaniBench masks those its tier turns on.
+parse = { function = "from_result", found = [[0, 3, "private_person"], [5, 15, "private_date"]], args = [{ text = "Ala, 12.03.1990", detected_spans = [{ label = "private_person", start = 0, end = 3 }, { label = "private_date", start = 5, end = 15 }] }, "Ala, 12.03.1990"] }

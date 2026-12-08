@@ -1,0 +1,5 @@
+[[case]]
+why = "The kind words of \"Prezydent Miasta Radom\" masked but the city \"Radom\" left: left in part (token_kept)."
+input = "Decyzję wydał [[Prezydent Miasta Radom|organization/authority]]."
+answer = "Decyzję wydał [X] [X] Radom."
+rules = ["token_kept"]

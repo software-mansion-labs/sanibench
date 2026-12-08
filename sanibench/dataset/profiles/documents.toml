@@ -1,0 +1,19 @@
+[poland]
+title = "Poland"
+country = ["pl"]
+exclude_sets = ["multileg"]
+
+[usa]
+title = "USA"
+country = ["en-us"]
+exclude_sets = ["multileg"]
+
+[polish-legal]
+title = "Polish legal"
+country = ["pl"]
+sets = ["legal-gen", "nsa"]
+
+[uk]
+title = "UK"
+country = ["en-gb"]
+exclude_sets = ["multileg"]

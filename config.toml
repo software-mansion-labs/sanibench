@@ -1,0 +1,56 @@
+# The sets of legal documents, which the site shows apart.
+[report]
+legal_sets = ["legal-gen", "nsa"]
+
+# A tool's settings come from its map (`map`) and tier (docs/TOOLS.md), never from this file.
+
+# Each tool gets its `<tool>-default` and `<tool>-<preset>` sections from its map and the presets (docs/CONFIGURATION.md).
+# `every_class`: the tool's program answers with the spans of every class it finds, so those sections are rescores of its answers.
+
+# The Velonos checkout comes from VELONOS_REPO and VELONOS_BRIDGE or config.local.toml.
+[tools.velonos]
+tier = "task"
+
+# Presidio's own default files, a spaCy model, labels mapped for Polish.
+[tools.presidio]
+tier = "task"
+
+# External tools run in their own environments (external_tools/README.md).
+[tools.opf]
+tier = "task"
+every_class = true
+venv = ".venvs/opf"
+command = ["{python}", "external_tools/openai_privacy_filter/sanitize.py", "--classes", "{classes}", "{input}", "{output}"]
+
+[tools.gliner]
+tier = "task"
+venv = ".venvs/gliner"
+command = ["{python}", "external_tools/gliner_pii/sanitize.py", "--classes", "{classes}", "{input}", "{output}"]
+
+# bards.ai's v3 release, through its repository's decoder.
+[tools.bardsai-v3]
+tier = "task"
+every_class = true
+venv = ".venvs/bardsai-v3"
+command = ["{python}", "external_tools/bardsai_eu_pii_v3/sanitize.py", "--classes", "{classes}", "{input}", "{output}"]
+
+[tools.lexedit]
+tier = "task"
+every_class = true
+venv = ".venvs/lexedit"
+command = ["{python}", "external_tools/lexedit_legal_ner/sanitize.py", "--classes", "{classes}", "{input}", "{output}"]
+
+# Parawan's engine (the package anonimizator, built from source), rule-based and local; Node and .venvs/parawan.
+[tools.parawan]
+tier = "task"
+command = ["node", "external_tools/parawan/sanitize.mjs", "--classes", "{classes}", "{input}", "{output}"]
+
+# Run by hand in their own app windows, each section's switches set as its map gives them; the app's answers are read
+# from the section's folder in config.local.toml (docs/CONFIGURATION.md).
+[tools.anonimizer]
+tier = "task"
+adapter = "folder"
+
+[tools.beznazwisk]
+tier = "task"
+adapter = "folder"

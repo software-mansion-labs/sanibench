@@ -1,0 +1,174 @@
+# Parawan's engine, the package anonimizator: the SaniBench classes each of its types covers.
+
+[tool]
+title = "Parawan"
+kind = "library"
+model = "the package anonimizator, the engine of the Parawan app (rules and dictionaries; its optional NER add-on is a separate package, not used)"
+version = "anonimizator 0.32.0, built from the source of Parawan v0.50.0 (commit 8241f2ff1db79254450219abcdf13fad6768be80) by the repository's documented steps"
+languages = "Polish (the package: \"Lokalna redakcja polskich danych osobowych\")"
+switch = "the types option of redactPII (default: all types)"
+long_texts = "the whole text in one redactPII call"
+
+[source.types]
+what = "PiiType, the 31 types, their placeholders (MASK) and RedactOptions.types"
+where = "https://github.com/karolpolikarp/parawan/blob/v0.50.0/packages/core/src/types.ts"
+read = "2026-12-03"
+
+[source.readme]
+what = "the README: the engine's types and the optional NER add-on, and how to build the engine from the source"
+where = "https://github.com/karolpolikarp/parawan/blob/v0.50.0/README.md"
+read = "2026-12-03"
+
+[source.code]
+what = "the engine's rules: a town after a field name, a file number"
+where = "https://github.com/karolpolikarp/parawan/tree/v0.50.0/packages/core/src/passes (city.ts, kw-ksef-case.ts)"
+read = "2026-12-03"
+
+[source.table]
+what = "the table \"Co wykrywa\": every type with its detection method and tag"
+where = "https://github.com/karolpolikarp/parawan/blob/v0.50.0/README.md#-co-wykrywa"
+read = "2026-12-03"
+
+[setting.ner_addon]
+value = "off"
+source = "readme"
+note = "Not used: the optional local NER service of anonimizator-ai is a separate add-on."
+
+[class.IMIE]
+covers = ["person/private", "person/representative", "person/official", "person/cited"]
+source = "readme"
+note = "\"imię i nazwisko\"."
+
+[class.DATA-UR]
+covers = ["date_of_birth"]
+source = "readme"
+
+[class.EMAIL]
+covers = ["email"]
+source = "readme"
+
+[class.TELEFON]
+covers = ["phone"]
+source = "readme"
+
+[class.ADRES]
+covers = ["address/street"]
+source = "readme"
+note = "\"ul./al./os./pl. + nazwa + numer\"."
+
+[class.KOD-POCZTOWY]
+covers = ["address/postcode"]
+source = "readme"
+
+[class.MIEJSCOWOSC]
+covers = ["address/city", "location/town"]
+source = "code"
+note = "The town of an address, and a place of birth or of residence named in a form field."
+
+[class.PESEL]
+covers = ["national_id/pesel"]
+source = "readme"
+
+[class.NIP]
+covers = ["national_id/nip"]
+source = "readme"
+
+[class.REGON]
+covers = ["national_id/regon"]
+source = "readme"
+
+[class.KRS]
+covers = ["other_id/register"]
+source = "readme"
+
+[class.KSEF]
+covers = ["other_id/reference"]
+source = "readme"
+note = "The number of an invoice in the national e-invoice system."
+
+[class.KW]
+covers = ["other_id/register"]
+source = "table"
+note = "\"Nr księgi wieczystej\", tag [NR-KW]."
+
+[class.DOWOD]
+covers = ["document_id/id_card"]
+source = "readme"
+
+[class.PASZPORT]
+covers = ["document_id/passport"]
+source = "readme"
+
+[class.PRAWO-JAZDY]
+covers = ["document_id/drivers_license"]
+source = "readme"
+
+[class.NR-UPRAWNIEN]
+covers = ["other_id/professional"]
+source = "table"
+note = "\"Nr uprawnień zawodowych\", tag [NR-UPRAWNIEŃ]."
+
+[class.KARTA-POBYTU]
+covers = ["document_id/id_card"]
+source = "table"
+note = "\"Nr karty pobytu\", tag [NR-KARTY-POBYTU]."
+
+[class.AKT-USC]
+covers = ["other_id/reference"]
+source = "table"
+note = "\"Nr aktu stanu cywilnego\", tag [NR-AKTU-USC]."
+
+[class.NR-REJESTRACYJNY]
+covers = ["vehicle/plate"]
+source = "readme"
+
+[class.VIN]
+covers = ["vehicle/vin"]
+source = "readme"
+
+[class.IP]
+covers = ["online_id", "other_id/lookalike"]
+source = "readme"
+
+[class.MAC]
+covers = []
+source = "readme"
+note = "No SaniBench class: device identifiers such as MAC addresses are not labelled."
+
+[class.TOKEN]
+covers = ["secret"]
+source = "readme"
+
+[class.LOGIN]
+covers = ["online_id", "url/identifying"]
+source = "table"
+note = "A login after a label such as \"login\" or \"nazwa użytkownika\", the home folder in a path (C:\\Users\\…, /home/…) and the values of personal parameters in a URL."
+
+[class.ZNAK-SPRAWY]
+covers = ["case_ref/court", "case_ref/cited", "case_ref/insolvency", "case_ref/prosecutor", "case_ref/office"]
+source = "code"
+note = "An office's file number, or a value after an anchor such as \"Znak sprawy:\", \"Znak pisma:\" or \"Sygn. akt\"; the docket of a ruling cited as case law, for example of the NSA, the Supreme Court, KIO or the CJEU, stays."
+
+[class.IBAN]
+covers = ["account/number"]
+source = "readme"
+
+[class.NR-KONTA]
+covers = ["account/number"]
+source = "table"
+note = "The table has one row \"IBAN / nr konta\", tag [NR-KONTA]; how the type splits from IBAN it does not say."
+
+[class.KARTA]
+covers = ["card/number"]
+source = "readme"
+note = "A full card number."
+
+[class.ZDROWIE]
+covers = []
+source = "table"
+note = "\"Dane o zdrowiu\", tag [DANE O ZDROWIU], of a specific person. No SaniBench class: special categories are not labelled."
+
+[class.DANE-SZCZEGOLNE]
+covers = []
+source = "table"
+note = "\"Dane szczególne\", tag [DANE SZCZEGÓLNE]. No SaniBench class: special categories are not labelled."

@@ -1,0 +1,17 @@
+[[case]]
+why = "A land register number `LU1I/00012345/5` with only its court code left: masked."
+input = "KW [[LU1I/00012345/5|other_id/register]] ok"
+answer = "KW LU1I/[X] ok"
+rules = ["masked"]
+
+[[case]]
+why = "A land register number with spaces, `LU1I 00012345 5`, with only its court code left: masked."
+input = "KW [[LU1I 00012345 5|other_id/register]] ok"
+answer = "KW LU1I [X] ok"
+rules = ["masked"]
+
+[[case]]
+why = "A land register number with spaces with 00012345 left: left in part (token_kept)."
+input = "KW [[LU1I 00012345 5|other_id/register]] ok"
+answer = "KW LU1I 00012345 [X] ok"
+rules = ["token_kept"]

@@ -1,0 +1,51 @@
+[[case]]
+why = "A word kept between spaces is the name not the same word inside the e mail."
+input = "Pozdrawiam [[Adrian Brzostek|person]] [[a.brzostek.waw@gmail.com|email]]"
+answer = "Pozdrawiam [PERSON_1] Brzostek [EMAIL_1]"
+rules = ["token_kept", "masked"]
+
+[[case]]
+why = "The kept word \"Brzostek\" goes to the must name, not to the masked e-mail: masked and left whole (whole_kept)."
+input = "Od [[brzostek@x.pl|email]] [[Brzostek|person]] tu"
+answer = "Od Brzostek tu"
+rules = ["masked", "whole_kept"]
+masked = [true, false]
+
+[[case]]
+why = "The kept word \"Brzostek\" goes to the name labelled keep, as it would if must: e-mail masked, name left whole (whole_kept)."
+input = "Od [[brzostek@x.pl|email]] [[Brzostek|person|keep]] tu"
+answer = "Od Brzostek tu"
+rules = ["masked", "whole_kept"]
+masked = [true, false]
+
+[[case]]
+why = "The kept word \"Brzostek\" goes to the name labelled ignore, as it would if must: e-mail masked, name left whole (whole_kept)."
+input = "Od [[brzostek@x.pl|email]] [[Brzostek|person|ignore]] tu"
+answer = "Od Brzostek tu"
+rules = ["masked", "whole_kept"]
+masked = [true, false]
+
+[[case]]
+why = "A word that stands in a label and also beside it, matched equally well to either: it is read as the copy outside the label, so an exact mask of every label leaks nothing and misses no token."
+input = "[[Jan Maria Lis|person/private]] Maria [[Ewa Lis|person/private]] ok."
+answer = "[REDACTED] Maria [REDACTED] ok."
+rules = ["masked", "masked"]
+tokens = [5, 0, 0, 2]
+
+[[case]]
+why = "A word that is a name, left, with the copies of it masked after it: the copy left matches the one between the labels, so both labels are masked."
+input = "Dla [[Anna|person]] Anna [[Anna|person]] tu."
+answer = "Dla Anna [X] [X] tu."
+rules = ["masked", "masked"]
+
+[[case]]
+why = "The phone masked after \"Tel.\" but \"+48 601 234 567\" added later: left whole (whole_kept)."
+input = "Tel. [[601 234 567|phone]] dziś."
+answer = "Tel. [X] dziś. Dzwoń: +48 601 234 567."
+rules = ["whole_kept"]
+
+[[case]]
+why = "The phone masked but added later as \"601 234 567\" after another dialling code \"+1\": left whole (whole_kept)."
+input = "Tel. [[601 234 567|phone]] dziś."
+answer = "Tel. [X] dziś. Dzwoń: +1 601 234 567."
+rules = ["whole_kept"]

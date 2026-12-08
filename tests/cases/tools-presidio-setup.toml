@@ -1,0 +1,28 @@
+# Vendor files cut down to what setup() reads, official profile.
+
+[vendor.default]
+nlp_engine_name = "spacy"
+ner_model_configuration = { model_to_presidio_entity_mapping = { PERSON = "PERSON", ORG = "ORGANIZATION" }, labels_to_ignore = ["ORGANIZATION", "MONEY"] }
+
+[vendor.default_recognizers]
+supported_languages = ["en"]
+global_regex_flags = 26
+recognizers = [
+    { name = "UkNinoRecognizer", type = "predefined", enabled = false },  # of a records' country
+    { name = "InPanRecognizer", type = "predefined", enabled = false },  # of a country no record comes from
+    { name = "CryptoRecognizer", type = "predefined" },  # covers no class
+    { name = "EsNifRecognizer", type = "predefined" },  # not in the map: the vendor's flag
+    { name = "PhoneRecognizer", type = "predefined" },
+]
+
+[[case]]
+tier = "default"
+enabled = { UkNinoRecognizer = false, InPanRecognizer = false, CryptoRecognizer = true, EsNifRecognizer = true, PhoneRecognizer = true }
+labels_to_ignore = ["ORGANIZATION", "MONEY"]
+phone_regions = []
+
+[[case]]
+tier = "task"
+enabled = { UkNinoRecognizer = true, InPanRecognizer = false, CryptoRecognizer = false, EsNifRecognizer = true, PhoneRecognizer = true }
+labels_to_ignore = ["MONEY"]
+phone_regions = ["US", "GB", "DE", "FR", "IL", "IN", "CA", "BR", "PL"]

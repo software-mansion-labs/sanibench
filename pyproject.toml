@@ -1,0 +1,36 @@
+[project]
+name = "sanibench"
+dynamic = ["version"]
+description = "Benchmark of sensitive-data sanitization for LLM traffic (Polish + English)"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+presidio = ["presidio-analyzer>=2.2", "spacy>=3.7"]
+# ruff is pinned to one minor: its formatting changes between minors
+dev = ["pytest>=8", "ruff>=0.17,<0.18"]
+
+[build-system]
+requires = ["setuptools>=77"]  # a licence written as an SPDX expression
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["sanibench*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.toml"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sanibench.__version__" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

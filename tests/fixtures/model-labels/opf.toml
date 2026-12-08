@@ -1,0 +1,13 @@
+# The 8 span categories of the package at the commit its map pins (opf/_common/label_space.py).
+model = "openai/privacy-filter"
+revision = "f7f00ca7fb869683eb732c010299d901457f19c3"
+labels = [
+    "account_number",
+    "private_address",
+    "private_date",
+    "private_email",
+    "private_person",
+    "private_phone",
+    "private_url",
+    "secret",
+]

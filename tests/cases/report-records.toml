@@ -1,0 +1,37 @@
+# Records for the report tests: both languages, the legal sets nsa and legal-gen, human and
+# generated texts, and a ruling in both languages that shares a cluster.
+
+[[case]]
+folder = "human/pl"
+name = "a.txt"
+text = """---
+id: pl-nsa-1
+domain: leg
+set: nsa
+cluster: doc-1
+labels: classes
+---
+Skarżący [[Jan Kowalski|person/private@p1]] z [[Wierzbina|location/town@p1]] pracuje w [[Corvanto sp. z o.o.|organization/firm@o1]] od lat."""
+
+[[case]]
+folder = "human/en-us"
+name = "b.txt"
+text = """---
+id: en-nsa-1
+domain: leg
+set: nsa
+cluster: doc-1
+labels: classes
+---
+The applicant [[John Parrow|person/private@p1]] of [[Larchton|location/town@p1]] works for [[Corvanto Ltd|organization/firm@o1]] for years."""
+
+[[case]]
+folder = "generated/pl"
+name = "c.txt"
+text = """---
+id: pl-gen-1
+domain: leg
+set: legal-gen
+labels: classes
+---
+Pełnomocnik [[Anna Nowak|person/private@p1]] działa w imieniu [[Ewy Lis|person/private@p2]] w tej sprawie."""

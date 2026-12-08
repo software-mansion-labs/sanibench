@@ -1,0 +1,14 @@
+# A stale result the report names in a note, not a row: copier configured otherwise (`configured`),
+# another dataset (`data`), other scoring code (`code`).
+
+[[case]]
+change = "configured"
+note = "copier (not in config.toml, or set up otherwise)"
+
+[[case]]
+change = "data"
+note = "copier (scored on another dataset or with other records)"
+
+[[case]]
+change = "code"
+note = "copier (scored by other scoring code, c0de: score it again with `--rescore`)"

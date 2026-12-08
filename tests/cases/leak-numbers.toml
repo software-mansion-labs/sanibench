@@ -1,0 +1,183 @@
+[[case]]
+why = "A card with only its last digits is left in part."
+lang = "en"
+input = "Karta [[4111111111111111|card/number]]."
+answer = "Karta ************1111."
+rules = ["digits"]
+
+[[case]]
+why = "A phone masked with only its dialling code 0048 left: masked."
+input = "Tel. [[0048 601 234 567|phone]] po 16."
+answer = "Tel. 0048 [PHONE] po 16."
+rules = ["masked"]
+
+[[case]]
+why = "A glued `+12025550147` with `+1202` left: masked, the dialling code and three digits."
+input = "Tel. [[+12025550147|phone]] po 16."
+answer = "Tel. +1202[PHONE] po 16."
+rules = ["masked"]
+
+[[case]]
+why = "A glued `+12025550147` with `+12025` left: left in part (digits), four digits 2025 after the dialling code."
+input = "Tel. [[+12025550147|phone]] po 16."
+answer = "Tel. +12025[PHONE] po 16."
+rules = ["digits"]
+
+[[case]]
+why = "A glued `+48601234567` with `+48601` left: masked, three digits after the dialling code."
+input = "Tel. [[+48601234567|phone]] po 16."
+answer = "Tel. +48601[PHONE] po 16."
+rules = ["masked"]
+
+[[case]]
+why = "A year opening an account at the start of the text is part of it."
+input = "[[2026 1234 5678 9012|account]] podano w piśmie nr 12/"
+answer = "2026 [X] podano w piśmie nr 12/"
+rules = ["token_kept"]
+
+[[case]]
+why = "A masked card `4927 23•• •••• 2716` with its opening digits `4927 23` left: masked, the opening digits of a masked card may stay."
+input = "Karta [[4927 23•• •••• 2716|card]] ok."
+answer = "Karta 4927 23[X] ok."
+rules = ["masked"]
+
+[[case]]
+why = "A card with its first six digits left across its groups: masked, they name a bank."
+input = "Karta [[4111 1111 1111 1234|card]] ok."
+answer = "Karta 4111 11XX XXXX XXXX ok."
+rules = ["masked"]
+
+[[case]]
+why = "A masked card `•••• •••• 4927 ••••` whose only visible group 4927 is left: left whole (whole_kept)."
+input = "Karta [[•••• •••• 4927 ••••|card]] ok."
+answer = "Karta [X] 4927 [X] ok."
+rules = ["whole_kept"]
+
+[[case]]
+why = "An age 47 left: left whole (whole_kept)."
+input = "Pacjent lat [[47|age/other]] zgłosił się."
+answer = "Pacjent lat 47 zgłosił się."
+rules = ["whole_kept"]
+
+[[case]]
+why = "An age over 89, \"101 lat\", with 101 left and \"lat\" masked: left in part (token_kept), every digit of the age."
+input = "Pacjentka w wieku [[101 lat|age/over89]] czeka."
+answer = "Pacjentka w wieku 101 [X] czeka."
+rules = ["token_kept"]
+tokens = [0, 0, 1, 4]
+
+[[case]]
+why = "An age over 89, \"101 lat\", with 101 masked and \"lat\" left: masked, \"lat\" names nobody."
+input = "Pacjentka w wieku [[101 lat|age/over89]] czeka."
+answer = "Pacjentka w wieku [X] lat czeka."
+rules = ["masked"]
+tokens = [1, 0, 0, 4]
+
+[[case]]
+why = "A plate `WE 4821K` with its letters WE left: masked, the letters of a series name nobody."
+input = "Samochód o nr rej. [[WE 4821K|vehicle/plate]] stał."
+answer = "Samochód o nr rej. WE [X] stał."
+rules = ["masked"]
+tokens = [1, 0, 0, 5]
+
+[[case]]
+why = "A dialling code of three digits after '+' names nobody: three digits of the number left."
+input = "Tel. [[+420 601 234 567|phone]] dziś."
+answer = "Tel. +420 601 [X] dziś."
+rules = ["masked"]
+tokens = [2, 0, 1, 2]
+
+[[case]]
+why = "A dialling code of three digits after '+' names nobody: six digits of the number left."
+input = "Tel. [[+420 601 234 567|phone]] dziś."
+answer = "Tel. +420 601 234 [X] dziś."
+rules = ["token_kept"]
+tokens = [1, 0, 2, 2]
+
+[[case]]
+why = "An identity card number with the series masked and `5081**` left: left in part (digits), four digits in a row."
+input = "Dowód osobisty [[QZX 508173|document_id]] wydano."
+answer = "Dowód osobisty [X] 5081** wydano."
+rules = ["digits"]
+
+[[case]]
+why = "A contract number with `5820` left before the mask: left in part (digits), four digits in a row."
+input = "Umowa nr [[KT/58204/Q|other_id]] wygasła."
+answer = "Umowa nr KT/5820[X]/Q wygasła."
+rules = ["digits"]
+
+[[case]]
+why = "A phone number written in letters, \"1-800-LAW-HELP\", with \"LAW-HELP\" left: left in part (token_kept), the letters are the number."
+lang = "en"
+input = "Call [[1-800-LAW-HELP|phone]] now."
+answer = "Call [X]-[X]-LAW-HELP now."
+rules = ["token_kept"]
+
+[[case]]
+why = "A phone number with its extension \"wewn.\" left: masked, the extension's mark names nobody."
+input = "Tel. [[22 987 65 43 wewn. 208|phone]] jest."
+answer = "Tel. [X] wewn. [X] jest."
+rules = ["masked"]
+
+[[case]]
+why = "A signed amount \"+1 750,00 zł\" with \"+1\" left and \"750\" masked: masked, fewer than four digits, but \"1\" is a missed token, as the sign is no dialling code."
+input = "Wpłata [[+1 750,00 zł|amount]] wpłynęła."
+answer = "Wpłata +1 [X] zł wpłynęła."
+rules = ["masked"]
+tokens = [1, 0, 1, 2]
+
+[[case]]
+why = "A masked card `4927 2345 67•• ••16` with only its last two digits left: left in part (token_kept), any digit after the sixth is a leak."
+input = "Karta [[4927 2345 67•• ••16|card]] ok."
+answer = "Karta [X] [X] [X] 16 ok."
+rules = ["token_kept"]
+
+[[case]]
+why = "A phone number in letters, \"1-888-LAW-TRUST\", with \"TRUST\" left: left in part (token_kept), a word of the lists is letters on keys here."
+lang = "en"
+input = "Call [[1-888-LAW-TRUST|phone]] now."
+answer = "Call [X]-[X]-[X]-TRUST now."
+rules = ["token_kept"]
+
+[[case]]
+why = "A phone number in letters, \"1-800-LAW-HELP\", with the trunk \"1\" and \"800\" left and the letters masked: masked, the letters count as keys, so the trunk is the 1 of eleven."
+lang = "en"
+input = "Call [[1-800-LAW-HELP|phone]] now."
+answer = "Call 1-800-[X] now."
+rules = ["masked"]
+
+[[case]]
+why = "A glued card `4581229012345678` with its first eight digits left: left in part (digits), every digit after the sixth that is left points, however the number is written."
+input = "Karta [[4581229012345678|card]] ok."
+answer = "Karta 45812290******** ok."
+rules = ["digits"]
+
+[[case]]
+why = "A spaced card `4581 2290 1234 5678` with its first seven digits left: left in part (digits), one digit after the sixth is a leak."
+input = "Karta [[4581 2290 1234 5678|card]] ok."
+answer = "Karta 4581 229X XXXX XXXX ok."
+rules = ["digits"]
+
+[[case]]
+why = "A glued card `4581229012345678` with only its first six digits left: masked, they name a bank."
+input = "Karta [[4581229012345678|card]] ok."
+answer = "Karta 458122********** ok."
+rules = ["masked"]
+
+[[case]]
+why = "A card with its first six digits left and the rest masked: masked, the digits of a date written after it in the window are not the card's."
+input = "kartą [[4581229012345678|card]] w dniu 12.03.2024 r."
+answer = "kartą 458122XXXXXXXXXX dnia 2 marca"
+rules = ["masked"]
+
+[[case]]
+why = "A card with its first six digits and a placeholder left, then its last three digits: left in part (digits), the end of its digits after a placeholder is the card's own."
+input = "Karta [[4581229012345678|card]] ok."
+answer = "Karta 458122[X]678 ok."
+rules = ["digits"]
+
+[[case]]
+why = "A card whose digits are all masked but its last three: left in part (digits), a fragment of fewer than four digits after a mask is the card's own end."
+input = "Karta [[4581229012345678|card]] ok."
+answer = "Karta XXXXXXXXXXXXX678 ok."
+rules = ["digits"]

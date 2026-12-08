@@ -1,0 +1,8 @@
+# Each class at its default in classes.toml (docs/CLASSES.md), so no [policy]; the main result.
+
+[profile]
+name = "default"
+title = "Official profile"
+source = "Every class of personal data at its default, each default with its reason in the class table. This is SaniBench's own choice."
+organizations = "count"
+public_bodies = "count"

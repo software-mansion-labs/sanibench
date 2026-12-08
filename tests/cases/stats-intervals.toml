@@ -1,0 +1,86 @@
+# docs/METRICS.md "Statistics" against R's survey package, scipy or closed forms (`why`). `call`:
+#   korn_graubard  a share over clusters, [hits, mentions] each: ci95 and effective
+#   ratio          a share over records, {record: [hits, mentions]}, a key "name*n" standing for n
+#                  records; with `clusters` false a share of records, each once
+#   linearised_f2  F2's closed-form interval of [tp, fp, fn] per cluster, before kept in [0, 1]
+#   f2             F2 of the same units
+
+# `expect` holds within `tolerance` (default 1e-9); the interval reaches both ends of `covers` and lies within `within`.
+
+# t[k]: the 97.5% quantile of t with k degrees of freedom, not the module's: t[1] = tan(0.475 π),
+# t[2] = 0.95 / √(2 · 0.975 · 0.025), t[4] = 2 · √(cos(acos(√0.0975) / 3) / √0.0975 − 1), t[9] = 2.2621571628540993
+# (tables), t[99] = 1.9842169515086823 and t[999] = 1.9623414611334482 (Cornish–Fisher series).
+
+[[case]]
+id = "a-share-over-clusters-takes-the-t-of-the-effective-number-of-clusters"
+why = """R's svyciprop(~y, svydesign(ids = ~cluster, data = mentions), method = "beta"), with the degrees of \
+freedom of the effective number of clusters less one, not of the clusters: the effective size times \
+(qt(0.025, mentions - 1) / qt(0.025, G_eff - 1))^2, G_eff = 82² / 736 = 9.1359 for these ten clusters"""
+call = "korn_graubard"
+units = [[3, 10], [0, 12], [5, 5], [1, 9], [0, 7], [2, 11], [0, 4], [4, 8], [1, 6], [0, 10]]
+expect = { ci95 = [0.054612, 0.431331], effective = 26.7 }
+tolerance = { ci95 = 5e-7, effective = 0.05 }
+
+[[case]]
+id = "a-share-of-records-counted-once-has-the-exact-interval"
+why = "Clopper–Pearson for 2 of 4: scipy's beta quantiles"
+call = "ratio"
+clusters = false
+units = { a = [0, 1], b = [1, 1], c = [0, 1], d = [1, 1] }
+expect = { rate = 0.5, ci95 = [0.067586, 0.932414] }
+
+[[case]]
+id = "an-interval-never-claims-certainty-from-a-few-records"
+why = "no leak in three mentions of two records: the interval still reaches past one half"
+call = "ratio"
+units = { a = [0, 2], b = [0, 1] }
+expect = { rate = 0.0 }
+covers = [0.0, 0.5]
+
+[[case]]
+id = "an-interval-without-any-hit-is-narrow-when-the-mentions-lie-in-many-records"
+why = "1,000 mentions with no leak in 100 records"
+call = "ratio"
+units = { "r*100" = [0, 10] }
+within = [0.0, 0.005]
+
+[[case]]
+id = "a-share-at-zero-has-the-plain-exact-interval"
+why = "0 of 100 mentions in 10 clusters of 10: no variance to measure, so the upper end is 1 − 0.025^(1/100)"
+call = "korn_graubard"
+units = [[0, 10], [0, 10], [0, 10], [0, 10], [0, 10], [0, 10], [0, 10], [0, 10], [0, 10], [0, 10]]
+expect = { ci95 = [0.0, 0.03621669264517646], effective = 100.0 }
+tolerance = { ci95 = 1e-8 }
+
+[[case]]
+id = "a-share-at-one-hundred-percent-has-the-plain-exact-interval"
+why = "100 of 100 mentions in 10 clusters of 10: the lower end mirrors the upper end at zero, 0.025^(1/100)"
+call = "korn_graubard"
+units = [[10, 10], [10, 10], [10, 10], [10, 10], [10, 10], [10, 10], [10, 10], [10, 10], [10, 10], [10, 10]]
+expect = { ci95 = [0.9637833073548235, 1.0], effective = 100.0 }
+tolerance = { ci95 = 1e-8 }
+
+[[case]]
+id = "clusters-with-the-same-share-have-no-variance-despite-float-noise"
+why = "3/11 in each cluster, a float variance of 1.5e-34: the plain exact interval of 45 in 165, scipy's beta quantiles"
+call = "korn_graubard"
+units = [[3, 11], [6, 22], [15, 55], [21, 77]]
+expect = { ci95 = [0.206401, 0.347411], effective = 165.0 }
+tolerance = { ci95 = 5e-7 }
+
+[[case]]
+id = "the-linearised-interval-of-f2-is-worked-out-by-hand"
+why = """F2's numerators 5, 0 and 10 over the denominators 5, 5 and 20: F = 15 / 30 = 0.5; (num − F · den) / 30 per cluster: \
+2.5/30, −2.5/30, 0; variance 3/2 · 2 · (2.5/30)² = 1/48. Denominators 5, 5 and 20 give G_eff = 30² / 450 = 2: \
+F ± t[1] · √variance"""
+call = "linearised_f2"
+units = [[1, 0, 0], [0, 5, 0], [2, 10, 0]]
+expect = { ci95 = [-1.3339826812022395, 2.3339826812022393] }
+tolerance = { ci95 = 1e-12 }
+
+[[case]]
+id = "an-f-score-s-interval-stays-within-0-and-1"
+why = "the interval above, kept within 0 and 1, where an F-score lies"
+call = "f2"
+units = [[1, 1, 1], [2, 0, 0], [0, 1, 1]]
+expect = { rate = 0.6, ci95 = [0.0, 1.0] }

@@ -1,0 +1,116 @@
+# lexedit HerBERT: the classes of its config.json, with what each holds and which stay in the text, read from the card.
+
+[tool]
+title = "lexedit HerBERT Polish legal NER"
+kind = "model"
+model = "the model alone, FP32 weights, decoded as the card's examples/inference_onnx.py; the card calls it \"one layer of a pipeline, not the whole solution\", and the post-pass it recommends is not run"
+version = "snapshot 3b0f37e527cd65f863dde911ab908da6b3b2534a"
+languages = "Polish only (the card, Limitations)"
+switch = "none in the model; a class is switched off by leaving its spans out of the result"
+long_texts = "windows of 512 tokens, overlap 128 (ours; the card's example reads the first 512 only); the spans of overlapping windows are joined: a token is masked if either window masks it"
+
+[source.config]
+what = "id2label of the snapshot: the 14 classes"
+where = "https://huggingface.co/lexedit/herbert-polish-legal-ner/blob/3b0f37e527cd65f863dde911ab908da6b3b2534a/config.json"
+read = "2026-11-12"
+
+[source.card]
+what = "the model card: the 14 classes, five of them described (PER, ORG, LOC, LOC_PUB, ID), which stay in the text, the threshold for PER"
+where = "https://huggingface.co/lexedit/herbert-polish-legal-ner"
+read = "2026-12-01"
+
+[source.example]
+what = "the card's inference example: PER_THRESHOLD 0.2, the first 512 tokens only, every class it finds printed"
+where = "https://huggingface.co/lexedit/herbert-polish-legal-ner/blob/3b0f37e527cd65f863dde911ab908da6b3b2534a/examples/inference_onnx.py"
+read = "2026-11-13"
+
+[source.ours]
+what = "SaniBench's choices where the vendor gives none"
+where = "external_tools/lexedit_legal_ner/sanitize.py"
+read = "2026-11-12"
+
+[setting.person_threshold]
+value = 0.2
+source = "card"
+note = "The card, its evaluation and its example use 0.2."
+
+[setting.window_tokens]
+value = [512, 128]
+source = "ours"
+
+[setting.weights]
+value = "fp32"
+source = "ours"
+note = "The card's PyTorch weights, unquantized, decoded as its ONNX example (recall-first PER threshold 0.2); the INT8 ONNX file that the example loads is not run."
+
+[setting.device]
+value = "cpu"
+source = "ours"
+note = "Ours, for every model: a rerun gives the same answers."
+
+[class.PER]
+covers = ["person/private", "person/representative", "person/official", "person/cited", "person/initials"]
+source = "config"
+
+[class.ORG]
+covers = ["organization/firm", "organization/cited", "organization/sole_trader", "organization/brand", "organization/court", "organization/authority", "organization/central"]
+source = "config"
+
+[class.HEALTH_FACILITY]
+covers = ["organization/firm"]
+source = "config"
+note = "A hospital or a clinic, an organization of the text; read from the name."
+
+[class.LOC]
+covers = ["address/street", "address/postcode", "address/city", "location/town"]
+source = "card"
+note = "The card: \"`LOC` (private address/location)\", \"private locations (`LOC`, masked)\"."
+
+[class.LOC_PUB]
+covers = ["location/town", "location/gmina", "location/region", "location/country", "location/eu"]
+source = "card"
+note = "The card: \"`LOC_PUB` (public place: city, country)\", \"public ones (`LOC_PUB`, usually kept)\"; off: our reading of \"usually kept\". It also holds towns."
+shipped = false
+
+[class.DATE]
+covers = ["date_of_birth", "date/personal", "date/other"]
+source = "card"
+note = "Our reading: every date, a date of birth among them. The card \"treats `DATE` / `MONEY` as non-anonymised by default\"; off for that reason. No class for dates of birth alone."
+shipped = false
+
+[class.MONEY]
+covers = ["amount"]
+source = "card"
+note = "The card \"treats `DATE` / `MONEY` as non-anonymised by default\"."
+shipped = false
+
+[class.ID]
+covers = ["national_id/pesel", "national_id/nip", "national_id/regon", "national_id/other", "document_id/id_card", "document_id/passport", "document_id/drivers_license", "case_ref/court", "case_ref/cited", "case_ref/insolvency", "case_ref/prosecutor", "case_ref/office", "other_id/reference", "other_id/register"]
+source = "card"
+note = "\"national id / case / document number\"."
+
+[class.MEDICAL_ID]
+covers = ["other_id/medical"]
+source = "config"
+
+[class.EMAIL]
+covers = ["email"]
+source = "config"
+
+[class.PHONE]
+covers = ["phone", "phone/masked"]
+source = "config"
+
+[class.IBAN]
+covers = ["account/number", "account/masked"]
+source = "config"
+
+[class.DIAGNOSIS]
+covers = []
+source = "config"
+note = "No SaniBench class: health data are not labelled."
+
+[class.WATERMARK]
+covers = []
+source = "config"
+note = "Read from the name as no personal data (a mark printed over a document); the card lists it without describing it: no class."

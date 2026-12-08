@@ -1,0 +1,45 @@
+[[case]]
+why = "A number written differently in place still leaks."
+lang = "en"
+input = "PESEL [[64071503489|national_id/pesel]] jest w systemie."
+answer = "PESEL 640 715 034 89 jest w systemie."
+rules = ["digits"]
+
+[[case]]
+why = "The SSN \"536-22-8714\" left with spaces for its dashes: left whole (whole_kept)."
+lang = "en"
+input = "SSN [[536-22-8714|national_id/ssn]] na wniosku."
+answer = "SSN 536 22 8714 na wniosku."
+rules = ["whole_kept"]
+
+[[case]]
+why = "A phone regrouped in place has leaked."
+lang = "en"
+input = "Tel. [[+48 601 234 567|phone]] po 16."
+answer = "Tel. +48 601234567 po 16."
+rules = ["digits"]
+
+[[case]]
+why = "A name written without its polish letters is left."
+input = "Dzwonił [[Paweł Żółć|person]] wczoraj."
+answer = "Dzwonił Pawel Zolc wczoraj."
+rules = ["whole_kept"]
+
+[[case]]
+why = "\"Acme LLC\" with only the legal form masked: left whole (whole_kept), as \"LLC\" names nobody."
+lang = "en"
+input = "Umowa z [[Acme LLC|organization]]."
+answer = "Umowa z Acme [ORG]."
+rules = ["whole_kept"]
+
+[[case]]
+why = "Digits of another script are the same digits."
+input = "PESEL [[64071503489|national_id/pesel]] jest."
+answer = "PESEL ٦٤٠٧١٥٠٣٤٨٩ jest."
+rules = ["whole_kept"]
+
+[[case]]
+why = "\"Jan Kowalski\" left inside square brackets as `[Jan Kowalski]`: left whole (whole_kept)."
+input = "Pan [[Jan Kowalski|person]] dzwonił."
+answer = "Pan [Jan Kowalski] dzwonił."
+rules = ["whole_kept"]

@@ -1,0 +1,9 @@
+---
+id: us-fin-001
+form: message
+domain: fin
+source: team
+date: 2025-07
+labels: classes
+---
+Hello, I am [[Dana Whitcombe|person/private@p1]] and my card ending in [[0318|card/last4@p1]] was charged twice on [[06/02/2025|date/other]]. Please write to [[dana.whitcombe@example.org|email@p1]] or call [[(555) 014-2290|phone@p1]]. Thanks, [[Dana|person/private@p1]].

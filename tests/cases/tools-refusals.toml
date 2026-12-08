@@ -1,0 +1,200 @@
+# A case with `section` is config.toml's tools.t, refused by build_tool (the suite hides Presidio);
+# one without is the [map] below with its sections in place, refused by _load_map.
+
+# ABOUT stands for tiers.ABOUT's texts.
+
+[map]
+tool = '''[tool]
+title = "T"
+kind = "model"
+ABOUT'''
+source = '''[source.card]
+what = "w"
+where = "w"
+read = ""'''
+setting = '''[setting.threshold]
+value = 0.5
+source = "card"'''
+class = '''[class.X]
+covers = ["email"]
+source = "card"'''
+
+[[case]]
+class = '''[class.X]
+covers = ["person/nobody"]
+source = "card"'''
+fault = "tool.toml: class X: covers lists SaniBench classes"
+
+[[case]]
+class = '''[class.X]
+covers = ["email"]
+source = "elsewhere"'''
+fault = "its source is none of"
+
+[[case]]
+class = '''[class.X]
+covers = []
+source = "card"'''
+fault = "covers nothing, and the note must say why"
+
+[[case]]
+class = '''[class.X]
+covers = ["email"]
+source = "card"
+mapped = true'''
+fault = "unknown keys mapped"
+
+[[case]]
+class = '''[class.X]
+covers = ["email"]
+source = "card"
+shipped = "yes"'''
+fault = "shipped is true or false"
+
+[[case]]
+class = '''[class.X]
+covers = ["email"]
+source = "card"
+country = "US"'''
+fault = "country comes with its country_source"
+
+[[case]]
+source = ""
+fault = 'a map has \[tool\], \[source.\*\], \[setting.\*\] and \[class.\*\]'
+
+[[case]]
+tool = '''[tool]
+title = "T"
+kind = "robot"
+ABOUT'''
+fault = "tool.kind one of product, library, model"
+
+[[case]]
+tool = '''[tool]
+title = "T"
+kind = "model"
+ABOUT
+colour = "x"'''
+fault = "tool has title, kind and the texts"
+
+[[case]]
+source = '''[source.card]
+what = "w"
+read = ""'''
+fault = "source.card has what, where and read"
+
+[[case]]
+setting = '''[setting.threshold]
+value = 0.5'''
+fault = "setting threshold: value and source"
+
+[[case]]
+setting = '''[setting.threshold]
+value = 0.5
+source = "elsewhere"'''
+fault = "setting threshold: its source is none of"
+
+[[case]]
+setting = '''[setting.threshold]
+value = 0.5
+source = "card"
+regional = true'''
+fault = 'regional \(true or false\) marks a list'
+
+[[case]]
+section = { command = ["missing.py", "{input}", "{output}"] }
+fault = "missing.py is not installed"
+
+[[case]]
+section = { venv = ".venvs/bad", command = ["{python}", "missing.py", "{input}", "{output}"] }
+fault = "is not installed"
+
+[[case]]
+section = { command = "python tool.py {input} {output}" }
+fault = "tools.t.command must be a list of arguments"
+
+[[case]]
+section = { command = ["{python}", "tool.py", "{input}"] }
+fault = "tools.t.command must name both {input} and {output}"
+
+[[case]]
+section = { adapter = "presidio", map = "presidio", tier = "task" }
+fault = "install it with: pip install -e '.\\[presidio\\]'"
+
+[[case]]
+section = { adapter = "passthrough", tier = "best" }
+fault = "tools.t.tier must be one of default, task"
+
+[[case]]
+section = { adapter = "passthrough", tier = "task" }
+fault = "tools.t: tier task is set from a map in sanibench/tools/maps and the tool has none"
+why = "without a map SaniBench sets nothing of the tool"
+
+[[case]]
+section = { adapter = "velonos", map = "velonos", tier = "default", rules = "uk-gdpr" }
+fault = "tools.t: rules set the classes of a map in the tier task"
+why = "a tool as shipped has no classes to set"
+
+[[case]]
+section = { adapter = "velonos", map = "velonos", tier = "task", rules = "everyone" }
+fault = "tools.t: rules 'everyone' is not one of all-identifying, "
+why = "a name that is no preset would be the official rules unnoticed"
+
+[[case]]
+section = { adapter = "velonos", map = "velonos", tier = "task", rules = "default" }
+fault = "tools.t: rules 'default' is not one of all-identifying, "
+why = "the official rules are those of a section without rules: a section naming them would be hidden"
+
+[[case]]
+section = { adapter = "passthrough", map = "nomap" }
+fault = "tools.t: no map 'nomap' in sanibench/tools/maps"
+
+[[case]]
+section = { adapter = "velonos" }
+fault = "tools.t: no map 't' in sanibench/tools/maps"
+why = "a tool set up by its map alone cannot run without one"
+
+[[case]]
+why = "a typo would run the tool with its default and say nothing"
+section = { adapter = "passthrough", threshhold = 0.9 }
+fault = "tools.t: unknown setting threshhold"
+
+[[case]]
+section = { adapter = "velonos", map = "velonos", kind = "app" }
+fault = "tools.t.kind must be one of"
+
+[[case]]
+section = { adapter = "passthrough", publish = "no" }
+fault = "tools.t.publish must be true or false"
+
+[[case]]
+section = { adapter = "nothing" }
+fault = "unknown adapter 'nothing'"
+
+[[case]]
+why = "a tool with a map is set up by its map and tier alone"
+section = { adapter = "velonos", map = "velonos", threshold = 0.2 }
+fault = "tools.t: unknown setting threshold"
+
+[[case]]
+section = { adapter = "presidio", map = "presidio", threshold = 0.2 }
+fault = "tools.t: unknown setting threshold"
+
+[[case]]
+why = "a brace written twice reaches the program once: it is no placeholder"
+section = { command = ["{python}", "x.py", "{{input}}", "{output}"] }
+fault = "tools.t.command must name both {input} and {output}"
+
+[[case]]
+why = "a brace it cannot fill in is refused before any record, not in the middle of a batch"
+section = { command = ["{python}", "x.py", "--options", '{"lang": "pl"}', "{input}", "{output}"] }
+fault = "tools.t.command names {python}, {input}"
+
+[[case]]
+section = { command = ["{python}", "x.py", "{input}", "{output}", "}"] }
+fault = "tools.t.command names {python}, {input}"
+
+[[case]]
+why = "only a tool with a map gets the classes its tier turns on"
+section = { command = ["{python}", "x.py", "{classes}", "{input}", "{output}"] }
+fault = "tools.t.command names {classes} if and only if the tool has a map"

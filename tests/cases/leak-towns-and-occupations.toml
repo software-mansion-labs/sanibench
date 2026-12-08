@@ -1,0 +1,24 @@
+[[case]]
+why = "The office \"Zastępcę Burmistrza Lubartowa\" with only the town masked: left in part (token_kept), as every word of a unique occupation points."
+input = "Odwołano [[Zastępcę Burmistrza Lubartowa|occupation/unique]] z funkcji."
+answer = "Odwołano Zastępcę Burmistrza [X] z funkcji."
+rules = ["token_kept"]
+
+[[case]]
+why = "The occupation \"ratowniczka\" masked, the answer also dropping \"w szpitalu\": masked."
+input = "Pracuje jako [[ratowniczka|occupation/other]] w szpitalu."
+answer = "Pracuje jako [X]."
+rules = ["masked"]
+
+[[case]]
+why = "The office \"Zastępcę Sołtysa Brzozówki Górnej\" kept as it was: left whole (whole_kept)."
+input = "Odwołano [[Zastępcę Sołtysa Brzozówki Górnej|occupation/unique]] z funkcji."
+answer = "Odwołano Zastępcę Sołtysa Brzozówki Górnej z funkcji."
+rules = ["whole_kept"]
+
+[[case]]
+why = "The state \"NV\" masked and the town \"Reno\" left: left in part (token_kept), not left whole."
+lang = "en"
+input = "Office in [[Reno, NV|location/town]] now."
+answer = "Office in Reno, [X] now."
+rules = ["token_kept"]

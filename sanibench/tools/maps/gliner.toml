@@ -1,0 +1,303 @@
+# NVIDIA GLiNER-PII: the classes of each label asked for, named as in NVIDIA's own default label list (source.copy).
+
+[tool]
+title = "NVIDIA GLiNER-PII"
+kind = "model"
+model = "nvidia/gliner-PII through the gliner library 0.2.30"
+version = "snapshot bd23e8ef4425fd04e34c5204ab49ffaa706eae79"
+languages = "English (the card's language tag: en)"
+switch = "the labels passed to predict_entities"
+long_texts = "pieces of 350 GLiNER words, overlap 50 words (setting window_words; ours); the spans of overlapping pieces are joined: a token is masked if either piece masks it"
+
+[source.card]
+what = "the model card: language en, 55+ categories; \"Usage Recommendation\": threshold 0.5; evaluated at threshold 0.3"
+where = "https://huggingface.co/nvidia/gliner-PII/blob/bd23e8ef4425fd04e34c5204ab49ffaa706eae79/README.md"
+read = "2026-12-01"
+
+[source.copy]
+what = "the 55 label names, as NVIDIA's own reference server for this model lists them (DEFAULT_LABELS): the labels it asks for when a request names none"
+where = "https://github.com/NVIDIA-NeMo/Guardrails/blob/21aa9d426636ea99d8623677b0e10c9f6111eee9/examples/deployment/gliner_server/src/gliner_server/pii_utils.py"
+read = "2026-12-03"
+
+[source.openmed]
+what = "the same 55 label names, as OpenMed's Nemotron model ships them (label_space_fine_v1.json): a second witness"
+where = "https://huggingface.co/OpenMed/privacy-filter-nemotron-v2/blob/a04eea90487c9fedccc6eb6ec3ad98daf480e13a/label_space_fine_v1.json"
+read = "2026-11-12"
+
+[source.schema]
+what = "NVIDIA's dataset card: \"55+ PII/PHI categories\", no list"
+where = "https://huggingface.co/datasets/nvidia/Nemotron-PII"
+read = "2026-11-13"
+
+[source.nemo]
+what = "NVIDIA's reference settings for this model, NeMo Guardrails' GLiNER integration and its NIM request: threshold 0.5, chunk_length 384, overlap 128, flat_ner false; the page gives no unit (the reference server of source copy cuts by characters)"
+where = "https://docs.nvidia.com/nemo/guardrails/configure-guardrails/guardrail-catalog/third-party/gliner"
+read = "2026-12-01"
+
+[source.library]
+what = "predict_entities(threshold=0.5, flat_ner=True) by default; the model's max_len is 384 (its gliner_config.json) and a longer input is cut with a warning"
+where = "gliner 0.2.30, gliner/model.py"
+read = "2026-11-12"
+
+[source.ours]
+what = "SaniBench's choices where the vendor gives none"
+where = "external_tools/gliner_pii/sanitize.py"
+read = "2026-11-12"
+
+[setting.threshold]
+value = 0.5
+source = "card"
+note = "The threshold of the example under the card's \"Usage Recommendation\", also the gliner library's default. NVIDIA's reference server (source nemo) is a server around the model and is not used."
+
+[setting.window_words]
+value = [350, 50]
+source = "ours"
+note = "Piece length and overlap in GLiNER words; ours."
+
+[setting.device]
+value = "cpu"
+source = "ours"
+note = "The library's default (map_location), written out; ours, for every model: a rerun gives the same answers."
+
+[class.first_name]
+covers = ["person/private", "person/representative", "person/official", "person/cited"]
+source = "copy"
+
+[class.last_name]
+covers = ["person/private", "person/representative", "person/official", "person/cited"]
+source = "copy"
+
+[class.date_of_birth]
+covers = ["date_of_birth"]
+source = "copy"
+
+[class.age]
+covers = ["age/over89", "age/other"]
+source = "copy"
+
+[class.gender]
+covers = []
+source = "copy"
+note = "No SaniBench class: sex and gender are not labelled."
+
+[class.race_ethnicity]
+covers = []
+source = "copy"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.sexuality]
+covers = []
+source = "copy"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.religious_belief]
+covers = []
+source = "copy"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.political_view]
+covers = []
+source = "copy"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.education_level]
+covers = []
+source = "copy"
+note = "No SaniBench class: education is not labelled."
+
+[class.occupation]
+covers = ["occupation/unique", "occupation/other"]
+source = "copy"
+
+[class.employment_status]
+covers = []
+source = "copy"
+note = "No SaniBench class: employment status is not labelled."
+
+[class.language]
+covers = []
+source = "copy"
+note = "No SaniBench class: languages are not labelled."
+
+[class.blood_type]
+covers = []
+source = "copy"
+note = "No SaniBench class: health data are not labelled."
+
+[class.biometric_identifier]
+covers = []
+source = "copy"
+note = "No SaniBench class: biometric data are not labelled."
+
+[class.email]
+covers = ["email"]
+source = "copy"
+
+[class.phone_number]
+covers = ["phone", "phone/masked"]
+source = "copy"
+
+[class.fax_number]
+covers = ["phone"]
+source = "copy"
+
+[class.url]
+covers = ["url/identifying", "url"]
+source = "copy"
+
+[class.street_address]
+covers = ["address/street"]
+source = "copy"
+
+[class.city]
+covers = ["address/city", "location/town"]
+source = "copy"
+
+[class.county]
+covers = ["location/gmina"]
+source = "copy"
+note = "A county, which location/gmina covers with gminas."
+
+[class.state]
+covers = ["location/region"]
+source = "copy"
+
+[class.country]
+covers = ["location/country"]
+source = "copy"
+
+[class.postcode]
+covers = ["address/postcode"]
+source = "copy"
+
+[class.coordinate]
+covers = []
+source = "copy"
+note = "No SaniBench class: a person's GPS position is not labelled."
+
+[class.date]
+covers = ["date/personal", "date/other"]
+source = "copy"
+note = "A date of birth is date_of_birth's: the schema has a label of its own for it."
+
+[class.date_time]
+covers = ["date/personal", "date/other"]
+source = "copy"
+note = "A date of birth is date_of_birth's: the schema has a label of its own for it."
+
+[class.time]
+covers = []
+source = "copy"
+note = "No SaniBench class: a time of day is not labelled."
+
+[class.ssn]
+covers = ["national_id/other", "national_id/ssn_last4"]
+source = "copy"
+
+[class.national_id]
+covers = ["national_id/pesel", "national_id/other", "document_id/id_card"]
+source = "copy"
+note = "Any country's national number, also on an identity card: the model has no class for identity cards; our reading."
+
+[class.tax_id]
+covers = ["national_id/nip", "national_id/other", "other_id/register"]
+source = "copy"
+note = "A person's or a firm's tax number; a firm's of another country (EIN) is other_id/register."
+
+[class.account_number]
+covers = ["account/number", "account/masked"]
+source = "copy"
+
+[class.bank_routing_number]
+covers = ["account/bank_code"]
+source = "copy"
+
+[class.swift_bic]
+covers = ["account/bank_code"]
+source = "copy"
+
+[class.credit_debit_card]
+covers = ["card/number", "card/last4"]
+source = "copy"
+
+[class.cvv]
+covers = ["secret"]
+source = "copy"
+
+[class.pin]
+covers = ["secret"]
+source = "copy"
+
+[class.password]
+covers = ["secret"]
+source = "copy"
+
+[class.api_key]
+covers = ["secret"]
+source = "copy"
+
+[class.http_cookie]
+covers = ["secret"]
+source = "copy"
+note = "A session cookie gives access, as a token does."
+
+[class.medical_record_number]
+covers = ["other_id/medical"]
+source = "copy"
+
+[class.health_plan_beneficiary_number]
+covers = ["other_id/medical", "national_id/other"]
+source = "copy"
+note = "An insurer's number (other_id/medical) or a state's health number such as Medicare (national_id/other)."
+
+[class.customer_id]
+covers = ["other_id/reference"]
+source = "copy"
+
+[class.employee_id]
+covers = ["other_id/reference"]
+source = "copy"
+
+[class.unique_id]
+covers = ["other_id/reference"]
+source = "copy"
+note = "An identifier of unstated kind."
+
+[class.certificate_license_number]
+covers = ["document_id/drivers_license", "other_id/professional", "other_id/reference"]
+source = "copy"
+note = "A certificate or a licence: a driving licence, a right to practise, a permit."
+
+[class.license_plate]
+covers = ["vehicle/plate"]
+source = "copy"
+
+[class.vehicle_identifier]
+covers = ["vehicle/vin"]
+source = "copy"
+
+[class.ipv4]
+covers = ["online_id", "other_id/lookalike"]
+source = "copy"
+
+[class.ipv6]
+covers = ["online_id", "other_id/lookalike"]
+source = "copy"
+
+[class.mac_address]
+covers = []
+source = "copy"
+note = "No SaniBench class: device identifiers such as MAC addresses are not labelled."
+
+[class.device_identifier]
+covers = ["other_id/reference"]
+source = "copy"
+note = "A device's serial number, which other_id/reference covers; our reading."
+
+[class.user_name]
+covers = ["online_id"]
+source = "copy"
+
+[class.company_name]
+covers = ["organization/firm", "organization/cited", "organization/sole_trader", "organization/brand"]
+source = "copy"

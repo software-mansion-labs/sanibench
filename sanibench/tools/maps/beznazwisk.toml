@@ -1,0 +1,174 @@
+# Beznazwisk, the Windows app, run by hand through its own window: the SaniBench classes each of its types covers.
+
+[tool]
+title = "Beznazwisk"
+kind = "product"
+model = "the Beznazwisk app (Windows, offline): dictionaries of names and places, rules and checksums, and its AI mode; the vendor does not publish more"
+version = "Beznazwisk for Windows, version 1.4.3, the free version"
+languages = "Polish (the site: Polish names, places and inflection; offline)"
+switch = "the window Wykrywane dane: a checkbox per type"
+long_texts = "the whole file in one run of the app"
+
+[source.app]
+what = "the window Wykrywane dane: its 28 types, all on as shipped, and its options Tryb AI (on), Kwoty i procenty (off) and Usuń numery stron (on); the window Ustawienia, which has no other option of detection. What the app shows, read on screen"
+where = "the app itself, version 1.4.3 for Windows"
+read = "2026-11-17"
+
+[source.site]
+what = "the product page: 25 and more categories of Polish data in PDF, Word, TXT and other files, replaced by neutral tokens, offline, free without registration; the changelog: the two modes of several files (\"Jedna sprawa\", \"Niezależne dokumenty\") and the file written for each document (name_anon.txt), and the combined file _zbiorczy_anon_*.txt"
+where = "https://beznazwisk.pl/ and https://beznazwisk.pl/historia-zmian"
+read = "2026-12-07"
+
+[source.ours]
+what = "SaniBench's choices where the app asks its user for each run"
+where = "set in the app for the run"
+read = "2026-12-07"
+
+[setting.output_name]
+value = "{id}_anon.txt"
+source = "site"
+note = "The name of the file the app writes for the file `<id>.txt`, as the changelog names it and the runs wrote it."
+
+[setting.mode]
+value = "Niezależne dokumenty"
+source = "ours"
+note = "Ours: each file on its own (not \"Jedna sprawa\"), as each record is a document of its own."
+
+[setting.style]
+value = "Token"
+source = "ours"
+note = "Ours: placeholders such as [OSOBA_1], which the scoring reads as masks."
+
+[setting."Tryb AI"]
+value = true
+source = "app"
+
+[setting."Usuń numery stron"]
+value = true
+source = "app"
+
+[class."Imiona i nazwiska"]
+covers = ["person/private", "person/representative", "person/official", "person/cited"]
+source = "app"
+
+[class."Numery PESEL"]
+covers = ["national_id/pesel"]
+source = "app"
+
+[class."Numery dokumentów"]
+covers = ["document_id/id_card"]
+source = "app"
+note = "The number of an identity card; our reading."
+
+[class."Numery paszportów"]
+covers = ["document_id/passport"]
+source = "app"
+
+[class."Prawa jazdy"]
+covers = ["document_id/drivers_license"]
+source = "app"
+
+[class."Numery VIN"]
+covers = ["vehicle/vin"]
+source = "app"
+
+[class."Numery NIP"]
+covers = ["national_id/nip"]
+source = "app"
+
+[class."Numery REGON"]
+covers = ["national_id/regon"]
+source = "app"
+
+[class."Numery KRS"]
+covers = ["other_id/register"]
+source = "app"
+
+[class."Konta bankowe (IBAN)"]
+covers = ["account/number"]
+source = "app"
+
+[class."Identyfikatory medyczne"]
+covers = ["other_id/medical"]
+source = "app"
+
+[class."Tablice rejestracyjne"]
+covers = ["vehicle/plate"]
+source = "app"
+
+[class."Karty płatnicze"]
+covers = ["card/number"]
+source = "app"
+
+[class."Data urodzenia"]
+covers = ["date_of_birth"]
+source = "app"
+
+[class."Numery telefonu"]
+covers = ["phone"]
+source = "app"
+
+[class."Adresy e-mail"]
+covers = ["email"]
+source = "app"
+
+[class."Adresy WWW"]
+covers = ["url/identifying", "url"]
+source = "app"
+
+[class."Konta social"]
+covers = ["online_id", "url/identifying"]
+source = "app"
+note = "An account on a social network, as a handle or a link to the profile; our reading."
+
+[class."E-doręczenia"]
+covers = ["online_id"]
+source = "app"
+note = "An e-delivery address, which online_id covers."
+
+[class."Adresy IP"]
+covers = ["online_id", "other_id/lookalike"]
+source = "app"
+note = "An IP address, which online_id covers with logins."
+
+[class."Adresy pocztowe"]
+covers = ["address/street"]
+source = "app"
+
+[class."Miasta"]
+covers = ["address/city", "location/town"]
+source = "app"
+
+[class."Kody pocztowe"]
+covers = ["address/postcode"]
+source = "app"
+
+[class."Numery działek"]
+covers = ["other_id/reference"]
+source = "app"
+note = "A land parcel's number, which other_id/reference covers."
+
+[class."Numery KW"]
+covers = ["other_id/register"]
+source = "app"
+note = "A land register's number (księga wieczysta)."
+
+[class."Firmy i instytucje"]
+covers = ["organization/firm", "organization/sole_trader", "organization/brand", "organization/cited", "organization/court", "organization/authority", "organization/central"]
+source = "app"
+
+[class."Sygnatury akt"]
+covers = ["case_ref/court", "case_ref/cited", "case_ref/insolvency", "case_ref/prosecutor"]
+source = "app"
+note = "The file number of a court's or a prosecutor's case; our reading."
+
+[class."Sygnatury adm./inne"]
+covers = ["case_ref/office", "other_id/reference"]
+source = "app"
+note = "An office's or another file number; our reading."
+
+[class."Kwoty i procenty"]
+covers = ["amount"]
+source = "app"
+shipped = false
+note = "Off as shipped (an option under Sposób anonimizacji)."

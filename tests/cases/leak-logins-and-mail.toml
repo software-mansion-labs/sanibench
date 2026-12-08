@@ -1,0 +1,13 @@
+[[case]]
+why = "The login \"tharrow82\" masked whole: masked, its one token masked."
+lang = "en"
+input = "Login: [[tharrow82|online_id]] ok."
+answer = "Login: [X] ok."
+rules = ["masked"]
+tokens = [1, 0, 0, 2]
+
+[[case]]
+why = "The e-mail \"jan@btinternet.com\" masked, and \"btinternet\" in what the tool added: masked, a public mail provider is no word of the address found moved."
+input = "Mail [[jan@btinternet.com|email]]."
+answer = "Mail [X]. Napisano z btinternet."
+rules = ["masked"]

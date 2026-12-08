@@ -1,0 +1,34 @@
+[[case]]
+why = "The address lexoni@wp.pl replaced by `[X]`, whose X is no piece of \"lexoni\": masked."
+input = "Zgoda [X] tak. Mail [[lexoni@wp.pl|email]] ok."
+answer = "Zgoda [X] tak. Mail [X] ok."
+rules = ["masked"]
+
+[[case]]
+why = "\"X. Lomarov\" replaced by `[X]`, whose X is not the initial kept: masked."
+input = "Świadek [[X. Lomarov|person]] zeznał."
+answer = "Świadek [X] zeznał."
+rules = ["masked"]
+masked = [true]
+
+[[case]]
+why = "\"City Hospital\" replaced by `[CITY] [HOSPITAL]`: masked, \"CITY\" and \"HOSPITAL\" being the placeholders' types, whatever they spell."
+lang = "en"
+input = "Seen at [[City Hospital|organization]] today."
+answer = "Seen at [CITY] [HOSPITAL] today."
+rules = ["masked"]
+
+[[case]]
+why = "The unlabelled word \"date\" dropped for `[DATE]` and for `[DATE_1]`: masked in vain either way, tokens [2, 2, 0, 1]."
+lang = "en"
+input = "The date is [[14.05.1980|date]]."
+answer = "The [DATE]."
+rules = ["masked"]
+tokens = [3, 2, 0, 1]
+
+[[case]]
+why = "\"Central Bank\" replaced by `[CENTRAL BANK]`, a value that is itself type words: masked."
+lang = "en"
+input = "Seen at [[Central Bank|organization]] today."
+answer = "Seen at [CENTRAL BANK] today."
+rules = ["masked"]

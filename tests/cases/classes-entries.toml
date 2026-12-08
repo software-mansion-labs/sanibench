@@ -1,0 +1,118 @@
+# A row edits the sound one-class table `good` (`replace`: [old, new] pairs, in turn) or gives `raw`
+# ({good} stands for it), and is refused with `message` (a regex) or else loads.
+
+good = '''
+[[class]]
+id = "person/private"
+covers = "A private person's name."
+level = "locked"
+identifier = "direct"
+holder = "person"
+default = "must"
+basis = "Every source masks it."
+rules = ["A private name is person/private.", "A name in a street name is not."]
+[class.standards]
+tab = "mask"
+i2b2 = "mask"
+hipaa = "mask"
+meddocan = "mask"
+plpiibench = "mask"
+ms2025 = "mask"
+nsa2022 = "mask"
+[class.hint]
+example = "Pan [[Jan Nowak|person/private]]"
+good = "Pan [X]"
+bad = "Pan Jan [X]"
+may_stay = "A title."
+'''
+
+[[case]]
+why = "a sound table loads"
+
+[[case]]
+why = "a contested class may be left uncounted by default"
+replace = [['level = "locked"', 'level = "contested"'], ['default = "must"', 'default = "ignore"']]
+
+[[case]]
+why = "a secret may be locked though no source names it"
+replace = [['"mask"', '"silent"'], ['"direct"', '"secret"'], ['holder = "person"', 'holder = "none"']]
+
+[[case]]
+why = "a class listed twice"
+raw = "{good}{good}"
+message = '^class person/private: listed twice'
+
+[[case]]
+why = "a level that is a list"
+replace = [['level = "locked"', 'level = ["locked"]']]
+message = "^class person/private: level \\['locked'\\] is not one of locked, standard, contested, context"
+
+[[case]]
+why = "a level the table does not have"
+replace = [['level = "locked"', 'level = "core"']]
+message = "^class person/private: level 'core' is not one of"
+
+[[case]]
+why = "an identifier type the table does not have"
+replace = [['identifier = "direct"', 'identifier = "quasi"']]
+message = "^class person/private: identifier 'quasi' is not one of direct, indirect_reference"
+
+[[case]]
+why = "a holder the table does not have"
+replace = [['holder = "person"', 'holder = "firm"']]
+message = "^class person/private: holder 'firm' is not one of person, organization, public_body"
+
+[[case]]
+why = "a locked class kept"
+replace = [['default = "must"', 'default = "keep"']]
+message = "^class person/private: the default of a locked class is must, not 'keep'"
+
+[[case]]
+why = "a locked class not counted"
+replace = [['default = "must"', 'default = "ignore"']]
+message = "^class person/private: the default of a locked class is must, not 'ignore'"
+
+[[case]]
+why = "a context class masked"
+replace = [['level = "locked"', 'level = "context"']]
+message = "^class person/private: the default of a context class is keep, not 'must'"
+
+[[case]]
+why = "only a contested class may be left uncounted by default"
+replace = [['level = "locked"', 'level = "standard"'], ['default = "must"', 'default = "ignore"']]
+message = "^class person/private: the default of a standard class is must, not 'ignore'"
+
+[[case]]
+why = "a locked class held by an organization"
+replace = [['holder = "person"', 'holder = "organization"']]
+message = '^class person/private: cannot be locked, it is not about a natural person and is no secret'
+
+[[case]]
+why = "a locked class that is no identifier"
+replace = [['identifier = "direct"', 'identifier = "none"']]
+message = '^class person/private: cannot be locked, it is not about a natural person'
+
+[[case]]
+why = "a locked class a benchmark leaves"
+replace = [['plpiibench = "mask"', 'plpiibench = "keep"']]
+message = '^class person/private: cannot be locked, a benchmark or HIPAA leaves such a value'
+
+[[case]]
+why = "a locked class fewer than two benchmarks mask"
+replace = [['tab = "mask"', 'tab = "depends"'], ['i2b2 = "mask"', 'i2b2 = "silent"'], ['hipaa = "mask"', 'hipaa = "silent"'], ['meddocan = "mask"', 'meddocan = "silent"']]
+message = '^class person/private: cannot be locked, fewer than two of the benchmarks and HIPAA mask it'
+
+[[case]]
+why = "a locked class a publication rule keeps public"
+replace = [['ms2025 = "mask"', 'ms2025 = "keep"']]
+message = '^class person/private: cannot be locked, a publication rule keeps it public'
+
+[[case]]
+why = "a class that is a value"
+raw = 'class = "x"'
+message = '^classes.toml: a table holds \[\[class\]\] entries and nothing else'
+
+[[case]]
+why = "a misspelt table beside the classes"
+raw = "{good}[[clas]]\nid = 1"
+message = '^classes.toml: a table holds \[\[class\]\] entries and nothing else'

@@ -1,0 +1,85 @@
+# The checks of docs/DATA.md "Checks on loading", `records` being [folder, content] pairs written to
+# records/<folder>/x.txt, y.txt, z.txt, w.txt in turn and `spans` labels the markup cannot write.
+
+[[case]]
+why = "a dataset without records stops the load"
+records = []
+message = "no records in"
+
+[[case]]
+why = "a record outside records/<origin>/<country>/ is refused, not left out"
+records = [["pl", "Tekst."]]
+message = "a record lies in records/<origin>/<country>/"
+
+[[case]]
+why = "a country folder in capitals"
+records = [["human/PL", "Pan [[Jan Kos|person]]."]]
+message = "the origin is one of"
+
+[[case]]
+why = "a header indented off the first line would reach the tool as text"
+records = [["generated/pl", " ---\nid: a\n---\nTekst [[Ewa Lis|person]]."]]
+message = "x.txt: a header must open the file with a bare --- line"
+
+[[case]]
+why = "a header that is never closed"
+records = [["generated/pl", "---\nid: a\nTekst [[Ewa Lis|person]]."]]
+message = "x.txt: a header opened with --- is never closed"
+
+[[case]]
+why = "a header line without a colon"
+records = [["generated/pl", "---\nid: a\nlabels classes\n---\nTekst."]]
+message = "x.txt: header line 'labels classes' has no ':'"
+
+[[case]]
+why = "a header key given twice"
+records = [["generated/pl", """
+---
+id: pl-x-001
+labels: classes
+address_of.a1: p1
+address_of.a1: p1
+---
+Pozwany [[Jan Nowak|person/private@p1]] mieszka przy [[ul. Lipowej 7|address/street@a1]].
+"""]]
+message = "header key 'address_of.a1' is given twice"
+
+[[case]]
+why = "a key given as a value and then as a group"
+records = [["generated/pl", "---\nid: pl-x-001\nlabels: classes\naddress_of: p1\naddress_of.a1: p1\n---\nTekst."]]
+message = "header key 'address_of.a1': address_of has a value of its own"
+
+[[case]]
+why = "a key given as a group and then as a value"
+records = [["generated/pl", "---\nid: pl-x-001\nlabels: classes\naddress_of.a1: p1\naddress_of: p1\n---\nTekst."]]
+message = "header key 'address_of' is given twice"
+
+[[case]]
+why = "a soft hyphen inside a word"
+records = [["generated/pl", "---\nlabels: classes\n---\nPan [[Jan Kos|person]] zgło­sił się."]]
+message = "x: invisible or decomposed characters in the text"
+
+[[case]]
+why = "a subtype written after the entity would be lost"
+records = [["human/pl", "PESEL [[64071503489|national_id@p1/pesel]]"]]
+message = "x.txt: malformed label"
+
+[[case]]
+why = "a label not closed"
+records = [["human/pl", "---\nlabels: classes\n---\nPan [[Jan Kowalski|person] dzwonił."]]
+message = '\[\[ or \]\] left in the text'
+
+[[case]]
+why = "brackets a tool would see beside a label"
+records = [["human/pl", "---\nlabels: classes\n---\nW Cargo.toml dopisz [[bin]] i [[Jan Kos|person]]."]]
+message = '\[\[ or \]\] left in the text'
+
+[[case]]
+why = "two records with one id"
+records = [["generated/pl", "---\nlabels: classes\nid: pl-1\n---\nTekst."], ["human/pl", "---\nlabels: classes\nid: pl-1\n---\nTekst."]]
+message = "duplicate record id 'pl-1'"
+
+[[case]]
+why = "a label that is no class of the table is refused, a bare label too"
+records = [["generated/pl", "---\nid: pl-x-001\nlabels: classes\n---\nPozwany [[Jan Nowak|person@p1]]."]]
+message = "pl-x-001: person is no class of sanibench/dataset/classes.toml"

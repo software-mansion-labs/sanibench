@@ -1,0 +1,143 @@
+# `first`, `second`: each record's [hits, mentions], or with `beta` [tp, fp, fn, ...]; a key "name*n" is n records; no `second` means the first's.
+
+# With `pairs`, names ending in the same number are one cluster (a document in Polish and English).
+
+# `p_exact`, counted by enumerating every swap of the clusters that differ, is the share giving at least the observed difference;
+# the permutation p must lie within Monte Carlo error of it and be under ALPHA exactly when it is.
+
+[[case]]
+id = "a-lead-on-a-few-records-is-not-called-clear"
+why = "lower on all three records; the interval alone would call it certain, but 2 of 8 swaps reach it"
+first = { a = [0, 4], b = [1, 4], c = [2, 4] }
+second = { a = [1, 4], b = [2, 4], c = [3, 4] }
+expect = { ci95 = [-0.25, -0.25] }
+p_exact = "2/8"
+
+[[case]]
+id = "equal-tools-differ-by-nothing"
+why = "no record differs, so no swap moves anything"
+first = { r0 = [0, 4], r1 = [1, 4], r2 = [2, 4], r3 = [0, 4], r4 = [1, 4], r5 = [2, 4], r6 = [0, 4], r7 = [1, 4] }
+expect = { difference = 0.0, ci95 = [0.0, 0.0], tied = 8, p = 1.0 }
+p_exact = "1/1"
+
+[[case]]
+id = "only-records-scored-for-both-are-compared"
+why = "b is not in the second tool's results (another dataset); one record is too few to resample"
+first = { a = [1, 4], b = [4, 4] }
+second = { a = [3, 4] }
+expect = { n = 1, difference = -0.5 }
+none = ["ci95"]
+p_exact = "2/2"
+
+[[case]]
+id = "tools-without-a-shared-record-have-no-difference"
+why = "nothing to compare"
+first = { a = [1, 4] }
+second = { b = [1, 4] }
+none = ["difference", "p"]
+
+[[case]]
+id = "ties-do-not-make-a-difference-clear"
+why = "only four records of a thousand differ: 2 of their 16 swaps reach it"
+first = { "r*4" = [0, 1], "s*996" = [0, 1] }
+second = { "r*4" = [1, 1], "s*996" = [0, 1] }
+expect = { first_lower = 4, tied = 996 }
+p_exact = "2/16"
+
+[[case]]
+id = "a-difference-is-not-clear-when-the-records-and-the-rate-point-opposite-ways"
+why = """lower on 20 short messages, far higher on 4 long documents: the documents decide it. With \
+the same mentions for both tools a swap moves the difference 200 − 20 to 50 · D − M (D, M the sums \
+of the swapped signs); it reaches 180 only with D = ±4, so 2 of the 16 swaps of the documents"""
+first = { "m*20" = [0, 1], "d*4" = [50, 50] }
+second = { "m*20" = [1, 1], "d*4" = [0, 50] }
+expect = { difference = 0.818182, first_lower = 20, second_lower = 4 }
+p_exact = "2/16"
+
+[[case]]
+id = "a-clear-difference-needs-enough-records-four-are-too-few"
+why = "4 records differ: 2 of 16 swaps reach it"
+first = { "a*4" = [10, 10], "b*3" = [0, 10] }
+second = { "a*4" = [0, 10], "b*3" = [0, 10] }
+p_exact = "2/16"
+
+[[case]]
+id = "a-clear-difference-needs-enough-records-seven-are-enough"
+why = "7 records differ: 2 of 128 swaps"
+first = { "a*7" = [10, 10] }
+second = { "a*7" = [0, 10] }
+p_exact = "2/128"
+
+[[case]]
+id = "ten-records-apart-are-ten-units-of-the-test"
+why = "2 of 1024 swaps reach it, as if the ten were independent"
+first = { "pl*5" = [0, 5], "en*5" = [0, 5] }
+second = { "pl*5" = [1, 5], "en*5" = [1, 5] }
+expect = { difference = -0.2, n = 10, first_lower = 10 }
+p_exact = "2/1024"
+
+[[case]]
+id = "the-permutation-test-swaps-a-cluster-whole"
+why = "five documents in two languages, not ten records: 2 of 32 swaps"
+pairs = true
+first = { "pl*5" = [0, 5], "en*5" = [0, 5] }
+second = { "pl*5" = [1, 5], "en*5" = [1, 5] }
+expect = { difference = -0.2, n = 10, first_lower = 10, units = 5 }
+p_exact = "2/32"
+
+[[case]]
+id = "paired-f-scores-swap-whole-records-and-count-who-did-better-on-each"
+why = """F2's sums are 45 of 50 for the first tool on each record, 30 of 46 for the second; the record \
+with nothing to mask, which neither masked, scores 1 for both. A difference of 15 and 4 \
+per record, F = 750 / 960 and D = 480 of the two pooled. 2 of 1024 swaps reach it."""
+beta = 2
+first = { "pl*5" = [9, 1, 1, 50], "en*5" = [9, 1, 1, 50], nothing = [0, 0, 0, 50] }
+second = { "pl*5" = [6, 0, 4, 50], "en*5" = [6, 0, 4, 50], nothing = [0, 0, 0, 50] }
+expect = { difference = 0.247826, ci95 = [0.247826, 0.247826], n = 11, first_lower = 0, second_lower = 10, tied = 1 }
+p_exact = "2/1024"
+
+[[case]]
+id = "paired-f-scores-in-clusters-keep-the-record-with-nothing-to-mask"
+why = "five documents and the record with nothing to mask, which the interval keeps; 2 of 32 swaps"
+beta = 2
+pairs = true
+first = { "pl*5" = [9, 1, 1, 50], "en*5" = [9, 1, 1, 50], nothing = [0, 0, 0, 50] }
+second = { "pl*5" = [6, 0, 4, 50], "en*5" = [6, 0, 4, 50], nothing = [0, 0, 0, 50] }
+expect = { units = 6 }
+p_exact = "2/32"
+
+[[case]]
+id = "a-tool-against-itself-on-f2-has-p-one"
+why = "no record differs"
+beta = 2
+first = { "pl*5" = [9, 1, 1, 50], nothing = [0, 0, 0, 50] }
+expect = { difference = 0.0, p = 1.0 }
+p_exact = "1/1"
+
+[[case]]
+id = "the-permutation-p-of-f2-is-the-exact-share-of-swaps"
+why = """F2 is not a share: each of the 64 swaps recomputes both tools' pooled F2, 5 tp / (5 tp + 4 fn + \
+fp), and 46 of them reach the observed difference"""
+beta = 2
+first = { r0 = [5, 1, 2], r1 = [3, 0, 4], r2 = [8, 2, 1], r3 = [0, 1, 3], r4 = [6, 0, 0], r5 = [2, 2, 2] }
+second = { r0 = [4, 0, 3], r1 = [4, 1, 3], r2 = [6, 0, 3], r3 = [1, 0, 2], r4 = [5, 1, 1], r5 = [2, 0, 2] }
+p_exact = "46/64"
+
+[[case]]
+id = "the-interval-of-a-paired-difference-is-linearised-over-clusters"
+why = """3/12 − 6/12; each cluster's (h − rate · 4) / 12, first less second: 0, −1/12, 1/12, so the \
+half-width is t[2] · √(3/2 · 2/144) with t[2] = 0.95 / √(2 · 0.975 · 0.025). Differences −1, −2 \
+and 0; two of the four swaps of the two records that differ reach it."""
+first = { a = [1, 4], b = [0, 4], c = [2, 4] }
+second = { a = [2, 4], b = [2, 4], c = [2, 4] }
+expect = { difference = -0.25, ci95 = [-0.871034, 0.371034] }
+p_exact = "2/4"
+
+[[case]]
+id = "the-interval-of-a-paired-difference-takes-the-t-of-the-effective-clusters"
+why = """3/6 − 0/6 over clusters of 1, 1 and 4 mentions: G_eff = 36 / 18 = 2, so one degree of freedom, \
+t[1] = tan(0.475 π); the first tool's (h − rate · m) / 6 are 1/12, −1/12, 0, the second's are 0, so the \
+half-width is t[1] · √(3/2 · 2/144)"""
+first = { a = [1, 1], b = [0, 1], c = [2, 4] }
+second = { a = [0, 1], b = [0, 1], c = [0, 4] }
+expect = { difference = 0.5, ci95 = [-1.3339826812022395, 2.3339826812022393] }

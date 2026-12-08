@@ -1,0 +1,19 @@
+# id2label of the model's config.json at the revision its map pins, B-/I- prefixes and O left out.
+model = "lexedit/herbert-polish-legal-ner"
+revision = "3b0f37e527cd65f863dde911ab908da6b3b2534a"
+labels = [
+    "DATE",
+    "DIAGNOSIS",
+    "EMAIL",
+    "HEALTH_FACILITY",
+    "IBAN",
+    "ID",
+    "LOC",
+    "LOC_PUB",
+    "MEDICAL_ID",
+    "MONEY",
+    "ORG",
+    "PER",
+    "PHONE",
+    "WATERMARK",
+]

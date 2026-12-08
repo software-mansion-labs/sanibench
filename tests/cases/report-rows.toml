@@ -1,0 +1,14 @@
+# On report-records.toml: passthrough leaves every text, the scrambler masks every word.
+
+[[case]]
+tool = "passthrough"
+leak = 1.0
+over_masked = 0.0
+recall = 0.0
+f2 = 0.0
+
+[[case]]
+tool = "scrambler"
+leak = 0.0
+over_masked = 1.0
+recall = 1.0

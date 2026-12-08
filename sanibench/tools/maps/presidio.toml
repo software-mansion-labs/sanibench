@@ -1,0 +1,561 @@
+# Presidio: the classes each entity covers, except recognizers that never answer (other languages', two off as shipped).
+
+[tool]
+title = "Presidio"
+kind = "library"
+model = "presidio-analyzer with spaCy en_core_web_lg 3.8.0 (English) and pl_core_news_lg 3.8.0 (Polish)"
+version = "the versions of the run, written into its results (tool_info)"
+languages = "English; Polish is our set-up, by the documented route for adding a language"
+switch = "the enabled flags of default_recognizers.yaml, labels_to_ignore of default.yaml, the entities argument of analyze()"
+long_texts = "the whole text in one analyze() call"
+
+[source.recognizers]
+what = "the recognizers the analyzer loads, with their languages, enabled flags and countries (the vendor writes uk for the United Kingdom; the map gives GB), and the supported_countries filter, commented out"
+where = "presidio-analyzer 2.2.366, presidio_analyzer/conf/default_recognizers.yaml and presidio_analyzer/recognizer_registry/recognizers_loader_utils.py"
+read = "2026-11-13"
+
+[source.code]
+what = "each recognizer's entity name and defaults (the phone regions, the spaCy entities)"
+where = "presidio-analyzer 2.2.366, presidio_analyzer/predefined_recognizers/"
+read = "2026-11-12"
+
+[source.nlp]
+what = "the NLP engine's defaults: spaCy, en_core_web_lg, the model labels mapped to entities, labels_to_ignore"
+where = "presidio-analyzer 2.2.366, presidio_analyzer/conf/default.yaml"
+read = "2026-11-12"
+
+[source.analyzer]
+what = "the analyzer's defaults: default_score_threshold 0"
+where = "presidio-analyzer 2.2.366, presidio_analyzer/conf/default_analyzer.yaml"
+read = "2026-11-12"
+
+[source.spacy]
+what = "what spaCy's English entity labels hold (spacy.glossary), and the Polish model's labels (meta.json)"
+where = "spaCy 3.8.18, spacy/glossary.py; pl_core_news_lg 3.8.0, meta.json"
+read = "2026-11-12"
+
+[source.ours]
+what = "SaniBench's choice where the vendor's default.yaml names no Polish model: the largest Polish spaCy model, its labels mapped to Presidio's entities"
+where = "this map"
+read = "2026-11-12"
+
+[setting.threshold]
+value = 0
+source = "analyzer"
+
+[setting.models]
+value = { en = "en_core_web_lg", pl = "pl_core_news_lg" }
+source = "ours"
+note = "English: the vendor's default model. Polish: ours, by Presidio's documented route for adding a language (docs/analyzer/languages.md)."
+
+[setting.polish_labels]
+value = { persName = "PERSON", placeName = "LOCATION", geogName = "LOCATION", orgName = "ORGANIZATION", date = "DATE_TIME", time = "DATE_TIME" }
+source = "ours"
+note = "The Polish model's labels mapped to Presidio's entities; the English ones by the vendor's default.yaml."
+
+[setting.phone_regions]
+value = ["US", "GB", "DE", "FR", "IL", "IN", "CA", "BR"]
+source = "code"
+note = "PhoneRecognizer's supported_regions (\"For all regions, use phonenumbers.SUPPORTED_REGIONS\"): the vendor's value."
+regional = true
+
+# Found by the spaCy model
+
+[class.PERSON]
+covers = ["person/private", "person/representative", "person/official", "person/cited", "person/initials"]
+source = "spacy"
+recognizers = ["SpacyRecognizer"]
+note = "PERSON \"People, including fictional\"; persName in Polish."
+
+[class.LOCATION]
+covers = ["address/street", "address/city", "location/town", "location/gmina", "location/region", "location/country", "location/eu"]
+source = "spacy"
+recognizers = ["SpacyRecognizer"]
+note = "GPE \"Countries, cities, states\", LOC, and FAC \"Buildings, airports, highways, bridges, etc.\" (mapped by the vendor); placeName and geogName in Polish."
+
+[class.ORGANIZATION]
+covers = ["organization/firm", "organization/cited", "organization/sole_trader", "organization/brand", "organization/court", "organization/authority", "organization/central"]
+source = "nlp"
+recognizers = ["SpacyRecognizer"]
+note = "ORG \"Companies, agencies, institutions, etc.\"; orgName in Polish."
+shipped = false
+
+[class.NRP]
+covers = []
+source = "spacy"
+recognizers = ["SpacyRecognizer"]
+note = "NORP \"Nationalities or religious or political groups\": no SaniBench class. English only."
+
+[class.DATE_TIME]
+covers = ["date_of_birth", "date/personal", "date/other", "age/over89", "age/other"]
+source = "spacy"
+recognizers = ["DateRecognizer", "SpacyRecognizer"]
+note = "DATE \"Absolute or relative dates or periods\", TIME \"Times smaller than a day\": no class for dates of birth alone; a period such as an age is covered."
+
+# Every language
+
+[class.CREDIT_CARD]
+covers = ["card/number"]
+source = "code"
+recognizers = ["CreditCardRecognizer"]
+note = "A full card number."
+
+[class.CRYPTO]
+covers = []
+source = "code"
+recognizers = ["CryptoRecognizer"]
+note = "No SaniBench class: crypto wallet addresses are not labelled."
+
+[class.EMAIL_ADDRESS]
+covers = ["email"]
+source = "code"
+recognizers = ["EmailRecognizer"]
+
+[class.IBAN_CODE]
+covers = ["account/number"]
+source = "code"
+recognizers = ["IbanRecognizer"]
+
+[class.IP_ADDRESS]
+covers = ["online_id", "other_id/lookalike"]
+source = "code"
+recognizers = ["IpRecognizer"]
+
+[class.MAC_ADDRESS]
+covers = []
+source = "code"
+recognizers = ["MacAddressRecognizer"]
+note = "No SaniBench class: device identifiers such as MAC addresses are not labelled."
+
+[class.MEDICAL_LICENSE]
+covers = ["other_id/professional"]
+source = "code"
+country = "US"
+country_source = "recognizers"
+recognizers = ["MedicalLicenseRecognizer"]
+note = "\"common Medical license numbers\" (US DEA numbers)."
+
+[class.UUID]
+covers = ["other_id/reference"]
+source = "code"
+recognizers = ["UuidRecognizer"]
+note = "An identifier of unstated kind, which other_id/reference covers; our reading."
+
+[class.PHONE_NUMBER]
+covers = ["phone"]
+source = "code"
+recognizers = ["PhoneRecognizer"]
+
+[class.URL]
+covers = ["url/identifying", "url"]
+source = "code"
+recognizers = ["UrlRecognizer"]
+note = "Any link: SaniBench's link classes."
+
+[class.IN_VOTER]
+covers = ["document_id/id_card"]
+source = "recognizers"
+country = "IN"
+country_source = "recognizers"
+recognizers = ["InVoterRecognizer"]
+note = "An Indian voter ID card."
+shipped = false
+
+# Polish
+
+[class.PL_PESEL]
+covers = ["national_id/pesel"]
+source = "code"
+country = "PL"
+country_source = "recognizers"
+recognizers = ["PlPeselRecognizer"]
+
+# English
+
+[class.US_BANK_NUMBER]
+covers = ["account/number"]
+source = "code"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsBankRecognizer"]
+
+[class.US_DRIVER_LICENSE]
+covers = ["document_id/drivers_license"]
+source = "code"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsLicenseRecognizer"]
+
+[class.US_ITIN]
+covers = ["national_id/other"]
+source = "code"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsItinRecognizer"]
+
+[class.US_PASSPORT]
+covers = ["document_id/passport"]
+source = "code"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsPassportRecognizer"]
+
+[class.US_SSN]
+covers = ["national_id/other"]
+source = "code"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsSsnRecognizer"]
+
+[class.UK_NHS]
+covers = ["national_id/other"]
+source = "code"
+country = "GB"
+country_source = "recognizers"
+recognizers = ["NhsRecognizer"]
+
+[class.US_MBI]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsMbiRecognizer"]
+note = "A Medicare Beneficiary Identifier: a state's health number."
+shipped = false
+
+[class.US_NPI]
+covers = ["other_id/professional"]
+source = "recognizers"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsNpiRecognizer"]
+note = "A national provider identifier."
+shipped = false
+
+[class.ABA_ROUTING_NUMBER]
+covers = ["account/bank_code"]
+source = "recognizers"
+country = "US"
+country_source = "recognizers"
+recognizers = ["AbaRoutingRecognizer"]
+shipped = false
+
+[class.US_HEALTH_INSURANCE_MEMBER_ID]
+covers = ["other_id/medical"]
+source = "recognizers"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsHealthInsuranceMemberIdRecognizer"]
+shipped = false
+
+[class.US_PRIOR_AUTHORIZATION_NUMBER]
+covers = ["other_id/medical"]
+source = "recognizers"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsPriorAuthorizationNumberRecognizer"]
+shipped = false
+
+[class.US_CLAIM_NUMBER]
+covers = ["other_id/medical"]
+source = "recognizers"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsClaimNumberRecognizer"]
+note = "A health insurance claim."
+shipped = false
+
+[class.US_PRESCRIPTION_NUMBER]
+covers = ["other_id/medical"]
+source = "recognizers"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsPrescriptionNumberRecognizer"]
+shipped = false
+
+[class.US_REFERRAL_NUMBER]
+covers = ["other_id/medical"]
+source = "recognizers"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsReferralNumberRecognizer"]
+shipped = false
+
+[class.US_PROVIDER_TAX_ID]
+covers = ["other_id/register"]
+source = "recognizers"
+country = "US"
+country_source = "recognizers"
+recognizers = ["UsProviderTaxIdRecognizer"]
+note = "A provider's tax number (an EIN), which other_id/register covers."
+shipped = false
+
+[class.UK_DRIVING_LICENCE]
+covers = ["document_id/drivers_license"]
+source = "recognizers"
+country = "GB"
+country_source = "recognizers"
+recognizers = ["UkDrivingLicenceRecognizer"]
+shipped = false
+
+[class.UK_NINO]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "GB"
+country_source = "recognizers"
+recognizers = ["UkNinoRecognizer"]
+note = "A National Insurance number."
+shipped = false
+
+[class.UK_PASSPORT]
+covers = ["document_id/passport"]
+source = "recognizers"
+country = "GB"
+country_source = "recognizers"
+recognizers = ["UkPassportRecognizer"]
+shipped = false
+
+[class.UK_POSTCODE]
+covers = ["address/postcode"]
+source = "recognizers"
+country = "GB"
+country_source = "recognizers"
+recognizers = ["UkPostcodeRecognizer"]
+shipped = false
+
+[class.UK_VEHICLE_REGISTRATION]
+covers = ["vehicle/plate"]
+source = "recognizers"
+country = "GB"
+country_source = "recognizers"
+recognizers = ["UkVehicleRegistrationRecognizer"]
+shipped = false
+
+[class.SG_NRIC_FIN]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "SG"
+country_source = "recognizers"
+recognizers = ["SgFinRecognizer"]
+shipped = false
+
+[class.SG_UEN]
+covers = ["other_id/register"]
+source = "recognizers"
+country = "SG"
+country_source = "recognizers"
+recognizers = ["SgUenRecognizer"]
+note = "A Singapore business entity number."
+shipped = false
+
+[class.AU_ABN]
+covers = ["other_id/register"]
+source = "recognizers"
+country = "AU"
+country_source = "recognizers"
+recognizers = ["AuAbnRecognizer"]
+shipped = false
+
+[class.AU_ACN]
+covers = ["other_id/register"]
+source = "recognizers"
+country = "AU"
+country_source = "recognizers"
+recognizers = ["AuAcnRecognizer"]
+shipped = false
+
+[class.AU_TFN]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "AU"
+country_source = "recognizers"
+recognizers = ["AuTfnRecognizer"]
+shipped = false
+
+[class.AU_MEDICARE]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "AU"
+country_source = "recognizers"
+recognizers = ["AuMedicareRecognizer"]
+shipped = false
+
+[class.NG_NIN]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "NG"
+country_source = "recognizers"
+recognizers = ["NgNinRecognizer"]
+shipped = false
+
+[class.NG_VEHICLE_REGISTRATION]
+covers = ["vehicle/plate"]
+source = "recognizers"
+country = "NG"
+country_source = "recognizers"
+recognizers = ["NgVehicleRegistrationRecognizer"]
+shipped = false
+
+[class.IN_PAN]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "IN"
+country_source = "recognizers"
+recognizers = ["InPanRecognizer"]
+shipped = false
+
+[class.IN_AADHAAR]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "IN"
+country_source = "recognizers"
+recognizers = ["InAadhaarRecognizer"]
+shipped = false
+
+[class.IN_VEHICLE_REGISTRATION]
+covers = ["vehicle/plate"]
+source = "recognizers"
+country = "IN"
+country_source = "recognizers"
+recognizers = ["InVehicleRegistrationRecognizer"]
+shipped = false
+
+[class.IN_PASSPORT]
+covers = ["document_id/passport"]
+source = "recognizers"
+country = "IN"
+country_source = "recognizers"
+recognizers = ["InPassportRecognizer"]
+shipped = false
+
+[class.IN_GSTIN]
+covers = ["other_id/register"]
+source = "recognizers"
+country = "IN"
+country_source = "recognizers"
+recognizers = ["InGstinRecognizer"]
+note = "An Indian business tax number."
+shipped = false
+
+[class.PH_PASSPORT]
+covers = ["document_id/passport"]
+source = "recognizers"
+country = "PH"
+country_source = "recognizers"
+recognizers = ["PhPassportRecognizer"]
+shipped = false
+
+[class.PH_TIN]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "PH"
+country_source = "recognizers"
+recognizers = ["PhTinRecognizer"]
+shipped = false
+
+[class.PH_UMID]
+covers = ["document_id/id_card", "national_id/other"]
+source = "recognizers"
+country = "PH"
+country_source = "recognizers"
+recognizers = ["PhUmidRecognizer"]
+note = "The number of a Philippine unified ID card."
+shipped = false
+
+[class.ZA_COMPANY_REGISTRATION]
+covers = ["other_id/register"]
+source = "recognizers"
+country = "ZA"
+country_source = "recognizers"
+recognizers = ["ZaCompanyRegistrationRecognizer"]
+shipped = false
+
+[class.ZA_DRIVER_LICENSE]
+covers = ["document_id/drivers_license"]
+source = "recognizers"
+country = "ZA"
+country_source = "recognizers"
+recognizers = ["ZaDriverLicenseRecognizer"]
+shipped = false
+
+[class.ZA_ID_NUMBER]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "ZA"
+country_source = "recognizers"
+recognizers = ["ZaIdNumberRecognizer"]
+shipped = false
+
+[class.ZA_INCOME_TAX_NUMBER]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "ZA"
+country_source = "recognizers"
+recognizers = ["ZaIncomeTaxNumberRecognizer"]
+shipped = false
+
+[class.ZA_LICENSE_PLATE]
+covers = ["vehicle/plate"]
+source = "recognizers"
+country = "ZA"
+country_source = "recognizers"
+recognizers = ["ZaLicensePlateRecognizer"]
+shipped = false
+
+[class.ZA_MOBILE_NUMBER]
+covers = ["phone"]
+source = "recognizers"
+country = "ZA"
+country_source = "recognizers"
+recognizers = ["ZaMobileNumberRecognizer"]
+shipped = false
+
+[class.ZA_TELEPHONE_NUMBER]
+covers = ["phone"]
+source = "recognizers"
+country = "ZA"
+country_source = "recognizers"
+recognizers = ["ZaTelephoneNumberRecognizer"]
+shipped = false
+
+[class.ZA_PASSPORT]
+covers = ["document_id/passport"]
+source = "recognizers"
+country = "ZA"
+country_source = "recognizers"
+recognizers = ["ZaPassportRecognizer"]
+shipped = false
+
+[class.ZA_TRAFFIC_REGISTER_NUMBER]
+covers = ["national_id/other", "other_id/register"]
+source = "code"
+country = "ZA"
+country_source = "recognizers"
+recognizers = ["ZaTrafficRegisterNumberRecognizer"]
+note = "\"13-digit identifiers assigned to foreigners and organisations on the eNaTIS system\": a person's (national_id/other) or a firm's (other_id/register); our reading."
+shipped = false
+
+[class.ZA_VAT_NUMBER]
+covers = ["other_id/register"]
+source = "recognizers"
+country = "ZA"
+country_source = "recognizers"
+recognizers = ["ZaVatNumberRecognizer"]
+shipped = false
+
+[class.CA_SIN]
+covers = ["national_id/other"]
+source = "recognizers"
+country = "CA"
+country_source = "recognizers"
+recognizers = ["CaSinRecognizer"]
+note = "A Canadian Social Insurance Number."
+shipped = false
+
+[class.CA_POSTAL_CODE]
+covers = ["address/postcode"]
+source = "recognizers"
+country = "CA"
+country_source = "recognizers"
+recognizers = ["CaPostalCodeRecognizer"]
+shipped = false

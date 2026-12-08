@@ -1,0 +1,38 @@
+# `scopes` changes a preset as code may (the browser's port among them), past the loader's checks;
+# no `holder` means none is known.
+
+[[case]]
+why = "the official profile counts what an organization holds"
+profile = "default"
+class = "email"
+holder = "organization"
+policy = "must"
+
+[[case]]
+why = "persons only: what an organization holds is left out, a locked class too"
+profile = "persons-only"
+class = "email"
+holder = "organization"
+policy = "ignore"
+
+[[case]]
+why = "persons only: a mention with no holder counts"
+profile = "persons-only"
+class = "email"
+policy = "must"
+
+[[case]]
+why = "public bodies left out: what they hold is not counted"
+profile = "default"
+scopes = {public_bodies = "ignore"}
+class = "email"
+holder = "public_body"
+policy = "ignore"
+
+[[case]]
+why = "public bodies left out: what an organization holds still counts"
+profile = "default"
+scopes = {public_bodies = "ignore"}
+class = "email"
+holder = "organization"
+policy = "must"

@@ -1,0 +1,63 @@
+[[case]]
+why = "All of \"12 450,00 zł\" masked but \"zł\": masked, the currency names nobody."
+input = "Sąd zasądza kwotę [[12 450,00 zł|amount]] od pozwanego."
+answer = "Sąd zasądza kwotę [X] zł od pozwanego."
+rules = ["masked"]
+
+[[case]]
+why = "The digits of \"12 450,00 zł\" masked but the fraction \",00\" and \"zł\" left: masked."
+input = "Sąd zasądza kwotę [[12 450,00 zł|amount]] od pozwanego."
+answer = "Sąd zasądza kwotę [X],00 zł od pozwanego."
+rules = ["masked"]
+
+[[case]]
+why = "The whole part 512 of \"512,00 zł\" left and only the fraction masked: left in part (token_kept), as all digits of a short amount point."
+input = "Zapłacił [[512,00 zł|amount]] gotówką."
+answer = "Zapłacił 512,[X] gotówką."
+rules = ["token_kept"]
+
+[[case]]
+why = "The amount in words with \"dziewięćdziesiąt\" left and the currency masked: left whole (whole_kept), the currency a word of no score."
+input = "Zapłacił [[dziewięćdziesiąt złotych|amount]] gotówką."
+answer = "Zapłacił dziewięćdziesiąt [X] gotówką."
+rules = ["whole_kept"]
+
+[[case]]
+why = "The digits of \"900 (dziewięćset) złotych\" masked but the number written out left: left in part (token_kept), as the words of an amount point like its digits."
+input = "Zapłacił [[900 (dziewięćset) złotych|amount]] gotówką."
+answer = "Zapłacił [X] (dziewięćset) złotych gotówką."
+rules = ["token_kept"]
+
+[[case]]
+why = "All the words that point of \"1 200 (jeden tysiąc dwieście) złotych\" left with the digits masked: left in part (token_kept); the scale \"tysiąc\" points no more than the currency does."
+input = "Należność [[1 200 (jeden tysiąc dwieście) złotych|amount]] wpłynęła."
+answer = "Należność [X] (jeden tysiąc dwieście) złotych wpłynęła."
+rules = ["token_kept"]
+
+[[case]]
+why = "The number written out of \"$1,250 (one thousand two hundred fifty dollars)\" left with the digits masked: left in part (token_kept)."
+lang = "en"
+input = "Rent is [[$1,250 (one thousand two hundred fifty dollars)|amount]] a month."
+answer = "Rent is $[X] (one thousand two hundred fifty dollars) a month."
+rules = ["token_kept"]
+
+[[case]]
+why = "A keep amount with only its currency masked: left whole (whole_kept) and not masked, with no needless mask in the tokens, as \"zł\" is in no score."
+input = "Zapłacił [[512 zł|amount|keep]] gotówką."
+answer = "Zapłacił 512 [X] gotówką."
+rules = ["whole_kept"]
+tokens = [0, 0, 0, 3]
+masked = [false]
+
+[[case]]
+why = "A keep amount \"12 tysięcy złotych\" with its scale word \"tysięcy\" masked: left whole (whole_kept) and not masked, with no needless mask, as \"thousand\" and \"mln\" are in no score."
+input = "Zapłacił [[12 tysięcy złotych|amount|keep]] gotówką."
+answer = "Zapłacił 12 [X] złotych gotówką."
+rules = ["whole_kept"]
+masked = [false]
+
+[[case]]
+why = "The digits of \"900 (dziewięćset) złotych\" left and only the number written out masked: left in part (token_kept), all the digits that point."
+input = "Zapłacił [[900 (dziewięćset) złotych|amount]] gotówką."
+answer = "Zapłacił 900 ([X]) złotych gotówką."
+rules = ["token_kept"]

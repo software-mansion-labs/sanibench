@@ -1,0 +1,209 @@
+# bards.ai EU PII v3: the classes of its config.json, read from the card for four and from the name for the rest.
+
+[tool]
+title = "bards.ai EU PII v3"
+kind = "model"
+model = "bardsai/eu-pii-anonimization-multilang-v3 through pii_detector.py (the decoder its repository ships)"
+version = "Hugging Face revision 091984b5fbce4c161abc4776ed0f4e3206e1b374"
+languages = "the 24 official EU languages (the card)"
+switch = "none in the model; a class is switched off by leaving its spans out of the result"
+long_texts = "the decoder's windows: 512 tokens, overlap 128"
+
+[source.config]
+what = "id2label of the snapshot: the 37 classes"
+where = "https://huggingface.co/bardsai/eu-pii-anonimization-multilang-v3/blob/091984b5fbce4c161abc4776ed0f4e3206e1b374/config.json"
+read = "2026-11-12"
+
+[source.decoder]
+what = "the decoder: windows of 512 tokens with stride 128; anonymize(text, labels=None) redacts all labels by default"
+where = "https://huggingface.co/bardsai/eu-pii-anonimization-multilang-v3/blob/091984b5fbce4c161abc4776ed0f4e3206e1b374/pii_detector.py"
+read = "2026-11-12"
+
+[source.card]
+what = "the model card, titled \"EU PII Anonimization Multilingual Detector v3\": the labels, four of them described; the windows"
+where = "https://huggingface.co/bardsai/eu-pii-anonimization-multilang-v3"
+read = "2026-12-01"
+
+[source.ours]
+what = "SaniBench's choices where the vendor gives none"
+where = "external_tools/bardsai_eu_pii_v3/sanitize.py"
+read = "2026-11-12"
+
+[setting.window_tokens]
+value = [512, 128]
+source = "decoder"
+
+[setting.device]
+value = "cpu"
+source = "ours"
+note = "Ours, for every model: a rerun gives the same answers. The decoder's own default is cuda when available, else cpu, so cpu is also its default on a machine without CUDA."
+
+[class.PERSON_NAME]
+covers = ["person/private", "person/representative", "person/official", "person/cited", "person/initials"]
+source = "config"
+
+[class.PERSON_ALIAS]
+covers = ["person/private"]
+source = "config"
+note = "Read from the name."
+
+[class.PERSON_IDENTIFIER]
+covers = ["national_id/pesel", "national_id/nip", "national_id/other", "national_id/ssn_last4"]
+source = "config"
+note = "A person's national number; read from the name. The card puts NIP under ORGANIZATION_IDENTIFIER, so covering national_id/nip here is our reading."
+
+[class.PERSON_ATTRIBUTE]
+covers = ["age/over89", "age/other"]
+source = "config"
+note = "Of the SaniBench labels only the age; read from the name."
+
+[class.PERSON_ROLE_OR_TITLE]
+covers = ["occupation/unique", "occupation/other"]
+source = "config"
+
+[class.DATE_OF_BIRTH]
+covers = ["date_of_birth"]
+source = "config"
+
+[class.DATE_TIME]
+covers = ["date/personal", "date/other"]
+source = "config"
+note = "The card: \"dates and times that are not a date of birth\"."
+
+[class.ORGANIZATION_NAME]
+covers = ["organization/firm", "organization/cited", "organization/sole_trader", "organization/brand", "organization/court", "organization/authority", "organization/central"]
+source = "config"
+
+[class.ORGANIZATION_IDENTIFIER]
+covers = ["national_id/nip", "national_id/regon", "other_id/register"]
+source = "config"
+note = "The card: company registration and VAT numbers (NIP, REGON) are not personal IDs."
+
+[class.PROPER_NAME]
+covers = []
+source = "config"
+note = "The card lists it without describing it; no class: our reading."
+
+[class.LOCATION]
+covers = ["address/city", "location/town", "location/gmina", "location/region", "location/country", "location/eu"]
+source = "config"
+
+[class.POSTAL_ADDRESS]
+covers = ["address/street", "address/postcode", "address/city", "location/region"]
+source = "config"
+
+[class.GEO_LOCATION]
+covers = []
+source = "config"
+note = "Coordinates, read from the name; a person's GPS position is not labelled."
+
+[class.EMAIL_ADDRESS]
+covers = ["email"]
+source = "config"
+
+[class.PHONE_NUMBER]
+covers = ["phone", "phone/masked"]
+source = "config"
+
+[class.CONTACT_HANDLE]
+covers = ["online_id"]
+source = "config"
+note = "A login or a handle; read from the name."
+
+[class.IP_ADDRESS]
+covers = ["online_id", "other_id/lookalike"]
+source = "config"
+
+[class.IDENTIFYING_LINK]
+covers = ["url/identifying"]
+source = "config"
+note = "The card: a link that points to a person (profile pages, personal sites)."
+
+[class.URL]
+covers = ["url/identifying", "url"]
+source = "config"
+note = "The card: \"any other web address\". It covers url/identifying because a firm's domain is a URL here."
+
+[class.DOCUMENT_IDENTIFIER]
+covers = ["document_id/id_card", "document_id/passport", "document_id/drivers_license"]
+source = "config"
+
+[class.DOCUMENT_REFERENCE]
+covers = ["case_ref/court", "case_ref/cited", "case_ref/insolvency", "case_ref/prosecutor", "case_ref/office", "other_id/reference", "other_id/resolution"]
+source = "config"
+note = "A case, file, contract or invoice number; read from the name."
+
+[class.ACCOUNT_IDENTIFIER]
+covers = ["other_id/reference", "online_id"]
+source = "config"
+note = "Read from the name."
+
+[class.BANK_ACCOUNT_IDENTIFIER]
+covers = ["account/number", "account/masked", "account/bank_code"]
+source = "config"
+note = "Includes a bank's code (BIC, routing number); read from the name."
+
+[class.PAYMENT_CARD]
+covers = ["card/number", "card/last4"]
+source = "config"
+
+[class.PAYMENT_CARD_SECURITY]
+covers = ["secret"]
+source = "config"
+
+[class.AUTH_SECRET]
+covers = ["secret", "secret/masked"]
+source = "config"
+
+[class.DEVICE_IDENTIFIER]
+covers = ["other_id/reference"]
+source = "config"
+note = "Our reading: a serial number is other_id/reference."
+
+[class.VEHICLE_IDENTIFIER]
+covers = ["vehicle/plate", "vehicle/vin"]
+source = "config"
+
+[class.FINANCIAL_AMOUNT]
+covers = ["amount"]
+source = "config"
+
+[class.HEALTH_DATA]
+covers = []
+source = "config"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.BIOMETRIC_DATA]
+covers = []
+source = "config"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.ETHNIC_ORIGIN]
+covers = []
+source = "config"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.POLITICAL_OPINION]
+covers = []
+source = "config"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.RELIGION_OR_BELIEF]
+covers = []
+source = "config"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.SEXUAL_ORIENTATION]
+covers = []
+source = "config"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.TRADE_UNION_MEMBERSHIP]
+covers = []
+source = "config"
+note = "No SaniBench class: special categories are not labelled."
+
+[class.CRIMINAL_OFFENCE_DATA]
+covers = []
+source = "config"
+note = "No SaniBench class: data on offences are not labelled."

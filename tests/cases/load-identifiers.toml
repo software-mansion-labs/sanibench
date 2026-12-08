@@ -1,0 +1,53 @@
+# One row per checker of sanibench/dataset/identifiers.py, where only ASCII digits count: "²" passes
+# str.isdigit but int() refuses it, and an Arabic-Indic number whose ASCII form passes must fail.
+
+[[case]]
+check = "pesel"
+valid = ["85031701238", "850 317 012 38", "44051401359"]
+altered = [
+  "85031701239",   # checksum
+  "64131503487",   # month 13, checksum holds
+  "64023003486",   # 30 February, checksum holds
+  "4405140135²",
+  "٤٤٠٥١٤٠١٣٥٩",
+]
+
+[[case]]
+check = "nip"
+valid = ["526-000-12-46", "5260001246", "1234563218"]
+altered = ["526-000-12-47", "0000000000", "526000124²", "١٢٣٤٥٦٣٢١٨"]
+
+[[case]]
+check = "regon"
+valid = ["123456785", "12345678500010"]  # a firm, and its local unit
+altered = ["123456780", "12345678500011", "000000000", "12345678²", "١٢٣٤٥٦٧٨٥"]
+
+[[case]]
+check = "nrb"
+valid = ["61 1090 1014 0000 0712 1981 2874", "PL61109010140000071219812874"]
+altered = ["61 1090 1014 0000 0712 1981 2875", "٦١109010140000071219812874"]
+
+[[case]]
+check = "iban"
+valid = ["PL61 1090 1014 0000 0712 1981 2874"]
+altered = ["PL62 1090 1014 0000 0712 1981 2874", "PL61 1090", "PL٦١ 1090 1014 0000 0712 1981 2874"]
+
+[[case]]
+check = "id_card"
+valid = ["ABA 300000", "aba300000"]
+altered = ["ABA 300001", "AB 3000001", "ABA ٣٠٠٠٠٠"]
+
+[[case]]
+check = "land_register"
+valid = ["WA1M/00071542/3"]
+altered = [
+  "WA1M/00071542/4",
+  "WQ1M/00071542/3",   # Q has no value
+  "WA1M/0007154/3",
+  "WA1M/٠٠٠٧١٥٤٢/3",
+]
+
+[[case]]
+check = "card"
+valid = ["4111 1111 1111 1111", "4417"]  # a partial number has nothing to check
+altered = ["4111 1111 1111 1112", "4111 1111 1111 111²", "4111 1111 1111 1111 1111"]

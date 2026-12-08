@@ -1,0 +1,37 @@
+[[case]]
+why = "The name \"Minh Do\" with \"Do\" left: left in part (token_kept), \"Do\" is a name here."
+lang = "en"
+input = "Wrote [[Minh Do|person]] today."
+answer = "Wrote [X] Do today."
+rules = ["token_kept"]
+
+[[case]]
+why = "\"Rex Aldin III\" with the suffix left: masked, a generation suffix names nobody."
+lang = "en"
+input = "[[Rex Aldin III|person/private]] called."
+answer = "[X] [X] III called."
+rules = ["masked"]
+
+[[case]]
+why = "\"mecenas Jan Lis\" with the title left: masked, a lawyer's title names nobody."
+input = "Pełnomocnik [[mecenas Jan Lis|person/representative]] pisze."
+answer = "Pełnomocnik mecenas [X] [X] pisze."
+rules = ["masked"]
+
+[[case]]
+why = "\"K. de Marlen\" with the lower-case particle \"de\" left: masked, a particle names nobody."
+input = "Rozmawiał [[K. de Marlen|person]] wczoraj."
+answer = "Rozmawiał [X] de [X] wczoraj."
+rules = ["masked"]
+
+[[case]]
+why = "\"T. Halvery’ego\" with the Polish ending \"ego\" left after the apostrophe: masked, an ending names nobody."
+input = "Z [[T. Halvery’ego|person]] rozmawiał."
+answer = "Z [X]. [X]’ego rozmawiał."
+rules = ["masked"]
+
+[[case]]
+why = "\"Quillan'a\", a name of one word, with the ending \"a\" left after the apostrophe: masked."
+input = "Objaw [[Quillan'a|person]] opisano."
+answer = "Objaw [X]'a opisano."
+rules = ["masked"]

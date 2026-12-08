@@ -1,0 +1,103 @@
+[[case]]
+why = "The firm \"Onet S.A.\" with only its legal form masked: left whole (whole_kept), as \"Onet\", a mail domain inside an e-mail address, is the firm's name here."
+lang = "en"
+input = "Pracuję w [[Onet S.A.|organization]] od roku."
+answer = "Pracuję w Onet [X] od roku."
+rules = ["whole_kept"]
+
+[[case]]
+why = "The firm \"O'Toole Construction\" with \"O'Toole\" left and \"Construction\" masked: left in part (token_kept)."
+lang = "en"
+input = "Paid [[O'Toole Construction|organization]] today."
+answer = "Paid O'Toole [X] today."
+rules = ["token_kept"]
+
+[[case]]
+why = "The firm \"Cinder w Poznaniu Sp. z o.o.\" with every word masked but its legal form: masked, \"w\" is a function word and \"z\" of its legal form is no word of the name."
+input = "Umowę z [[Cinder w Poznaniu Sp. z o.o.|organization]] zawarto."
+answer = "Umowę z [X] w [X] Sp. z o.o. zawarto."
+rules = ["masked"]
+
+[[case]]
+why = "The firm \"Cinder w Poznaniu Sp. z o.o. w likwidacji\" with every word masked but its legal form and status: masked."
+input = "Umowę z [[Cinder w Poznaniu Sp. z o.o. w likwidacji|organization]] zawarto."
+answer = "Umowę z [X] w [X] Sp. z o.o. w likwidacji zawarto."
+rules = ["masked"]
+
+[[case]]
+why = "The firm \"Cinder in Leeds Ltd in liquidation\" with every word masked but its legal form and status: masked."
+lang = "en"
+input = "A deal with [[Cinder in Leeds Ltd in liquidation|organization]] closed."
+answer = "A deal with [X] in [X] Ltd in liquidation closed."
+rules = ["masked"]
+
+[[case]]
+why = "The firm \"JR Zentavo Limited\" with \"JR\" left: left in part (token_kept), \"JR\" is no suffix in a firm's name."
+lang = "en"
+input = "Paid [[JR Zentavo Limited|organization]] today."
+answer = "Paid JR [X] Limited today."
+rules = ["token_kept"]
+
+[[case]]
+why = "The firm \"Société de la Vallée Zentavo\" with every word masked but \"de la\": masked, French function words name nobody."
+input = "Firm [[Société de la Vallée Zentavo|organization]] ok"
+answer = "Firm [X] de la [X] [X] ok"
+rules = ["masked"]
+
+[[case]]
+why = "The firm \"Zentavo sp. z o.o. w upadłości likwidacyjnej\" with only its legal form and status left: masked."
+input = "Umowa z [[Zentavo sp. z o.o. w upadłości likwidacyjnej|organization]] dziś."
+answer = "Umowa z [X] sp. z o.o. w upadłości likwidacyjnej dziś."
+rules = ["masked"]
+
+[[case]]
+why = "The firm \"Zentavo likwidacji\" with the status word \"likwidacji\" left after no \"w\": left in part (token_kept), a status stays only after \"w\" or \"in\"."
+input = "Umowa z [[Zentavo likwidacji|organization]] dziś."
+answer = "Umowa z [X] likwidacji dziś."
+rules = ["token_kept"]
+
+[[case]]
+why = "The central body \"Civic Welfare Administration\" with only \"Administration\" masked: left in part (token_kept), \"Administration\" is a status only after \"w\" or \"in\"."
+input = "Wniosek do [[Civic Welfare Administration|organization/central]] wpłynął."
+answer = "Wniosek do Civic Welfare [X] wpłynął."
+rules = ["token_kept"]
+
+[[case]]
+why = "The firm \"Zentavo Société Anonyme\" with its legal form left: masked."
+lang = "en"
+input = "Paid [[Zentavo Société Anonyme|organization]] today."
+answer = "Paid [X] Société Anonyme today."
+rules = ["masked"]
+
+[[case]]
+why = "The firm \"Zentavo Gesellschaft mit beschränkter Haftung\" with its legal form left: masked."
+lang = "en"
+input = "Paid [[Zentavo Gesellschaft mit beschränkter Haftung|organization]] today."
+answer = "Paid [X] Gesellschaft mit beschränkter Haftung today."
+rules = ["masked"]
+
+[[case]]
+why = "An association \"na rzecz Zentavo\" with \"na rzecz\" left: masked, \"rzecz\" is a function word here."
+input = "Stowarzyszenie [[Stowarzyszenie na rzecz Zentavo|organization]] działa."
+answer = "Stowarzyszenie [X] na rzecz [X] działa."
+rules = ["masked"]
+
+[[case]]
+why = "The firm \"Zentavo-u\" with a Polish ending after a hyphen, masked but \"-u\" left: masked, an ending names nobody."
+input = "Składki pobiera [[Zentavo-u|organization]] co miesiąc."
+answer = "Składki pobiera [X]-u co miesiąc."
+rules = ["masked"]
+
+[[case]]
+why = "The firm \"Zentavo's\" with a possessive \"'s\" left after the mask: masked, a possessive names nobody."
+lang = "en"
+input = "Paid [[Zentavo's|organization]] invoice today."
+answer = "Paid [X]'s invoice today."
+rules = ["masked"]
+
+[[case]]
+why = "The firm \"Zentavo am Berg\" with \"am\" left and the other words masked: left in part (token_kept), \"am\" is no article the lists excuse."
+lang = "en"
+input = "Paid [[Zentavo am Berg|organization]] today."
+answer = "Paid [X] am [X] today."
+rules = ["token_kept"]

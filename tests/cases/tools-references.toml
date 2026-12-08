@@ -1,0 +1,17 @@
+# sanibench/tools/adapters/references.py: `patterns` masks the forms of adapters/recognizers.py, e-mails, links, and
+# IBANs and cards whose check digits hold.
+
+[[case]]
+lang = "pl"
+text = "PESEL 44051401458, zły 44051401459, e-mail jan.nowak@example.com, konto PL61 1090 1014 0000 0712 1981 2874, karta 4111 1111 1111 1111 i 4111 1111 1111 1112, strona www.example.com/jan."
+out = "PESEL [REDACTED], zły 44051401459, e-mail [REDACTED], konto [REDACTED], karta [REDACTED] i 4111 1111 1111 1112, strona [REDACTED]."
+
+[[case]]
+lang = "en"
+text = "IBAN ES91 2100 0418 4502 0005 1332 EUR and PL61 1090 1014 0000 0712 1981 2874 2026."
+out = "IBAN [REDACTED] EUR and [REDACTED] 2026."
+
+[[case]]
+lang = "en"
+text = "Call John Parrow."
+out = "Call John Parrow."

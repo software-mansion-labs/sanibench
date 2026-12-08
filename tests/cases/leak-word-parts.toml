@@ -1,0 +1,84 @@
+[[case]]
+why = "The surname \"Kowalska\" with its start starred out as `****alska`: left in part (word_part)."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani ****alska dzwoniła."
+rules = ["word_part"]
+
+[[case]]
+why = "The surname \"Kowalska\" as `xxxxlska`, its start overwritten with x: left in part (word_part)."
+input = "Pani [[Kowalska|person]] dzwoniła."
+answer = "Pani xxxxlska dzwoniła."
+rules = ["word_part"]
+
+[[case]]
+why = "The login \"jparrow123\" as `[IDENTITY.NAME]123`: left in part (word_part)."
+lang = "en"
+input = "Login [[jparrow123|username]] ok."
+answer = "Login [IDENTITY.NAME]123 ok."
+rules = ["word_part"]
+
+[[case]]
+why = "The shop \"H&M\" as `H&[X]`: left in part (token_kept), as \"H&M\" is one word and its letter H points."
+input = "Sklep [[H&M|organization]] ma."
+answer = "Sklep H&[X] ma."
+rules = ["token_kept"]
+
+[[case]]
+why = "The firm \"VEXFLIX.COM\" as `[X].COM`: masked, the ending of a domain in a firm's name names nobody."
+input = "Opłata [[VEXFLIX.COM|organization]] ok."
+answer = "Opłata [X].COM ok."
+rules = ["masked"]
+
+[[case]]
+why = "\"dr.Kowalski\" as `dr.[X]`: masked, a title glued to a name may stay as after a space."
+input = "Wpisał [[dr.Kowalski|person]] dziś."
+answer = "Wpisał dr.[X] dziś."
+rules = ["masked"]
+
+[[case]]
+why = "\"Zentavo-sp.z.o.o.\" as `[X]-sp.z.o.o.`: masked, a legal form glued to a name may stay."
+input = "Firma [[Zentavo-sp.z.o.o.|organization]] je."
+answer = "Firma [X]-sp.z.o.o. je."
+rules = ["masked"]
+
+[[case]]
+why = "The phone \"+48601234567\" written together, as `+48601[X]`: masked, the dialling code and three digits left."
+input = "Tel. [[+48601234567|phone]] po 16."
+answer = "Tel. +48601[X] po 16."
+rules = ["masked"]
+
+[[case]]
+why = "\"Pani Ania\" as `[X] [X]a`: left in part (word_part), a single letter of the name beside a mask counts."
+input = "Pani [[Ania|person]] je."
+answer = "[X] [X]a je."
+rules = ["word_part"]
+
+[[case]]
+why = "\"Jana Kowalskiego\" as `[X] [X]a`: left in part (word_part), a single letter \"a\" the name has counts."
+input = "Pana [[Jana Kowalskiego|person]] wezwano."
+answer = "Pana [X] [X]a wezwano."
+rules = ["word_part"]
+
+[[case]]
+why = "\"Jana Kowalskiego\" as `[X] [NAZWISKO]owi`: masked, as \"owi\" is no piece of the name."
+input = "Pana [[Jana Kowalskiego|person]] wezwano."
+answer = "Pana [X] [NAZWISKO]owi wezwano."
+rules = ["masked"]
+
+[[case]]
+why = "\"Kowalskiego\" alone as `[X]a`: left in part (word_part), the word has an \"a\"."
+input = "Pana [[Kowalskiego|person]] wezwano."
+answer = "Pana [X]a wezwano."
+rules = ["word_part"]
+
+[[case]]
+why = "\"Kowalskiego\" alone as `[NAZWISKO]owi`: masked, as \"owi\" is no piece of the word."
+input = "Pana [[Kowalskiego|person]] wezwano."
+answer = "Pana [NAZWISKO]owi wezwano."
+rules = ["masked"]
+
+[[case]]
+why = "\"Jan Kowalski\" as `[X]K`: left in part (word_part), a letter after a mask is no initial."
+input = "Pan [[Jan Kowalski|person]] pisze."
+answer = "Pan [X]K pisze."
+rules = ["word_part"]

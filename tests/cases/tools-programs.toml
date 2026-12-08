@@ -1,0 +1,46 @@
+# Programs for tools-commands.toml; EXTERNAL stands for the folder external_tools.
+
+[program]
+numbers = '''
+import re
+import sys
+
+sys.path.insert(0, EXTERNAL)
+
+from jsonl_tool import run
+
+
+def find(text, lang):
+    if text.startswith("boom:"):
+        raise ValueError(f"cannot read {text[5:]}")
+    if "boom" in text:
+        raise ValueError("cannot read this one")
+    return [(m.start(), m.end(), "num", 0.5) for m in re.finditer(r"\d+", text)]
+
+
+run(lambda args: find, lambda: {"fake": "1.0"})
+'''
+# A lone surrogate, which no file can hold.
+unwritable = '''
+import sys
+
+sys.path.insert(0, EXTERNAL)
+
+from jsonl_tool import run
+
+run(lambda args: lambda text, lang: "zły \ud800" if text == "zły" else text.upper(), lambda: {})
+'''
+bytes = '''
+import sys
+
+open(sys.argv[2], "wb").write(b'{"id": "0", "text": "\xff"}\n{"id": "1", "text": "ok"}\n')
+'''
+argv = '''
+import json
+import sys
+
+print(json.dumps({"argv": sys.argv[1:]}))
+'''
+null = "print('null')"
+exits = "raise SystemExit(2)"
+not_a_program = "no program"

@@ -1,0 +1,24 @@
+# Choices the class table holds (changing one makes a new version): `field`'s sorted distinct values, or their `counts`,
+# over the classes whose fields equal `where` (all if empty).
+
+[[case]]
+why = "63 classes by level: a class added, merged or moved to another level is seen here"
+where = {}
+field = "level"
+counts = { locked = 19, standard = 13, contested = 22, context = 9 }
+
+[[case]]
+why = "an age over 89 has to go"
+where = {id = "age/over89"}
+field = "default"
+values = ["must"]
+
+[[case]]
+why = "the table has only the labels the leak rule and the data know: a new label is a decision, not a typo"
+where = {}
+field = "label"
+values = [
+  "account", "address", "age", "amount", "card", "case_ref", "date", "date_of_birth", "document_id",
+  "email", "location", "national_id", "occupation", "online_id", "organization", "other_id",
+  "person", "phone", "secret", "url", "vehicle",
+]

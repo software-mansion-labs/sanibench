@@ -1,0 +1,117 @@
+# The test writes a profile "mine" with every open class `must` (`ignore` for holders in
+# `left_out`), then the row's edits; `same`: its digest equals that of every class `must`.
+
+[[case]]
+why = "a comment changes nothing"
+extra = "# a comment\n"
+same = true
+
+[[case]]
+why = "the name changes nothing"
+profile = {name = "other"}
+same = true
+
+[[case]]
+why = "a locked class may be listed as must, and is must when left out"
+policies = {"person/private" = "must"}
+same = true
+
+[[case]]
+why = "leaving out organizations leaves out public bodies too"
+profile = {organizations = "ignore", public_bodies = "ignore"}
+left_out = ["organization", "public_body"]
+scopes = ["ignore", "ignore"]
+same = false
+
+[[case]]
+why = "a profile may leave out only what public bodies hold"
+profile = {public_bodies = "ignore"}
+left_out = ["public_body"]
+scopes = ["count", "ignore"]
+same = false
+
+[[case]]
+why = "a class switched changes it"
+policies = {"person/official" = "keep"}
+same = false
+
+[[case]]
+why = "a locked class kept"
+policies = {"person/private" = "keep"}
+message = "mine.toml: person/private is locked, its policy is always must"
+
+[[case]]
+why = "a locked class not counted"
+policies = {"person/private" = "ignore"}
+message = "mine.toml: person/private is locked, its policy is always must"
+
+[[case]]
+why = "a class the table does not have"
+policies = {"person/nobody" = "must"}
+message = "mine.toml: unknown classes person/nobody, see docs/CLASSES.md"
+
+[[case]]
+why = "the official profile gives policies of its own beside the class table's defaults"
+profile = {name = "default"}
+file = "default"
+message = "default.toml: the official profile takes its policies from the class table"
+
+[[case]]
+why = "a class without a policy"
+policies = {"person/official" = ""}
+message = "mine.toml: person/official has no policy"
+
+[[case]]
+why = "a policy of the earlier label scheme that profiles do not have"
+policies = {"person/official" = "context"}
+message = "mine.toml: person/official 'context' is not one of must, keep, ignore"
+
+[[case]]
+why = "a class only organizations hold is ignore where they are left out"
+profile = {organizations = "ignore", public_bodies = "ignore"}
+left_out = ["organization", "public_body"]
+policies = {"organization/firm" = "must"}
+message = "mine.toml: organization/firm is held by organizations, which this profile leaves out: its policy is ignore"
+
+[[case]]
+why = "a class only public bodies hold is ignore where they are left out"
+profile = {public_bodies = "ignore"}
+left_out = ["public_body"]
+policies = {"organization/court" = "must"}
+message = "mine.toml: organization/court is held by public bodies, which this profile leaves out"
+
+[[case]]
+why = "organizations is count or ignore"
+profile = {organizations = "drop"}
+message = "mine.toml: organizations is one of count, ignore"
+
+[[case]]
+why = "public_bodies is count or ignore"
+profile = {public_bodies = "drop"}
+message = "mine.toml: public_bodies is one of count, ignore"
+
+[[case]]
+why = "leaving out organizations but counting public bodies"
+profile = {organizations = "ignore", public_bodies = "count"}
+left_out = ["organization"]
+message = "mine.toml: organizations = ignore leaves out public bodies .* public_bodies is ignore"
+
+[[case]]
+why = "a missing title"
+replace = [["title = \"A profile\"\n", ""]]
+message = 'mine.toml: \[profile\] has name, title, source, organizations, public_bodies and may have documents'
+
+[[case]]
+why = "a key [profile] does not have"
+profile = {note = "x"}
+message = 'mine.toml: \[profile\] has name, title, source, organizations, public_bodies and may have documents'
+
+[[case]]
+why = "a section a profile does not have"
+extra = "[extra]\nx = 1\n"
+message = "mine.toml: unknown sections extra"
+
+[[case]]
+why = "a policy section that is a value"
+raw = "policy = 1\n[profile]\nname = \"mine\"\ntitle = \"A profile\"\nsource = \"A source\"\norganizations = \"count\"\n"
+message = "mine.toml: profile and policy are tables"

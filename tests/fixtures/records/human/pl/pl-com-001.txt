@@ -1,0 +1,10 @@
+---
+id: pl-com-001
+form: message
+domain: com
+source: team
+date: 2026-10
+labels: classes
+address_of.a1: p1
+---
+Dzień dobry, piszę w imieniu sąsiada, [[Tadeusza Wróbla|person/private@p1]] (PESEL [[71030815243|national_id/pesel@p1]]). Mieszka przy [[ul. Akacjowej 12/4|address/street@a1]] w [[Zamościu|address/city@a1]] i prosi o telefon pod numer [[+48 512 000 731|phone@p1]]. Pozdrawiam, [[Ewelina Grot|person/private@p2]]

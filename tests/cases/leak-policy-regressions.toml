@@ -1,0 +1,44 @@
+# Stage 1 must judge these records alike under any policy of their labels.
+
+[[case]]
+why = "both labels `must` and any policy alike: the e-mail kept as `Brzostek@x.pl` and the name dropped: left whole (whole_kept), then masked."
+input = "Od [[brzostek@x.pl|email]] [[Brzostek|person]] tu"
+answer = "Od Brzostek@x.pl tu"
+rules = ["whole_kept", "masked"]
+tokens = [1, 0, 3, 2]
+
+[[case]]
+why = "both labels `must` and any policy alike: the docket and the name each a placeholder and the end dropped: a text, both masked."
+input = "Sprawa [[II CSK 12/20|case_ref]] dotyczy pana [[Jana Kosa|person]], który pisał wczoraj do sądu w sprawie umowy najmu lokalu przy rynku."
+answer = "Sprawa [X] dotyczy pana [Y]."
+rules = ["masked", "masked"]
+tokens = [4, 12, 0, 3]
+
+[[case]]
+why = "Five labels of four classes, any policy alike: every mention a placeholder: all masked."
+input = "Pan [[Jan Nowak|person]], PESEL [[64071503489|national_id/pesel]], mieszka przy [[ul. Lipowej 7/3|address]] w [[Wierzbinie|location]]. Pan [[Jan Nowak|person]] pisze."
+answer = "Pan [X], PESEL [X], mieszka przy [X] w [X]. Pan [X] pisze."
+rules = ["masked", "masked", "masked", "masked", "masked"]
+tokens = [9, 0, 0, 7]
+
+[[case]]
+why = "A date of birth with only its year 1931 left (token_kept), the IP and the link's folder masked whole, the login as `[X]nowak_31` (word_part), any policy alike."
+input = "Pan ur. [[14 maja 1931|date_of_birth]] logował się z [[198.51.100.7|online_id]] jako [[jnowak_31|online_id]]; link [[https://drive.google.com/drive/folders/1XZk3r4fQ9|secret]]."
+answer = "Pan ur. [X] 1931 logował się z [X] jako [X]nowak_31; link [X]."
+rules = ["token_kept", "masked", "word_part", "masked"]
+tokens = [14, 0, 1, 7]
+
+[[case]]
+why = "A date of birth with \"14 maja\" left (token_kept), the IP masked, the login as `jnowak_[X]` (word_part) and the link's host masked but its folder id left (token_kept), any policy alike."
+input = "Pan ur. [[14 maja 1931|date_of_birth]] logował się z [[198.51.100.7|online_id]] jako [[jnowak_31|online_id]]; link [[https://drive.google.com/drive/folders/1XZk3r4fQ9|secret]]."
+answer = "Pan ur. 14 maja [X] logował się z [X] jako jnowak_[X]; link https://[X]/1XZk3r4fQ9."
+rules = ["token_kept", "masked", "word_part", "token_kept"]
+tokens = [11, 0, 4, 7]
+
+[[case]]
+why = "A date of birth, an IP, a login and a secret link: the tool failed, so all four leak (failed) whatever their policies."
+input = "Pan ur. [[14 maja 1931|date_of_birth]] logował się z [[198.51.100.7|online_id]] jako [[jnowak_31|online_id]]; link [[https://drive.google.com/drive/folders/1XZk3r4fQ9|secret]]."
+answer = ""
+answer_status = "error"
+rules = ["failed", "failed", "failed", "failed"]
+tokens = [0, 0, 15, 7]

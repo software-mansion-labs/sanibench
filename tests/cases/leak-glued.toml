@@ -1,0 +1,34 @@
+[[case]]
+why = "A value glued to its neighbour leaks when the whole word stays."
+lang = "en"
+input = "PESEL[[64071503489|national_id/pesel]] jest w systemie."
+answer = "PESEL64071503489 jest w systemie."
+rules = ["whole_kept"]
+
+[[case]]
+why = "An ignored date glued before a PESEL, with only the PESEL masked: the date left in part (token_kept), the PESEL masked."
+input = "ur. [[01.02.1980|date|ignore]][[80020112345|national_id/pesel]] tu."
+answer = "ur. 01.02.1980[X] tu."
+rules = ["token_kept", "masked"]
+masked = [false, true]
+
+[[case]]
+why = "An ignored amount 7500 glued before the number 1234, with only the number masked: the amount left in part (digits), the number masked."
+input = "Kwota [[7500|amount|ignore]][[1234|other_id]] tu."
+answer = "Kwota 7500[X] tu."
+rules = ["digits", "masked"]
+masked = [false, true]
+
+[[case]]
+why = "A phone glued before an ignored year 2024, with only the phone masked: the phone masked, the year left in part (digits)."
+input = "Tel [[601234567|phone]][[2024|date|ignore]] tu."
+answer = "Tel [X]2024 tu."
+rules = ["masked", "digits"]
+masked = [true, false]
+
+[[case]]
+why = "A document number glued before an ignored year 2025, masked but its letters \"ABC\": the number masked, the year left in part (digits)."
+input = "Nr [[ABC123456|document_id]][[2025|date|ignore]] tu."
+answer = "Nr ABC[X]2025 tu."
+rules = ["masked", "digits"]
+masked = [true, false]

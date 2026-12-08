@@ -1,0 +1,5 @@
+[[case]]
+why = "An IPv6 address with its group of letters only, \"adca\", left: left in part (token_kept), every group of it points."
+input = "Z [[2001:db8:a35e:adca:0:0:0:1|online_id]] ok."
+answer = "Z [X]:[X]:[X]:adca:[X]:[X]:[X]:[X] ok."
+rules = ["token_kept"]

@@ -1,0 +1,37 @@
+# Made-up numbers the recognizers of sanibench/tools/adapters/recognizers.py must not find.
+
+[[case]]
+text = "PESEL 83022817345"
+why = "The PESEL 83022817345 fails its check digit."
+
+[[case]]
+text = "PESEL 64131503487"
+why = "check digits hold, but month 13 does not exist"
+
+[[case]]
+text = "NIP 731-452-38-63"
+why = "The NIP 731-452-38-63 fails its check digit."
+
+[[case]]
+text = "REGON 72841563100018"
+why = "The fourteen-digit REGON 72841563100018 of a local unit fails its check digit."
+
+[[case]]
+text = "dowód osobisty ZRK 847215"
+why = "The identity card number ZRK 847215 fails its check digit."
+
+[[case]]
+text = "wpis do Krajowego Rejestru Sądowego 2019 r."
+why = "a year after the register's name"
+
+[[case]]
+text = "art. 10-120 Kodeksu pracy"
+why = "a citation that looks like a postcode"
+
+[[case]]
+text = "s. 12-345 Wydawnictwo"
+why = "pages"
+
+[[case]]
+text = "nr 12-345 Sąd"
+why = "a number, not a postcode, before a capitalised word"

@@ -1,0 +1,21 @@
+# `report._place`: `tools` as [name, F2, leak], `order` the names as they stand.
+
+[[case]]
+why = "F2 first, highest first, whatever the leak"
+tools = [["a", 0.5, 0.1], ["b", 0.7, 0.3]]
+order = ["b", "a"]
+
+[[case]]
+why = "a tie on F2 goes to the lower leak"
+tools = [["a", 0.5, 0.3], ["b", 0.5, 0.1]]
+order = ["b", "a"]
+
+[[case]]
+why = "a tie on F2 and the leak goes to the name"
+tools = [["b", 0.5, 0.1], ["a", 0.5, 0.1]]
+order = ["a", "b"]
+
+[[case]]
+why = "no F2 stands last, below an F2 of 0"
+tools = [["a", "none", 0.0], ["b", 0.0, 1.0]]
+order = ["b", "a"]

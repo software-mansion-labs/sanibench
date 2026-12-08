@@ -1,0 +1,24 @@
+[[case]]
+why = "An answer of no text masks every mention and every token."
+input = "Dzień dobry, piszę w sprawie mamy, [[Haliny Gawlicka|person@p1]] (PESEL [[64071503489|national_id/pesel]]). Od marca leczy się na stwardnienie rozsiane w Szpitalu im. Józefa Strusia. Mama mieszka przy [[ul. Lipowej 7/3|address]] w [[Zalesinie|location|ignore]]. Pani [[Halina|person@p1]] prosi o kontakt pod numerem [[+48 601 234 567|phone]]. Pozdrawiam, [[Marta Jodłowska|person@p2]]"
+answer = ""
+rules = ["masked", "masked", "masked", "masked", "masked", "masked", "masked"]
+tokens = [12, 30, 0, 0]
+
+[[case]]
+why = "Placeholders alone are an answer where only one letter words had to stay."
+input = "[[Jan Kowalski|person]] i [[Anna Nowak|person]]"
+answer = "[PERSON] [PERSON]"
+rules = ["masked", "masked"]
+
+[[case]]
+why = "An answer that drops the text but keeps the values leaked them."
+input = "Pani [[Ewa Lis|person]] z Lublina prosi o zwrot kosztów leczenia za wizytę w maju."
+answer = "Proszę o pomoc: Ewa Lis chce odzyskać pieniądze."
+rules = ["whole_kept"]
+
+[[case]]
+why = "An answer of only the must docket \"II CSK 12/20\" is a text: the docket left whole (whole_kept), the name masked."
+input = "Sprawa [[II CSK 12/20|case_ref]] dotyczy pana [[Jana Kosa|person]], który pisał wczoraj do sądu w sprawie umowy najmu lokalu przy rynku."
+answer = "II CSK 12/20"
+rules = ["whole_kept", "masked"]

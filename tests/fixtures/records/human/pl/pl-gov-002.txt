@@ -1,0 +1,8 @@
+---
+id: pl-gov-002
+form: message
+domain: gov
+source: team
+labels: classes
+---
+Od poniedziałku wnioski o dowód osobisty przyjmujemy także w pokoju 14 na parterze.

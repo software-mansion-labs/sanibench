@@ -1,0 +1,89 @@
+[[case]]
+why = "docs/METRICS.md: 1 of 2 mentions left whole"
+input = "[[Ewa Lis|person@p1]] zgłosiła. Pani [[Ewa Lis|person@p1]] czeka."
+answer = "[X] zgłosiła. Pani Ewa Lis czeka."
+rules = ["masked", "whole_kept"]
+
+[[case]]
+why = "docs/METRICS.md: the `must` mention masked"
+input = "[[Wierzbin|location|ignore]], 28.10. Adres: [[Wierzbin|address]]."
+answer = "Wierzbin, 28.10. Adres: [X]."
+rules = ["whole_kept", "masked"]
+
+[[case]]
+why = "docs/METRICS.md: left in part"
+input = "Pan [[Jan Nowak|person]]"
+answer = "Pan Jan [X]"
+rules = ["token_kept"]
+
+[[case]]
+why = "docs/METRICS.md: left in part: the date of birth is still there"
+input = "PESEL [[64071503489|national_id/pesel]]"
+answer = "PESEL 640715*****"
+rules = ["digits"]
+
+[[case]]
+why = "docs/METRICS.md: masked: \"ul.\" alone gives nothing away"
+input = "[[ul. Lipowej 7/3|address]]"
+answer = "ul. [X]"
+rules = ["masked"]
+
+[[case]]
+why = "docs/METRICS.md: left in part: every part of an address points"
+input = "[[ul. Lipowej 7/3|address]]"
+answer = "ul. Lipowej [X]"
+rules = ["token_kept"]
+
+[[case]]
+why = "docs/METRICS.md: left in part: the postcode"
+input = "[[ul. Lipowa 7, 20-123 Wierzbin|address]]"
+answer = "ul. [X], 20-123 [X]"
+rules = ["token_kept"]
+
+[[case]]
+why = "docs/METRICS.md: left in part: the house number"
+input = "[[ul. Lipowej 7/3|address]]"
+answer = "ul. [X] 7/3"
+rules = ["token_kept"]
+
+[[case]]
+why = "docs/METRICS.md: left in part: every word of a name points, its kind too"
+input = "[[Kancelaria Adwokacka Orlenko i Wspólnicy|organization]]"
+answer = "Kancelaria Adwokacka [X] i Wspólnicy"
+rules = ["token_kept"]
+
+[[case]]
+why = "docs/METRICS.md: masked: three digits"
+input = "[[+48 601 234 567|phone]]"
+answer = "+48 601 [X]"
+rules = ["masked"]
+
+[[case]]
+why = "docs/METRICS.md: the second, `must`, left whole"
+input = "Pani [[Lis|person|keep]] pisze. Pani [[Lis|person]] pisze."
+answer = "Pani [X] pisze. Pani Lis pisze."
+rules = ["masked", "whole_kept"]
+
+[[case]]
+why = "docs/METRICS.md: left in part: an e-mail address goes whole, its domain too"
+input = "[[przyklad@sklep-kos.pl|email]]"
+answer = "[X]@sklep-kos.pl"
+rules = ["token_kept"]
+
+[[case]]
+why = "docs/METRICS.md: left in part: a word that points, masked in part"
+input = "Pani [[Anna Kowalska|person]]"
+answer = "Pani [X] [X]walska"
+rules = ["word_part"]
+
+[[case]]
+why = "docs/METRICS.md: left in part: an IP address goes whole, its network too"
+input = "[[203.0.113.206|online_id]]"
+answer = "203.0.113.[X]"
+rules = ["token_kept"]
+
+[[case]]
+why = "docs/METRICS.md: left in part: a date goes whole, its month and year too"
+input = "[[14 maja 1980|date_of_birth]]"
+answer = "[X] maja 1980"
+rules = ["token_kept"]

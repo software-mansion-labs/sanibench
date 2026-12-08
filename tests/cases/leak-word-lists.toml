@@ -1,0 +1,13 @@
+[[case]]
+why = "\"Bode Logistics LLC\" with \"Bode\" left: left in part (token_kept)."
+lang = "en"
+input = "Paid [[Bode Logistics LLC|organization]] today."
+answer = "Paid Bode [X] LLC today."
+rules = ["token_kept"]
+
+[[case]]
+why = "\"Bundesverband der Garnwerke\" with only \"der\" left: masked."
+lang = "en"
+input = "Von [[Bundesverband der Garnwerke|organization]] kam."
+answer = "Von [X] der [X] kam."
+rules = ["masked"]

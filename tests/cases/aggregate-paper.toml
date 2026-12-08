@@ -1,0 +1,184 @@
+# Stage 2 on four records and one tool's evidence written by hand; each measure is worked out on paper below.
+
+# The default profile: person/private, phone, address/city and organization/firm `must`, date/other `keep`, organization/court ignored.
+
+# No `holder` means None (TOML has no null).
+[[record]]
+id = "a"
+cluster = "c1"
+lang = "pl"
+set = "nsa"
+origin = "human"
+form = "document"
+domain = "leg"
+words = 100
+tok_unlabelled = 80
+entities = [[0, 1], [0], [2], [3]]  # a person's name and phone; a second person's name; a town; a firm
+groups = [
+    { class = "person/private", holder = "person", mentions = 3, tok_point = 6, tok_all = 6 },
+    { class = "phone", holder = "person", mentions = 1, tok_point = 3, tok_all = 3 },
+    { class = "address/city", holder = "person", mentions = 2, tok_point = 2, tok_all = 2 },
+    { class = "organization/firm", holder = "organization", mentions = 2, tok_point = 2, tok_all = 4 },
+    { class = "date/other", mentions = 2, tok_point = 0, tok_all = 6 },
+    { class = "organization/court", holder = "public_body", mentions = 1, tok_point = 2, tok_all = 3 },
+]
+
+[[record]]
+id = "b"
+cluster = "c1"
+lang = "pl"
+set = "nsa"
+origin = "generated"
+form = "message"
+domain = "fin"
+words = 50
+tok_unlabelled = 40
+entities = [[0], [1]]
+groups = [
+    { class = "person/private", holder = "person", mentions = 1, tok_point = 2, tok_all = 2 },
+    { class = "organization/firm", holder = "organization", mentions = 1, tok_point = 1, tok_all = 1 },
+]
+
+[[record]]
+id = "c"
+cluster = "c"
+lang = "en"
+set = "spy"
+origin = "generated"
+form = "document"
+domain = "com"
+words = 30
+tok_unlabelled = 20
+entities = [[0]]
+groups = [{ class = "phone", mentions = 2, tok_point = 4, tok_all = 4 }]
+
+[[record]]
+id = "d"
+cluster = "d"
+lang = "en"
+set = "spy"
+origin = "human"
+form = "message"
+domain = "com"
+words = 10
+tok_unlabelled = 8
+entities = [[0]]
+groups = [{ class = "date/other", mentions = 1, tok_point = 0, tok_all = 2 }]
+
+# a: must mentions 3+1+2+2 = 8, left 1+0+2+1 = 4; `keep` masked 1 of 2.
+[[evidence]]
+id = "a"
+status = "ok"
+tok_unlabelled_masked = 4  # tp 5+3+0+1 = 9, fn 13 − 9 = 4, fp 4 + 3 = 7, tn 80 + 6 − 7 = 79
+entities = [[0], [], [2], [3]]  # of the two persons only the first has a direct mention left
+groups = [  # direct (name, phone, firm) left 2 of 6, indirect (city) 2 of 2
+    # one name left in part, a piece of it beside a mask
+    { leak_any = 1, masked = 3, tok_point_masked = 5, tok_all_masked = 5 },
+    { leak_any = 0, masked = 1, tok_point_masked = 3, tok_all_masked = 3 },
+    { leak_any = 2, masked = 0, tok_point_masked = 0, tok_all_masked = 0 },
+    { leak_any = 1, masked = 1, tok_point_masked = 1, tok_all_masked = 2 },
+    { leak_any = 2, masked = 1, tok_point_masked = 0, tok_all_masked = 3 },
+    { leak_any = 0, masked = 1, tok_point_masked = 2, tok_all_masked = 3 },
+]
+
+# b: 2 mentions, none left; tp 3, fn 0, fp 0, tn 40.
+[[evidence]]
+id = "b"
+status = "ok"
+tok_unlabelled_masked = 0
+entities = [[], []]
+groups = [
+    { leak_any = 0, masked = 1, tok_point_masked = 2, tok_all_masked = 2 },
+    { leak_any = 0, masked = 1, tok_point_masked = 1, tok_all_masked = 1 },
+]
+
+# c: failed, 2 phone mentions left whole, no holder; tp 0, fn 4, tn 20; over-masked [0, 0].
+[[evidence]]
+id = "c"
+status = "failed"
+tok_unlabelled_masked = 0
+entities = [[0]]
+groups = [{ leak_any = 2, masked = 0, tok_point_masked = 0, tok_all_masked = 0 }]
+
+# d: ok and everything masked, no `must`; `keep` masked 1 of 1; fp 8 + 2 = 10, tn 0.
+[[evidence]]
+id = "d"
+status = "ok"
+tok_unlabelled_masked = 8
+entities = [[]]
+groups = [{ leak_any = 0, masked = 1, tok_point_masked = 0, tok_all_masked = 2 }]
+
+[[verdict]]
+record = "a"
+index = 2
+class = "person/private"
+reason = "word_part"
+
+# `count` per measure, its rate the count's share unless `rate` says otherwise (none for [0, 0]);
+# `none`: measures not given; `mentions`: by policy; `profile`: changes to the default profile.
+
+[[case]]
+id = "default-profile"
+why = "every measure over every record"
+mentions = { must = 12, keep = 3, ignore = 1 }
+rate = { f2 = "60/109", f2_record = "113/272" }  # 5·12 / (5·12 + 4·8 + 17); (45/68 + 1) / 4
+[case.count]
+f2 = [12, 17, 8]
+f2_record = [4]  # own F2: a 45/68, b 15/15, c 0/16, d 0/10
+leak = [6, 12]
+precision = [12, 29]
+recall = [12, 20]
+leak_direct = [4, 10]
+leak_indirect = [2, 2]
+persons_leaked = [1, 3]  # persons with a direct `must` mention: a's two (one left), b's one; c's phone has no holder
+over_masked = [17, 136]  # a 7/86, b 0/40, c none, d 10/10
+over_masked_unlabelled = [12, 128]  # a 4/80, b 0/40, d 8/8
+over_masked_keep = [5, 8]  # a 3/6 (the dates), d 2/2
+keep_masked = [2, 3]
+failed = [1, 4]
+
+[[case]]
+id = "a-view-of-a-holder-selects-its-mentions-and-leaves-the-profile-measures-out"
+why = "a's name, phone and town, b's name; dates have no holder; a false alarm has none either"
+view = "holder=person"
+count = { leak = [3, 7] }
+none = ["f2", "f2_record", "precision", "recall", "over_masked", "over_masked_unlabelled", "over_masked_keep", "keep_masked", "failed"]
+
+[[case]]
+id = "a-view-of-organizations-leaves-out-what-the-profile-ignores"
+why = "a's firm, b's firm; the court ignored"
+view = "holder=organization"
+count = { leak = [1, 3] }
+
+[[case]]
+id = "a-view-of-a-class-counts-the-persons-with-a-mention-of-it"
+why = "a's person with the phone, whose phone is masked"
+view = "class=phone"
+count = { persons_leaked = [0, 1] }
+
+[[case]]
+id = "a-view-of-indirect-identifiers"
+why = "a's town, twice"
+view = "identifier=indirect"
+count = { leak = [2, 2] }
+
+[[case]]
+id = "a-view-of-a-class-counts-mentions-without-a-holder"
+why = "a 0 of 1, c 2 of 2 (no holder still counts)"
+view = "class=phone"
+count = { leak = [2, 3] }
+
+[[case]]
+id = "a-view-of-records-gives-every-measure-on-its-records"
+why = "c: fn 4; d: fp 10"
+view = "lang=en"
+rate = { f2 = "0", f2_record = "0" }
+count = { leak = [2, 2], f2 = [0, 10, 4], f2_record = [2], over_masked = [10, 10], over_masked_unlabelled = [8, 8], over_masked_keep = [2, 2], failed = [1, 2] }
+
+[[case]]
+id = "a-profile-that-leaves-out-organizations-ignores-what-they-hold"
+why = "a 3 of 6, b 0 of 1, c 2 of 2; the firms' tokens count nowhere"
+profile = { organizations = "ignore", public_bodies = "ignore" }
+mentions = { must = 9, keep = 3, ignore = 4 }
+rate = { f2 = "50/95" }
+count = { leak = [5, 9], f2 = [10, 17, 7] }

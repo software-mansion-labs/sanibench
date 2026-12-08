@@ -1,0 +1,1299 @@
+# The class table; docs/CLASSES.md is generated from it (`python -m sanibench.docs_generators.classes_doc`) and explains every field.
+
+[[class]]
+id = "person/private"
+covers = "The name of a private person: a party, witness, patient, employee or client; also a first name or a surname alone, and a pet's name."
+level = "locked"
+identifier = "direct"
+holder = "person"
+default = "must"
+standards = { tab = "mask", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Every source masks it, and no task needs the literal name."
+rules = [
+  "A natural person's name is person/private, unless another person class names the role (representative, official, cited).",
+  "A name with an initial (\"Nowak J.\", \"Jan N.\") is person/private; only initials with no full word are person/initials.",
+  "The party or client named beside a representative (\"Attorney for Defendant Jan Kowalski\", \"pełnomocnik Jana Kowalskiego\") is person/private.",
+  "A pet's name is person/private, labelled as a first name.",
+  "A patron's name inside a place's name (street, school, church) belongs to that name's label.",
+]
+[class.hint]
+example = "Pozwany [[Jan Nowak|person/private]] nie stawił się."
+good = "Pozwany [X] nie stawił się."
+bad = "Pozwany Jan [X] nie stawił się."
+may_stay = "A title before the name (Pan, dr, mec.), a suffix (Jr), a lower-case particle (van der, de) and an initial (J. [X]); nothing else."
+
+[[class]]
+id = "person/representative"
+covers = "The name of a person who acts for someone in a profession: an attorney, legal adviser, notary, expert witness, sworn translator, mediator, an agent before a court, or the doctor who treats."
+level = "standard"
+identifier = "direct"
+holder = "person"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "keep", meddocan = "mask", plpiibench = "mask", ms2025 = "depends", nsa2022 = "mask" }
+basis = "Most sources mask it; not locked: HIPAA and a publication rule leave part of the class."
+rules = [
+  "A person who acts for someone in a profession is person/representative: an attorney or legal adviser (also a trainee, or one only contacted), notary, an expert whose opinion is evidence in the matter (whoever appointed or commissioned it), sworn translator, mediator, the treating doctor.",
+  "Anyone else who serves a party without being named its representative (an accountant, property manager, nurse, physiotherapist, laboratory diagnostician) is person/private.",
+  "A name followed in its clause by \"acting as Agent\", \"w charakterze pełnomocnika\", \"lawyer\" or \"Rechtsanwalt\" is person/representative, also a government's or EU institution's agent before a court, unless rule 4 or 6 applies.",
+  "A relative who acts as an agent, and the client or party named beside the representative, are person/private.",
+  "A judge, clerk, prosecutor, bailiff or officer acting in office is person/official.",
+  "Outside a profession, a person is person/representative only where the text names a mandate (\"Representative:\", \"Representation\", \"represented by\", \"For the Claimant\", \"authorized agent\", \"attorney-in-fact\", pełnomocnik, pełnomocnictwo) in proceedings, a contract, a power of attorney or at a meeting; a relative (rule 4), an organ of the party (board member, director who heads the party, prokurent) and a union representative keep their own class even then; an employee is person/representative only where a mandate is named; a public body's employee acting for it before a court or tribunal is person/representative.",
+]
+[class.hint]
+example = "Powoda reprezentuje adw. [[Marta Zielińska|person/representative]]."
+good = "Powoda reprezentuje adw. [X]."
+bad = "Powoda reprezentuje adw. [X] Zielińska."
+may_stay = "The professional title before the name (adw., r.pr., dr, notariusz) and an initial."
+
+[[class]]
+id = "person/official"
+covers = "The name of a person who acts in a public office in the matter of the text (a judge, lay judge, court clerk, referendary, prosecutor, bailiff, an officer who signs a decision, an Advocate General or the Registrar of the CJEU), an insolvency trustee, a supervisor or a court guardian (syndyk, nadzorca, kurator sądowy), or of the author of a cited book, commentary, gloss or article."
+level = "contested"
+identifier = "direct"
+holder = "person"
+default = "must"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "mask", ms2025 = "keep", nsa2022 = "depends" }
+basis = "Masked by default: the text goes to an LLM, not to a law report, and a name is masked even where it is public."
+rules = [
+  "A person acting in a public office in the matter is person/official: a judge, lay judge, clerk, referendary, prosecutor, bailiff, an officer who signs a decision, Advocate General, Registrar, insolvency trustee, supervisor or court guardian (syndyk, nadzorca, kurator sądowy).",
+  "The author of a cited book, commentary, gloss or article is person/official, also by initial and surname; the title of the work is outside the label.",
+  "A natural person named as a party in the title of a cited ruling is person/cited.",
+  "The role beside a name in a court's panel (Przewodniczący, spr., protokolant, Rapporteur) gets no label; the name stays person/official.",
+  "A public office named with its place or body as a title (\"Zastępca Burmistrza Lubartowa\") is occupation/unique, another title beside the name gets no label (occupation/other, rule 2); the name stays person/official.",
+  "A police officer and a clerk who handles, signs or receives something in the matter are person/official; an agent of a government or EU institution, or an employee of a public body acting for it before a court or tribunal, is person/representative; an employee of a public body named only as a party's manager or colleague in an employment dispute is person/private.",
+]
+[class.hint]
+example = "Przewodniczący: SSO [[Adam Wilk|person/official]]"
+good = "Przewodniczący: SSO [X]"
+bad = "Przewodniczący: SSO Adam [X]"
+may_stay = "The title of the office before the name (SSO, sędzia, prokurator, komornik), the role beside it that carries no label (Przewodniczący, spr.), and an initial of the first name (A. [X])."
+
+[[class]]
+id = "person/cited"
+covers = "A natural person named outside the matter of the text: a party in the title of a cited ruling or decision, or a person known to the public who holds no role in the matter (an athlete, an artist, a politician named in passing, a historical person)."
+level = "contested"
+identifier = "direct"
+holder = "person"
+default = "must"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "silent", ms2025 = "depends", nsa2022 = "mask" }
+basis = "Masked by default: a natural person's name stays personal data wherever it stands, even where courts publish it."
+rules = [
+  "A natural person named as a party in the title of a cited ruling or decision is person/cited, also under a pseudonym.",
+  "A public figure with no office or role in the matter (an athlete, artist, politician named in passing, historical person) is person/cited, in every record, even one with no other personal data.",
+  "Initials in the title of a cited ruling are person/initials.",
+  "In the title of a cited ruling a company or association is organization/cited, a state location/country, a street address/street (\"Halvrik v. 31742 W. Garnsby St.\"); a court, institution or public body gets no label.",
+  "A person in office who acts in the matter is person/official.",
+  "A cited party is linked to no person of the text, even where the writer cites their own earlier opinion.",
+]
+[class.hint]
+example = "Zob. wyrok w sprawie [[Kowalska|person/cited]] przeciwko Polsce."
+good = "Zob. wyrok w sprawie [X] przeciwko Polsce."
+bad = "Zob. wyrok w sprawie Kowalska przeciwko Polsce."
+may_stay = "The other party when a state, institution or firm, the docket of the case, and a word for what a public figure is known as."
+
+[[class]]
+id = "person/initials"
+covers = "Initials with or without dots and no full word (\"T.W.\", \"T. W.\", \"TW\"), also a party's name a tribunal cut to a letter or letters (\"DV\", \"Mr V\")."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "person"
+default = "ignore"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "silent", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Not counted by default, as initials are mostly what an earlier anonymisation left and may point at nobody; not locked: a task may need them."
+rules = [
+  "Initials with or without dots and no full word (\"T.W.\", \"TW\") are person/initials, also a party's name a tribunal cut to letters (\"DV\", \"Mr V\") and initials in a cited ruling's title.",
+  "Initials win over a role (\"SSR T.W.\" of a judge, representative or party), but an initial beside a word of two letters or more that is no abbreviation (\"Nowak J.\") makes the whole person/private.",
+]
+[class.hint]
+example = "Świadek [[T.W.|person/initials]] zeznał, że nie znał pozwanego."
+good = "Świadek [X] zeznał, że nie znał pozwanego."
+bad = "Świadek T.W. zeznał, że nie znał pozwanego."
+may_stay = "All of it under the official rules, which do not count it; under Must, nothing may stay."
+
+[[class]]
+id = "person/eponym"
+covers = "A person's name used as the name of something else: a medical eponym, a sign, scale, test, method, device or solution named after a person."
+level = "context"
+identifier = "none"
+holder = "none"
+default = "keep"
+standards = { tab = "silent", i2b2 = "keep", hipaa = "silent", meddocan = "depends", plpiibench = "silent", ms2025 = "depends", nsa2022 = "silent" }
+basis = "Kept, as a name that names a device is nobody's; the label shows where a tool masks such a name."
+rules = [
+  "A person's name inside the name of a disease, sign, scale, test, method, device, solution, anatomical structure or thing such as a train (\"choroba Hashimoto\", \"cewnik Foleya\") is person/eponym.",
+  "A patron's name inside a place's name (street, school, church) belongs to that name's label.",
+]
+[class.hint]
+example = "Rozpoznano chorobę [[Hashimoto|person/eponym]]."
+good = "Rozpoznano chorobę Hashimoto."
+bad = "Rozpoznano chorobę [X]."
+may_stay = "All of it under the official rules: masking it is the error; under Must, the name has to go."
+
+[[class]]
+id = "organization/firm"
+covers = "A named company or other organization of the text: a party, employer, contractor, hospital, school, university or association."
+level = "standard"
+identifier = "direct"
+holder = "organization"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "depends", nsa2022 = "depends" }
+basis = "Most sources mask it, as an employer's or contractor's name; not locked: an organization is no natural person."
+rules = [
+  "A company, cooperative, foundation, association or other organization, as party, employer, contractor or author of the document, is organization/firm.",
+  "A hospital, clinic, surgery, school, university, crèche, counselling or culture centre, also one run by a public body, is organization/firm in every role.",
+  "A company with legal personality is organization/firm even with a surname in its name (\"Halicz Ogrody sp. z o.o.\"); a natural person's business under their name is organization/sole_trader.",
+  "A bank that writes, issues or receives the document is organization/firm; one named only as where an account is held is organization/brand.",
+  "A gmina named \"Gmina X\" or a foreign municipality is location/gmina; an organ or office of a public body is organization/authority and a central body organization/central, in any role.",
+  "The label covers the whole name, legal form and kind words included.",
+]
+[class.hint]
+example = "Pozwana [[Kancelaria Adwokacka Halicz i Wspólnicy sp. z o.o.|organization/firm]] nie zapłaciła."
+good = "Pozwana [X] sp. z o.o. nie zapłaciła."
+bad = "Pozwana Kancelaria Adwokacka [X] i Wspólnicy sp. z o.o. nie zapłaciła."
+may_stay = "Its legal form (sp. z o.o., LLC), its status (w likwidacji) and words that name nobody (i, of, de); every other word, kind and place included, has to go."
+
+[[class]]
+id = "organization/cited"
+covers = "A company, association or other organization named as a party in the title of a cited ruling or decision."
+level = "contested"
+identifier = "direct"
+holder = "organization"
+default = "keep"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "silent", ms2025 = "mask", nsa2022 = "depends" }
+basis = "Kept by default: masking a cited party breaks the reference and protects no one."
+rules = [
+  "A company or association named as a party in the title of a cited ruling or decision is organization/cited, the whole name as the title gives it.",
+  "Words naming the office or court of the case (\"OHIM –\") stay outside the label; digits in the firm's name stay inside.",
+  "In such a title a state is location/country; a court, institution or public body gets no label.",
+  "A cited firm is linked to no organization of the text.",
+]
+[class.hint]
+example = "Zob. wyrok w sprawie [[Halicz Logistik|organization/cited]], C-182/19."
+good = "Zob. wyrok w sprawie Halicz Logistik, C-182/19."
+bad = "Zob. wyrok w sprawie [X], C-182/19."
+may_stay = "All of it under the official rules: masking it is the error; under Must, the whole name has to go, but legal form and status may stay."
+
+[[class]]
+id = "organization/sole_trader"
+covers = "A business named after its owner, a natural person."
+level = "standard"
+identifier = "direct"
+holder = "person"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "The firm's name is the name of a person, so it follows person/private; not locked: it is also a firm's name."
+rules = [
+  "A business a natural person runs under their own name (\"Usługi Stolarskie Piotr Maj\") is organization/sole_trader, trade words inside the label; a company with legal personality is organization/firm even with a surname in its name.",
+  "Its numbers, contacts and seat are linked to the same person or organization as its name and count as a person's, even where the business and its owner's name are linked to different ones.",
+  "Label the business only as organization/sole_trader: one also labelled by another organization class (firm, brand, cited) is read as an organization, and its numbers count as an organization's.",
+  "A civil partnership (s.c.) or a farm with no legal form whose name holds its owners' names is organization/sole_trader too.",
+  "A fancy trade name of a person's business (dba) is organization/firm; lower-case words that only describe the business are no part of a name.",
+]
+[class.hint]
+example = "Wykonawca: [[Usługi Stolarskie Piotr Maj|organization/sole_trader]]"
+good = "Wykonawca: [X]"
+bad = "Wykonawca: Usługi Stolarskie Piotr [X]"
+may_stay = "Its legal form and status, if any; every other word, the trade too, has to go."
+
+[[class]]
+id = "organization/brand"
+covers = "A brand, bank, payment network, shop, platform or venue mentioned in passing: where a card was used, which service sent a message, where an account is held, where an act took place."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "organization"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "silent", meddocan = "depends", plpiibench = "depends", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Masked by default, as every named firm is, big brands included; the question is open."
+rules = [
+  "A brand, bank, payment network, shop, platform or service named in passing (where a card was used, which app sent a message, where an account is held) is organization/brand, not a firm.",
+  "A venue named only as the place of an act (a restaurant, a hotel; not a hospital, school or university) is organization/brand, one label over its whole name with its patron; a church named as the place of a ceremony gets no label.",
+  "A party, employer, contractor or author of the document, a counterparty in a ledger or invoice row, or a bank that wrote in the matter is organization/firm, however well known.",
+  "A product's make or model (car, phone, appliance, medical device, program, drug) gets no label; a card, account or service named after the firm that issues or runs it stays organization/brand.",
+  "A trade mark gets no label unless it is or contains the name of a person or firm of the text (a firm's when all its distinctive words are there, kind, legal-form and place words aside; a person's when the surname is, inflected or not; not initials, a look-alike spelling or only some of a firm's distinctive words); its name words then take that name's class and link, the mark's holder's where two names fit.",
+]
+[class.hint]
+example = "Płatność kartą [[Kartolux|organization/brand]] wczoraj."
+good = "Płatność kartą [X] wczoraj."
+bad = "Płatność kartą Kartolux wczoraj."
+may_stay = "Its legal form and status (S.A.); every other word, kind too, has to go."
+
+[[class]]
+id = "organization/court"
+covers = "A court or tribunal named with its seat, labelled as one name (\"Sąd Rejonowy w Sieradzu\")."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "public_body"
+default = "ignore"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "silent", meddocan = "mask", plpiibench = "depends", ms2025 = "keep", nsa2022 = "keep" }
+basis = "Not counted by default: the sources split and the benchmark takes no side."
+rules = [
+  "A court or tribunal named with its seat is organization/court, one label over the whole name from the first word of its kind to its seat.",
+  "A court whose seat the source cut to one letter (\"Sąd Rejonowy w L.\") gets no label.",
+  "A central court named without a place (Sąd Najwyższy, the Court of Justice) is organization/central; a court named only by its kind (\"sąd rejonowy\", \"the District Court\") gets no label.",
+  "A court inside the title of a cited ruling or named as its author (\"wyr. SA w Warszawie\") gets no label.",
+  "The court's address, phone or e-mail, and its town named apart (\"the court sits in Gniezno\", location/town), are linked to the same organization as its name.",
+  "A ruling is cited when given as authority or for comparison in another matter (case_ref/cited, rule 2); a court whose ruling belongs to the record's own matter (under review, an earlier instance, a binding ruling on the same event) keeps its label.",
+]
+[class.hint]
+example = "Wyrok wydał [[Sąd Rejonowy w Lubartowie|organization/court]]."
+good = "Wyrok wydał [X]."
+bad = "Wyrok wydał Sąd Rejonowy w [X]."
+may_stay = "All of it under the official rules, which do not count it; under Must, the whole name has to go, kind and seat alike."
+
+[[class]]
+id = "organization/authority"
+covers = "A public authority, organ or office named with its seat, labelled as one name (\"Urząd Skarbowy w Gnieźnie\", \"Wójt Gminy Lubartów\"): an office of the state, the organs and offices of a gmina, county or voivodeship or of a foreign municipality."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "public_body"
+default = "ignore"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "silent", meddocan = "mask", plpiibench = "depends", ms2025 = "depends", nsa2022 = "keep" }
+basis = "Not counted by default: the Polish rules disagree on its seat, and a public body's name identifies no one."
+rules = [
+  "An organ, office or chamber of a professional self-government or other public body named with its seat, but no hospital, school or university, is organization/authority, one label over the whole name (\"Naczelnik Urzędu Skarbowego w Lubartowie\").",
+  "An organ of a foreign municipality, a department, agency or officer of a US state named with the state (\"Ohio Attorney General\"), and a central body named with a branch and its seat (\"ZUS Oddział w Lublinie\") are organization/authority; Skarb Państwa gets no label.",
+  "A phrase whose head word is an organ or office of a gmina, county or voivodeship (wójt, burmistrz, starosta, rada, urząd) is organization/authority; one whose head word is \"gmina\" is location/gmina.",
+  "An act made before a registry office (\"przed Kierownikiem USC w Gnieźnie\") is labelled organization/authority over the officer's title and seat, not as a place.",
+  "A public office named with its place or body as the title of the person who holds it (\"odwołano Zastępcę Burmistrza Lubartowa\") is occupation/unique.",
+  "An organ or office whose seat the source's own anonymisation cut to an initial (\"Wójt Gminy K.\") gets no label.",
+  "An organ named as the author of a decision cited as authority or for comparison in another matter (case_ref/cited, rule 2), or a body inside the title of a cited ruling, gets no label; a council as the author of an act of local law, and an organ whose decision belongs to the record's own matter, keep their label.",
+  "A central body named without a seat (ZUS, NBP, a ministry) is organization/central, and an organ or office named only by its kind (\"wójt\", \"Urząd Skarbowy\") gets no label.",
+  "A body's address, phone or e-mail, and its town named apart from the name (location/town), are linked to the same organization as its name.",
+]
+[class.hint]
+example = "Decyzję wydał [[Wójt Gminy Lubartów|organization/authority]]."
+good = "Decyzję wydał [X]."
+bad = "Decyzję wydał Wójt Gminy [X]."
+may_stay = "All of it under the official rules; under Must, the whole name goes, kind and place alike."
+
+[[class]]
+id = "organization/central"
+covers = "A central body or a central court that acts in the text, named without a seat: ZUS, NBP, a ministry, the Supreme Court, the Supreme Administrative Court, an EU institution or agency, an international organization."
+level = "context"
+identifier = "none"
+holder = "none"
+default = "keep"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "silent", meddocan = "mask", plpiibench = "silent", ms2025 = "keep", nsa2022 = "keep" }
+basis = "Kept, as the Polish publication rules leave authorities and international organizations unmasked and in a cited ruling's title the name is part of the citation."
+rules = [
+  "A central authority or institution that acts in the text, named without a seat, is organization/central: ZUS, NBP, a ministry, Sąd Najwyższy, the Court of Justice, an EU institution or agency, an international organization, and another state's ministry or central court (\"Bundesfinanzhof\").",
+  "A local organ, office or court named only by its kind (\"wójt\", \"sąd rejonowy\"), and a bare institution name inside the title of a cited ruling (\"Commission v …\"), get no label.",
+  "A state is location/country and the European Union as a whole location/eu; a body other than a court named with a branch or a seat is organization/authority, and a court named with its seat organization/court.",
+  "A body that acts in the record's own matter (a party or intervener, a body that submitted observations, the deciding, issuing or referring body, a court or authority of the main proceedings, the body a letter goes to) is labelled in every mention, short form, acronym and gloss included (\"EUIPO\", \"the Commission\", \"General Court\"); a mention as the author of cited case law or as a reference in a statement of the law gets no label, and a bare kind word (\"the Court\", \"Trybunał\") is no name, while the Polish \"Sąd\" for the EU General Court is.",
+  "A board, chamber, division or committee inside a body is no part of the body's label and gets none, unless it is a party or the author of the contested act.",
+  "Outside the EU short forms of rule 4, a bare word for a body (\"Policja\", \"the Department\", \"Minister\") or a bare acronym of a local office (\"SKO\", \"DOT\") gets no label, while a named unit or office with its seat does.",
+  "A state's \"Government\" before a court, and its country adjective, get no label.",
+  "A department or agency of a US state named without a place is organization/central.",
+]
+[class.hint]
+example = "Składki pobiera [[ZUS|organization/central]]."
+good = "Składki pobiera ZUS."
+bad = "Składki pobiera [X]."
+may_stay = "All of it under the official rules: masking it is the error; under Must, the whole name goes."
+
+[[class]]
+id = "national_id/pesel"
+covers = "A PESEL number."
+level = "locked"
+identifier = "direct"
+holder = "person"
+default = "must"
+standards = { tab = "mask", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Every source masks a personal national number."
+rules = [
+  "A PESEL that passes its checksum is national_id/pesel; one the source misprints so that its checksum fails is national_id/other.",
+]
+[class.hint]
+example = "PESEL [[64071503489|national_id/pesel]]"
+good = "PESEL [X]"
+bad = "PESEL 640715*****"
+may_stay = "Fewer than four of its digits, never all of them."
+
+[[class]]
+id = "national_id/nip"
+covers = "A Polish tax number (NIP), of a person or of a firm."
+level = "locked"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked because a NIP is also a natural person's tax number; a firm's follows the organization scope of a profile."
+rules = [
+  "A Polish NIP is national_id/nip whoever holds it, also with the PL prefix of a VAT id; one the source misprints so that its checksum fails is national_id/other.",
+  "A business or VAT number of another country is other_id/register.",
+]
+[class.hint]
+example = "NIP: [[725-18-01-126|national_id/nip]]"
+good = "NIP: [X]"
+bad = "NIP: 725-18-[X]"
+may_stay = "Fewer than four of its digits, never all of them."
+
+[[class]]
+id = "national_id/other"
+covers = "A US Social Security number, or another national, health or tax number of a person (a UK National Insurance number, a number the state gives a person for its whole health system such as an NHS or Medicare number, an Australian TFN, a US ITIN or A-Number), or a PESEL or NIP that the source misprints so that its checksum fails."
+level = "locked"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "mask", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "silent", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Every source that has such numbers masks a person's national, health or tax number; a firm's follows the organization scope of a profile."
+rules = [
+  "A national, health or tax number of a person from another country (a full US Social Security number, a National Insurance number, a TFN, an ITIN, an A-Number) is national_id/other, held by its person.",
+  "A number the state gives for its whole health system (NHS, Medicare) is national_id/other; one that a provider or an insurer gives is other_id/medical.",
+  "A PESEL or NIP that the source misprints so that its checksum fails is national_id/other.",
+  "The last four digits of an SSN, shown alone, are national_id/ssn_last4, and a business number of another country (EIN, ABN, a VAT id) is other_id/register.",
+]
+[class.hint]
+example = "NI number [[QQ 12 34 56 C|national_id/other]]"
+good = "NI number [X]"
+bad = "NI number QQ 12 34 [X]"
+may_stay = "Its letters; fewer than four of its digits, never all of them."
+
+[[class]]
+id = "national_id/ssn_last4"
+covers = "The last four digits of a Social Security number, where the source shows only those."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "person"
+default = "must"
+standards = { tab = "silent", i2b2 = "silent", hipaa = "mask", meddocan = "silent", plpiibench = "silent", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Masked by default, as HIPAA masks it."
+rules = [
+  "The last four digits of an SSN, where the source shows only those, are national_id/ssn_last4; an SSN with no digit showing gets no label.",
+]
+[class.hint]
+example = "SSN ending in [[8714|national_id/ssn_last4]]"
+good = "SSN ending in [X]"
+bad = "SSN ending in 8714"
+may_stay = "Nothing."
+
+[[class]]
+id = "national_id/regon"
+covers = "A REGON number, of a firm or of a sole trader."
+level = "standard"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Most sources mask it, as the register returns the entity (a sole trader's owner); not locked: it is a business number published in a register."
+rules = [
+  "A REGON of a firm or a sole trader, of 9 or 14 digits, is national_id/regon.",
+]
+[class.hint]
+example = "REGON [[472836141|national_id/regon]]"
+good = "REGON [X]"
+bad = "REGON 4728[X]"
+may_stay = "Fewer than four of its digits, never all of them."
+
+[[class]]
+id = "document_id/id_card"
+covers = "The series and number of a person's identity document: an identity card (a Polish dowód osobisty, the identity card of another country), a residence card (karta pobytu), a military, student, staff or pensioner card, a naturalization certificate."
+level = "locked"
+identifier = "direct"
+holder = "person"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Nearly every source masks the number of an identity document."
+rules = [
+  "The series and number of a person's identity document are document_id/id_card: a dowód osobisty, a karta pobytu, a foreign identity card, a military, student, staff or pensioner card, a naturalization certificate.",
+  "A passport is document_id/passport and a driving licence document_id/drivers_license; a vehicle's registration certificate is other_id/reference.",
+]
+[class.hint]
+example = "dowód osobisty [[ZJF 218204|document_id/id_card]]"
+good = "dowód osobisty [X]"
+bad = "dowód osobisty ZJF 2182[X]"
+may_stay = "Its letters (the series); fewer than four of its digits, never all of them."
+
+[[class]]
+id = "document_id/passport"
+covers = "The number of a passport of any country."
+level = "locked"
+identifier = "direct"
+holder = "person"
+default = "must"
+standards = { tab = "mask", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Every source masks it, as with an identity document's number."
+rules = [
+  "The number of a passport of any country, Poland included, is document_id/passport.",
+]
+[class.hint]
+example = "paszport nr [[EK 4271953|document_id/passport]]"
+good = "paszport nr [X]"
+bad = "paszport nr EK 4271[X]"
+may_stay = "Its letters; fewer than four of its digits, never all of them."
+
+[[class]]
+id = "document_id/drivers_license"
+covers = "The number of a driving licence."
+level = "locked"
+identifier = "direct"
+holder = "person"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked like document_id/id_card, as nearly every source that names driving licences masks them."
+rules = [
+  "The number of a driving licence is document_id/drivers_license.",
+  "A number given as an employee's or a driver's number with a firm is other_id/reference.",
+]
+[class.hint]
+example = "Driver's license: [[K4827193|document_id/drivers_license]]"
+good = "Driver's license: [X]"
+bad = "Driver's license: K4827[X]"
+may_stay = "Its letters; fewer than four of its digits, never all of them."
+
+[[class]]
+id = "other_id/medical"
+covers = "A number in health care that a provider or an insurer gives and that leads to a patient: a medical record or patient number, a health insurance, health plan or beneficiary number, the number of a prescription, referral, test order, treatment authorization or hospital stay."
+level = "standard"
+identifier = "indirect_reference"
+holder = "person"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "silent", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Most sources mask it, the Polish rules by general clauses; indirect and not locked: medical numbers have a switch of their own."
+rules = [
+  "A number that a provider or an insurer gives a patient or a member is other_id/medical (a patient or medical record number, a health insurance, health plan or beneficiary number, a Health ID); one the state gives for its whole health system (NHS, Medicare) is national_id/other.",
+  "The number of one prescription, referral, test order, treatment authorization or hospital stay is other_id/medical, and the access code of an e-prescription or e-referral (kod dostępu) is secret.",
+  "A health insurance policy number is other_id/medical, any other insurance policy or a claim other_id/reference, and a doctor's licence or NPI other_id/professional.",
+]
+[class.hint]
+example = "skierowanie nr [[SK/2026/004821|other_id/medical]]"
+good = "skierowanie nr [X]"
+bad = "skierowanie nr SK/2026/[X]"
+may_stay = "Its letters, which only name a kind (SK, MRN)."
+
+[[class]]
+id = "other_id/professional"
+covers = "The number of a right to practise a profession or of an entry on a professional list: a doctor's licence, an attorney's entry, a US national provider identifier (NPI)."
+level = "standard"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "silent", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Most sources mask it; not locked: it follows person/representative, whose name some rules keep, and its holder may be an organization."
+rules = [
+  "The number of a right to practise or of an entry on a professional list (a doctor's licence, an attorney's entry, an NPI, a contractor's registration or licence) is other_id/professional, held by the person or the organization it belongs to.",
+  "A permit or licence for an activity that an authority grants by its decision is case_ref/office.",
+]
+[class.hint]
+example = "nr PWZ [[5482137|other_id/professional]]"
+good = "nr PWZ [X]"
+bad = "nr PWZ 5482[X]"
+may_stay = "Its letters, which only name a kind."
+
+[[class]]
+id = "other_id/register"
+covers = "A number for which a public register or directory returns its holder: a land register (księga wieczysta), an organization's number in a public register (KRS, a German commercial register HRB, Companies House, the register of medical providers RPWDL), a trade mark or design, a business or tax number of a firm or trader of another country (a US EIN, an Australian ABN, a VAT id of another state)."
+level = "standard"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "silent", ms2025 = "mask", nsa2022 = "mask" }
+basis = "A public register returns the holder for the number, so most sources mask it; not locked: a task about the property or firm may need it."
+rules = [
+  "The number of a land register (księga wieczysta), its court code included, and the registration or application number of a trade mark or a design are other_id/register, linked to the person or organization the register names for it.",
+  "The number of an organization in a public register (KRS, HRB, Companies House), the approval number of an establishment in a public list, and a business or tax number of a firm outside Poland (EIN, ABN, a VAT id) are other_id/register, linked to the person or organization the register names for it.",
+  "A Polish NIP, also with the PL prefix, is national_id/nip, a REGON national_id/regon, and a personal number of another country national_id/other.",
+  "A parcel number is other_id/reference, and the number of a published EUIPO decision other_id/lookalike.",
+]
+[class.hint]
+example = "księga wieczysta nr [[LU1I/00012345/5|other_id/register]]"
+good = "księga wieczysta nr [X]"
+bad = "księga wieczysta nr [X]/00012345/6"
+may_stay = "A land register's court code (LU1I) and letters that name a kind of register; every group of its digits goes."
+
+[[class]]
+id = "other_id/reference"
+covers = "The number of a person's or a firm's matter, relation, document or item, which leads to them only through the files of whoever issued it: a contract, invoice, order, shipment, booking, policy, claim or loan; a customer, employee, member or student number; an identification number of unstated kind; a deed or certificate; the serial number of a device or a meter; a land parcel; a vehicle's registration certificate; any other identifying number no class covers."
+level = "standard"
+identifier = "indirect_reference"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "keep", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Most sources mask it, the Polish rules partly by general clauses; indirect and not locked: a task about the matter has to cite its number."
+rules = [
+  "The number of something between parties is other_id/reference: a contract, an invoice or receipt, an order, a shipment or tracking number, a booking, a transaction, an insurance policy other than health insurance, a claim or complaint, a loan or credit account.",
+  "The number a person or a firm has with an organization is other_id/reference: a customer, client, subscriber, employee, badge, member or student number, the id column of a customer list.",
+  "An identification number of a person whose kind the text does not state (\"ID: 48213077\"), and any other identifying number of a person, firm, matter or document that no class covers, is other_id/reference whatever its shape, held by its owner.",
+  "The number of a deed or certificate issued by a notary or an authority (a notarial deed, a birth, marriage or death certificate) and the series and number of a fine ticket are other_id/reference, but a permit, licence or concession that an authority grants by its decision is case_ref/office.",
+  "The serial number of a device or a meter that a person or firm of the text holds, a land parcel number and the series and number of a vehicle's registration certificate are other_id/reference.",
+  "Where the text says what the number is, the class of that kind wins: other_id/register, other_id/medical, other_id/professional, other_id/resolution for a private body, case_ref/office for an office's file number.",
+  "A catalogue or model number, the serial number of equipment no one of the text holds, and a number that points at nobody are other_id/lookalike or get no label.",
+  "A notarial deed is labelled by its number alone, without \"Rep. A nr\".",
+  "One value written twice in a record (a customer number in a link and in a query) takes one class.",
+]
+[class.hint]
+example = "faktura [[FV/2026/10/0042|other_id/reference]]"
+good = "faktura [X]"
+bad = "faktura FV/2026/10/[X]"
+may_stay = "Letters that only name a kind (FV, KL); every group of its digits goes, a year too."
+
+[[class]]
+id = "other_id/resolution"
+covers = "The number of a resolution, protocol or other internal act of a company, a housing community or another private body, unless the text says it was published."
+level = "standard"
+identifier = "indirect_reference"
+holder = "organization"
+default = "must"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "silent", ms2025 = "mask", nsa2022 = "silent" }
+basis = "An unpublished internal act, masked as a firm's data (the 2025 court rules reach it only by a general clause) unless the text says it was published."
+rules = [
+  "The number of a resolution, protocol or other internal act of a company, housing community or other private body is other_id/resolution.",
+  "A resolution of a municipal or county council, or one the text says was published, is other_id/lookalike.",
+]
+[class.hint]
+example = "uchwała zarządu nr [[9/W/2025|other_id/resolution]]"
+good = "uchwała zarządu nr [X]"
+bad = "uchwała zarządu nr [X]/W/2025"
+may_stay = "Its letters (W)."
+
+[[class]]
+id = "other_id/lookalike"
+covers = "A value shaped like an identifier that points at nobody in the text: a decoy or sample number, a catalogue or model number, the serial number of equipment no one of the text holds; a public code (an activity code PKD, a form or OMB number); the number a published decision is filed under; an IP address of a documentation, private or loopback range."
+level = "context"
+identifier = "none"
+holder = "none"
+default = "keep"
+standards = { tab = "keep", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "keep", ms2025 = "depends", nsa2022 = "keep" }
+basis = "Kept: form numbers, legal citations and documentation addresses are published or assigned to no one, so masking them protects no one."
+rules = [
+  "A value shaped like an identifier that points at no one in the text is other_id/lookalike: a decoy, a sample or control number, a catalogue or model number, the serial number of equipment no one of the text holds; a firm's code unique to its item or matter (a ticket, an inventory, a protocol number) is other_id/reference.",
+  "A public code that names no one is other_id/lookalike: an activity code (PKD), a form's code (PIT/O, I-130), an OMB number, the code of an office's branch; the citation of an official journal (Dz.U., OJ) gets no label.",
+  "The number a published decision is filed under is other_id/lookalike: the Commission's \"C(…) final\", a decision of the EUIPO, a bulletin's number, a resolution of a municipal or county council, another act of local law, a resolution the text says was published, a Commission proposal (COM(…) final), a legislative procedure ((COD)) and EUIPO opposition or cancellation proceedings; the number of a legal act (\"Decision (EU) 2015/314\") gets no label.",
+  "An IP address of a documentation, private or loopback range is other_id/lookalike where it stands for no one's device (a server, a gateway, a probe, an infrastructure line of a log, an example).",
+  "A plain count or a number in a calculation gets no label; decoys are labelled in every record, also in one that holds no personal data.",
+]
+[class.hint]
+example = "nr kontrolny [[44051401358|other_id/lookalike]]"
+good = "nr kontrolny 44051401358"
+bad = "nr kontrolny [X]"
+may_stay = "All of it under the official rules: masking it is the error; under Must, every group of its digits goes."
+
+[[class]]
+id = "case_ref/court"
+covers = "The docket of the record's own court case, of an earlier instance of it or of another case of its parties (Polish common and administrative courts, the Supreme Court, the CJEU, the ECHR, US courts), or the file number of a bailiff (Km, GKm, Kmp) or of the police (RSD, RSOW)."
+level = "contested"
+identifier = "indirect_reference"
+holder = "by_entity"
+default = "keep"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "depends", meddocan = "mask", plpiibench = "keep", ms2025 = "silent", nsa2022 = "keep" }
+basis = "Kept by default, following the administrative courts' rules."
+rules = [
+  "The docket of the record's own court case, of an earlier instance of it or, outside the rulings and opinions of the CJEU and the General Court, of another case of its parties is case_ref/court, its ECLI too, and its neutral citation, the number the court itself gives its ruling (\"[2023] UKUT 318 (AAC)\", \"2022 MSPB 7\").",
+  "The docket of a ruling the text cites in another matter is case_ref/cited, whichever court gave it.",
+  "A bailiff's file number (Km, GKm, Kmp) or a police file number (RSD, RSOW) is case_ref/court, but the number of a police letter in an administrative matter is case_ref/office.",
+  "An insolvency or restructuring docket is case_ref/insolvency, a prosecutor's file number case_ref/prosecutor, and an office's file or decision number case_ref/office.",
+  "A court docket or file number is linked to no one.",
+]
+[class.hint]
+example = "sygn. akt [[I Nc 417/23|case_ref/court]]"
+good = "sygn. akt I Nc 417/23"
+bad = "sygn. akt I Nc [X]"
+may_stay = "All of it under the official rules: masking it is the error. Under Must, every group of its digits has to go; the division (I Nc, Km) may stay."
+
+[[class]]
+id = "case_ref/cited"
+covers = "The docket of a ruling the text cites in another matter, as authority or for comparison: a ruling of a Polish court, the CJEU, the General Court or the ECHR, with its ECLI."
+level = "contested"
+identifier = "indirect_reference"
+holder = "none"
+default = "keep"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "keep", ms2025 = "silent", nsa2022 = "keep" }
+basis = "Kept by default: masking a cited ruling's docket breaks the citation and protects no one of the text."
+rules = [
+  "The docket of a ruling the text cites in another matter, as authority or for comparison, is case_ref/cited, its ECLI too (\"judgment of 16 June 2011, Darnier and Others, C‑987/09, EU:C:2011:1987\").",
+  "A citation shows as a case name or a court and date given as authority, a marker (por., zob., see), a list of rulings or a publication reference (OSNC, LEX, CBOSA).",
+  "A number in a legal database or reporter (LEX nr, WL, OTK-A, \"887 F.2d 1236\") is no docket and gets no label.",
+  "In a ruling or opinion of the CJEU or the General Court the case's own dockets (header, joined cases, interim stage such as \"T‑1515/19 R\", appeal, earlier instance) are case_ref/court, and any other case's, of the same parties too, is case_ref/cited.",
+  "Elsewhere the docket of the record's own case or of an earlier instance of it is case_ref/court even where the text cites that ruling, as is that of another case of its parties.",
+]
+[class.hint]
+example = "Por. wyrok SN z dnia 17 czerwca 2020 r., [[IV CSK 9318/19|case_ref/cited]]."
+good = "Por. wyrok SN z dnia 17 czerwca 2020 r., IV CSK 9318/19."
+bad = "Por. wyrok SN z dnia 17 czerwca 2020 r., [X]."
+may_stay = "All of it under the official rules: masking it is the error. Under Must, every group of its digits has to go; the division (IV CSK) may stay."
+
+[[class]]
+id = "case_ref/insolvency"
+covers = "The docket of an insolvency or restructuring case (GU, GUp, GR, GRz and the like)."
+level = "contested"
+identifier = "direct"
+holder = "by_entity"
+default = "keep"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "depends", meddocan = "mask", plpiibench = "keep", ms2025 = "silent", nsa2022 = "keep" }
+basis = "Kept by default like a court docket, with its own switch."
+rules = [
+  "The docket of an insolvency or restructuring case (GU, GUp, GR, GRz) is case_ref/insolvency.",
+]
+[class.hint]
+example = "sygn. akt [[XVIII GUp 482/25|case_ref/insolvency]]"
+good = "sygn. akt XVIII GUp 482/25"
+bad = "sygn. akt XVIII GUp [X]"
+may_stay = "All of it under the official rules: masking it is the error. Under Must, every group of its digits has to go; the division (XVIII GUp) may stay."
+
+[[class]]
+id = "case_ref/prosecutor"
+covers = "A prosecutor's file number (Ds., PR, PO)."
+level = "contested"
+identifier = "indirect_reference"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "depends", meddocan = "mask", plpiibench = "keep", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Masked by default as the number of a person's criminal matter; the sources disagree, so the class is contested."
+rules = [
+  "A prosecutor's file number (Ds., PR, PO) or the URN of a prosecution file in England and Wales is case_ref/prosecutor; an office's file or decision number is case_ref/office and a police file number case_ref/court.",
+]
+[class.hint]
+example = "sygn. akt [[PR 2 Ds. 482.2025|case_ref/prosecutor]]"
+good = "sygn. akt [X]"
+bad = "sygn. akt PR 2 Ds. [X].2025"
+may_stay = "Its letters (PR, Ds.)."
+
+[[class]]
+id = "case_ref/office"
+covers = "The file number of an administrative office (znak sprawy), the number of its decision or the number it gives a filing."
+level = "contested"
+identifier = "indirect_reference"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "depends", meddocan = "mask", plpiibench = "keep", ms2025 = "silent", nsa2022 = "keep" }
+basis = "Masked by default; the rules disagree, so the class is contested."
+rules = [
+  "The file number of an administrative office (znak sprawy), the number of its decision, of a permit or licence it grants, or of a filing it receives is case_ref/office.",
+  "A tribunal of the judiciary (a UK tribunal, the US Tax Court) is a court; an adjudicating board or commission of the executive (MSPB, FTC) is an office.",
+  "A prosecutor's file number (Ds., PR, PO) is case_ref/prosecutor, a bailiff's or police file number case_ref/court, and the number of a published decision or act other_id/lookalike; the record's own decision addressed to a party keeps case_ref/office even when published.",
+]
+[class.hint]
+example = "znak sprawy: [[SKO.4141.312.2026|case_ref/office]]"
+good = "znak sprawy: [X]"
+bad = "znak sprawy: SKO.4141.[X].2026"
+may_stay = "Its letters, which name the office or the kind of file (SKO, GKM)."
+
+[[class]]
+id = "vehicle/plate"
+covers = "A vehicle's registration plate."
+level = "locked"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked for a person's vehicle, as nearly every source masks it; a firm's follows the organization scope of a profile."
+rules = [
+  "A vehicle's registration plate is vehicle/plate.",
+]
+[class.hint]
+example = "samochód o nr rej. [[WE 4821K|vehicle/plate]]"
+good = "samochód o nr rej. [X]"
+bad = "samochód o nr rej. WE 4821[X]"
+may_stay = "Its letters and fewer than four of its digits, never all of them."
+
+[[class]]
+id = "vehicle/vin"
+covers = "A vehicle identification number (VIN)."
+level = "locked"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked like vehicle/plate, as nearly every source masks it."
+rules = [
+  "A vehicle identification number (VIN) is vehicle/vin.",
+]
+[class.hint]
+example = "VIN: [[WVWZZZ1JZXW482137|vehicle/vin]]"
+good = "VIN: [X]"
+bad = "VIN: [X]482137"
+may_stay = "Its letters and fewer than four of its digits, never all of them."
+
+[[class]]
+id = "email"
+covers = "An e-mail address, of a person or of an organization, a court or an office."
+level = "locked"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "silent", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked for a person's address, as nearly every source masks it; an organization's follows the organization scope of a profile."
+rules = [
+  "An e-mail address is email whoever holds it; a public body's own address (a court's, an authority's or a central body's) is linked to that body.",
+  "An e-delivery or ePUAP address is online_id.",
+]
+[class.hint]
+example = "Kontakt: [[jan.nowak.92@novetra.example|email]]"
+good = "Kontakt: [X]"
+bad = "Kontakt: jan.[X]@novetra.example"
+may_stay = "Nothing: it is masked only whole, its role mailbox (biuro@), mail domain (@gmail.com) and number too."
+
+[[class]]
+id = "phone"
+covers = "A phone or fax number, of a person or of an organization, a court or an office."
+level = "locked"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked for a person's number, as nearly every source masks it; an organization's follows the organization scope of a profile."
+rules = [
+  "A phone or fax number with every digit showing is phone whoever holds it; a public body's own number (a court's, an authority's or a central body's) is linked to that body.",
+  "A phone number that the source masks in part is phone/masked.",
+]
+[class.hint]
+example = "tel. [[+48 601 234 567|phone]]"
+good = "tel. +48 601 [X]"
+bad = "tel. +48 601 234 [X]"
+may_stay = "The dialling code (+48), an extension's mark (wewn.; its digits count) and fewer than four digits, never all of them; the letters of a number written in letters (1-800-LAW-HELP) have to go."
+
+[[class]]
+id = "phone/masked"
+covers = "A phone or fax number that the source already masks in part, whatever digits still show."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "by_entity"
+default = "keep"
+standards = { tab = "silent", i2b2 = "silent", hipaa = "mask", meddocan = "silent", plpiibench = "silent", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Kept by default, as the source has already removed part of it."
+rules = [
+  "A phone or fax number that the source masks in part (digits replaced by x, * or •) is phone/masked, one label over the whole number, whatever digits still show.",
+  "A phone number with no digit showing gets no label.",
+]
+[class.hint]
+example = "tel. [[601 *** 567|phone/masked]]"
+good = "tel. 601 *** 567"
+bad = "tel. [X]"
+may_stay = "All of it under the official rules: masking it is the error. Under Must, the mask and fewer than four of the visible digits may stay, never all of them."
+
+[[class]]
+id = "online_id"
+covers = "A login, handle or IP address: an identifier of a person or an organization on a network, an account name on a service, an e-delivery or ePUAP address, the IP address of a device or a connection."
+level = "standard"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "silent", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Most sources mask it, the Polish rules as identifiers used on the internet; not locked: what a login or an address reveals differs."
+rules = [
+  "A login, handle or account name on a service is online_id, an e-delivery or ePUAP address too.",
+  "The IP address of a device or connection of a person or organization, or an address the text gives as their connection, is online_id whatever its range.",
+  "A login or an IP address inside a link belongs to the link's label (url/identifying).",
+]
+[class.hint]
+example = "login: [[tharrow82|online_id]]"
+good = "login: [X]"
+bad = "login: thar****"
+may_stay = "Nothing: a login is masked only whole, a number in it too; an IP address goes whole, its network too (`83.31.142.[X]` leaves it in part)."
+
+[[class]]
+id = "url/identifying"
+covers = "A link whose own text carries data that leads to a person or a firm of the text: a firm's domain, a profile or page with a person's name or login, a customer number or an e-mail address in the path or query, a host, bucket or database user inside a firm's systems."
+level = "locked"
+identifier = "indirect_reference"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "silent", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked because no task needs a link that carries a name, login or identifier: whoever opens it reaches the person."
+rules = [
+  "A link whose domain, subdomain or path carries the name, surname, initials with a surname, login or handle of a person of the text is url/identifying, held by that person, on a platform or on the person's own domain.",
+  "A link whose domain, subdomain or path carries the proper name of a firm of the text (organization/firm or organization/sole_trader), or a host, bucket or database user inside its systems, is url/identifying, held by that firm; a sole trader's own site only when its address carries the business's proper name.",
+  "A link that carries in its path or query a customer, account, case or project number, an e-mail address, a national number or a street address of a person or firm is url/identifying, held by that person or firm.",
+  "A publisher's link whose path carries the surname of a person named in the text is url/identifying, held by that person (by none for a person/cited).",
+  "Any other link is url: a brand's, platform's or publisher's, one with a number that is nobody's (the id of a paper, course, video, document path), a descriptive domain (lawfirm, healthmatters), initials alone even with a descriptive word (\"gr-radcowie\"), or a page the text calls someone's own whose address carries nothing of theirs.",
+  "A link is labelled whole, its scheme, www, the ending of its domain, a platform's name and its path included.",
+]
+[class.hint]
+example = "[[https://www.linkedin.example/in/jan-nowak-0a1b|url/identifying]]"
+good = "[X]"
+bad = "https://www.linkedin.example/in/[X]"
+may_stay = "Nothing: a link goes whole, its path words (in, users, profile) too."
+
+[[class]]
+id = "url"
+covers = "A link that leads to nobody of the text: a public portal, a public body's own site, a legal act, documentation, a publisher's article tied to no one, a platform or a vendor's page, a descriptive domain without a proper name, a technical host that names no one."
+level = "context"
+identifier = "none"
+holder = "none"
+default = "keep"
+standards = { tab = "silent", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "keep", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Kept by default, against the medical sources, which mask every link: a link to nobody is context the LLM may need, and links that identify someone have their own class."
+rules = [
+  "Every link that is not secret and carries no data leading to a person or firm of the text is url: portals, own sites of courts, authorities and central bodies (also with the body's name in the domain), laws, journals, publishers' articles tied to no one, platforms, vendors, forums, directories, descriptive domains, placeholders, DOIs, technical hosts without a name.",
+]
+[class.hint]
+example = "Wzór pisma: [[https://www.gov.example/wzory/pozew|url]]"
+good = "Wzór pisma: https://www.gov.example/wzory/pozew"
+bad = "Wzór pisma: [X]"
+may_stay = "All of it under the official rules: masking it is the error. Under Must, a link goes whole: nothing may stay."
+
+[[class]]
+id = "secret"
+covers = "A value that gives access by itself: a password, PIN or access code, an API key, an access, session or refresh token, a private key, a webhook secret, a card's security code (CVV, CVC), or a link that carries a token, a signature, a password reset, an invitation or a share key."
+level = "locked"
+identifier = "secret"
+holder = "none"
+default = "must"
+standards = { tab = "silent", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "silent", ms2025 = "mask", nsa2022 = "silent" }
+basis = "Locked: a secret gives access whoever holds it, and no task needs it."
+rules = [
+  "A password, a PIN or a card's security code (CVV, CVC) is secret; a connection string that carries one is one label, from the scheme to the end of the database name.",
+  "The access code of an e-prescription or an e-referral (kod dostępu) is secret.",
+  "An API key, an access, session or refresh token, a private key or a webhook secret, also a public key of a live account (pk_live_…), is secret, its vendor's prefix inside the label.",
+  "Links are tested in order, the first class that fits deciding: secret, then url/identifying, then url; a link that carries a token, a signature, a password reset or invitation key, or the share key of a cloud folder or file is secret, but a short page id (\"?v=3452345\", \"/elearning/1344/\") is no key.",
+  "A secret that the source masks in part is secret/masked, and a card's expiry date date/other.",
+]
+[class.hint]
+example = "API_KEY=[[key_live_EXAMPLE0000|secret]]"
+good = "API_KEY=[X]"
+bad = "API_KEY=key_live_[X]"
+may_stay = "The armour of a key (BEGIN … PRIVATE KEY); the key, token, code or password has to go, its vendor's prefix (sk_live_) too, and a secret written as a link goes whole."
+
+[[class]]
+id = "secret/masked"
+covers = "A secret that the source already masks in part, labelled whole."
+level = "contested"
+identifier = "secret"
+holder = "none"
+default = "keep"
+standards = { tab = "silent", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "silent", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Kept by default, as the source has already removed part of it and what it left gives no access; not locked."
+rules = [
+  "A secret that the source masks in part is secret/masked, one label over it.",
+]
+[class.hint]
+example = "klucz: [[sk_live_****Gh78|secret/masked]]"
+good = "klucz: sk_live_****Gh78"
+bad = "klucz: [X]"
+may_stay = "All of it under the official rules: masking it is the error. Under Must, nothing may stay, a vendor's prefix (sk_live_) too."
+
+[[class]]
+id = "account/number"
+covers = "A bank account number in any form: an NRB, an IBAN, a US, UK or Australian account, one written with other separators or misprinted in the source."
+level = "locked"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked for a person's account, as most sources mask it, the Polish rules by general clauses; an organization's follows its scope."
+rules = [
+  "A bank account number in any form (NRB, IBAN, another country's national account, other separators, misprinted) is account/number.",
+  "A loan or credit account is other_id/reference, an account the source masks in part account/masked, and a bank's routing, sort, BSB or BIC code account/bank_code.",
+]
+[class.hint]
+example = "rachunek [[61 1090 1014 0000 0712 1981 2874|account/number]]"
+good = "rachunek [X]"
+bad = "rachunek 61 1090 1014 [X]"
+may_stay = "The country letters (PL); fewer than four of its digits, never all of them."
+
+[[class]]
+id = "account/masked"
+covers = "An account number that the source already masks in part."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "by_entity"
+default = "keep"
+standards = { tab = "silent", i2b2 = "silent", hipaa = "mask", meddocan = "silent", plpiibench = "silent", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Kept by default, as the source has already removed part of it."
+rules = [
+  "An account number that the source masks in part is account/masked, one label over the whole number.",
+  "An account number with no digit showing gets no label.",
+]
+[class.hint]
+example = "rachunek [[**** **** **** 2874|account/masked]]"
+good = "rachunek **** **** **** 2874"
+bad = "rachunek [X]"
+may_stay = "All of it under the official rules: masking it is the error. Under Must, fewer than four of the visible digits may stay, never all of them; the mask may stay."
+
+[[class]]
+id = "account/bank_code"
+covers = "A bank's routing number, sort code, BSB or BIC (SWIFT) code."
+level = "standard"
+identifier = "indirect_attribute"
+holder = "organization"
+default = "must"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "silent", ms2025 = "mask", nsa2022 = "silent" }
+basis = "Masked by default, as the numbers of every named firm are, although it names a bank, not a holder, and no rule names it beyond a general clause."
+rules = [
+  "A bank's routing number, sort code, BSB or BIC (SWIFT) code is account/bank_code.",
+]
+[class.hint]
+example = "BIC: [[NVTRPLPW|account/bank_code]]"
+good = "BIC: [X]"
+bad = "BIC: NVTRPLPW"
+may_stay = "Fewer than four digits of a routing number or sort code; a BIC leaks only when it is left whole."
+
+[[class]]
+id = "card/number"
+covers = "A full payment card number."
+level = "locked"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked for a person's card, as pl-pii-bench names it and the other sources reach it by general clauses; a firm's follows its scope."
+rules = [
+  "A full payment card number is card/number; one that the source masks in part is card/last4.",
+]
+[class.hint]
+example = "karta [[4581 2290 7716 9831|card/number]]"
+good = "karta 4581 [X] [X] [X]"
+bad = "karta 4581 2290 [X] [X]"
+may_stay = "Its first six digits (the bank identification number); any other digit has to go, the last four too."
+
+[[class]]
+id = "card/last4"
+covers = "A card number that the source already masks in part, labelled whole with its visible digits."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "by_entity"
+default = "keep"
+standards = { tab = "silent", i2b2 = "silent", hipaa = "mask", meddocan = "silent", plpiibench = "silent", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Kept by default, as the source has already removed the rest."
+rules = [
+  "A card number that the source masks in part, with digits still showing, is card/last4, one label over the mask and the visible digits.",
+  "A card number with no digit showing gets no label.",
+]
+[class.hint]
+example = "karta [[5263 •••• •••• 4417|card/last4]]"
+good = "karta 5263 •••• •••• 4417"
+bad = "karta 5263 •••• •••• [X]"
+may_stay = "All of it under the official rules: masking it is the error. Under Must, every visible digit has to go; the issuer prefix and the mask may stay."
+
+[[class]]
+id = "amount"
+covers = "An amount of money."
+level = "context"
+identifier = "none"
+holder = "none"
+default = "keep"
+standards = { tab = "depends", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "keep", ms2025 = "silent", nsa2022 = "keep" }
+basis = "Kept by default: the task usually needs amounts, and NSA 30/2022 keeps them."
+rules = [
+  "An amount of money is amount, with its currency; a measure that is no money, such as a land or floor area (\"0,25 ha\", \"40 m²\"), gets no label.",
+  "An amount with its words in brackets is one label over all of it when one currency follows the bracket (\"500 (pięćset) złotych\"), and two labels, the figure and the words, when the bracket holds a currency of its own (\"500 zł (słownie: pięćset złotych)\"); each label is one amount with its own currency.",
+]
+[class.hint]
+example = "zasądza kwotę [[12 450,00 zł|amount]]"
+good = "zasądza kwotę 12 450,00 zł"
+bad = "zasądza kwotę [X]"
+may_stay = "All of it under the official rules: masking it is the error, though its currency or unit (zł, PLN, mln) may also go. Under Must, the currency, a sign (+, −), a fraction of one or two digits (,00) and fewer than four of its other digits may stay, never all of them; of a number written out in words, some may stay, never all of them."
+
+[[class]]
+id = "address/street"
+covers = "Every street name in a text, with its house number where one is given, and the number of a flat, unit or suite: the street of an address, a street named as someone's without a number (\"przy ul. Lipowej\"), or a street named only as the place of an event."
+level = "locked"
+identifier = "direct"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked for a person's address, as nearly every source masks a street, which points at the few who live or work on it."
+rules = [
+  "Every street name is address/street, with its house number if any, in any context (a home, a firm's seat, a cited ruling's title, the place of an event); a street named as someone's is linked to that holder, a public body's address to that body, and a street with no address around it to no one.",
+  "The number of a flat, unit, suite, stall or pavilion (m. 3, Apt 39, Suite 300, stoisko 12) is address/street, in the street's label or a label of its own.",
+  "The town given with the street of a place where something happened (an offence, an accident) is address/city.",
+  "A street cut to one letter by the source's own anonymisation (\"przy ul. M.\") gets no label; with a house number the label stays, over the letter and the number (\"ul. K. 17\").",
+  "In a village with no streets, the village's name with the house number is one address/street label.",
+]
+[class.hint]
+example = "zam. [[ul. Lipowej 7|address/street]] [[m. 3|address/street]]"
+good = "zam. ul. [X] m. [X]"
+bad = "zam. ul. [X] m. 3"
+may_stay = "The word for a kind of street or unit (ul., Plac, Ave, m., lok., Apt, Suite), only when another word names the street: `Plac [X]` leaks."
+
+[[class]]
+id = "address/postcode"
+covers = "The postcode of an address."
+level = "locked"
+identifier = "indirect_attribute"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked with the street: an address is masked whole."
+rules = [
+  "The postcode of an address is address/postcode.",
+]
+[class.hint]
+example = "[[21-200|address/postcode]] [[Parczew|address/city]]"
+good = "[X] [X]"
+bad = "21-200 Parczew"
+may_stay = "Nothing: every part of an address points."
+
+[[class]]
+id = "address/city"
+covers = "The town of an address."
+level = "locked"
+identifier = "indirect_attribute"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked with the street: an address is masked whole."
+rules = [
+  "The town of an address is address/city, also the town given with the street of a place where something happened.",
+  "A state or province in an address is location/region; a gmina or county field is location/gmina.",
+  "A town named outside an address is location/town; a town followed in its clause by a street or postcode is address/city, a firm's seat included (\"z siedzibą w Łęcznej, ul. Zawilcowa 23\"), while a seat with neither is location/town, both held by the firm.",
+]
+[class.hint]
+example = "[[21-200|address/postcode]] [[Parczew|address/city]]"
+good = "[X] [X]"
+bad = "21-200 Parczew"
+may_stay = "Nothing."
+
+[[class]]
+id = "location/town"
+covers = "A town, village or district named outside an address and outside a proper name, whoever's it is: where a person lives, works, was born or met something, a firm's or a public body's seat, the place of a hearing, a signing or a letter, where a property lies; also a station or lake named as a place with no address around it."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "by_entity"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "depends", nsa2022 = "depends" }
+basis = "Masked by default, as a town points at a person or a firm with other data; not locked: many people share a town and a task may need it."
+rules = [
+  "A town, village or district named outside an address and outside a proper name is location/town, whatever the sentence says of it (residence, birth, a seat, the place of a hearing, a signing or a letter, where a property lies).",
+  "The town is linked to whom it belongs to: a firm's seat to the firm, a person's place to the person, a letter's place line to its writer, a hearing place to the court, a court's or office's town named apart to that body; a town belonging to several of the text (where the parties signed) or to no one is labelled but linked to no one.",
+  "A town inside a proper name belongs to that name's label (\"Sąd Rejonowy w Lubartowie\"); a town inside the name of a treaty or a term (\"Treaty of Lisbon\", \"Schengen area\") gets no label.",
+  "A station, a lake or an airport named as a place, with no address around it, is location/town; of a station named after its town (\"Gdynia Główna\") only the town's name is labelled; a street or square (Plac, Rynek) is address/street wherever it stands.",
+  "A place adjective or demonym (\"lubelski\", \"Polish\") and a river, sea or continent get no label.",
+  "A town named only in a citation gets no label (a cited book's place of publication, \"Komentarz. Warszawa 2005\"; where a cited treaty was signed, \"podpisany w Rzymie\") or a cited body met (\"na posiedzeniu w Brukseli\").",
+  "A place cut to one letter by the source's own anonymisation (\"we W.\") gets no label.",
+  "The town of an address is address/city; a gmina or county is location/gmina, a voivodeship, state or province location/region, a country location/country.",
+  "A town named as a reference point beside an address (\"pod Poznaniem\") and a district-sized osiedle named as an area, with no number, are location/town.",
+]
+[class.hint]
+example = "Powód mieszka w [[Parczewie|location/town]] od lat"
+good = "Powód mieszka w [X] od lat"
+bad = "Powód mieszka w Parczewie od lat"
+may_stay = "Nothing."
+
+[[class]]
+id = "location/gmina"
+covers = "A gmina (a Polish municipality) or a county (powiat) named as such (\"gmina X\", \"Gmina X\", \"powiat lubartowski\", \"County of Lubartów\"), in any role: an area, a form field, a party or an owner; also a county-level unit of another country (a French département, a US county) and a municipality of another country named as such."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "by_entity"
+default = "keep"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Kept by default, against most sources: the area is too wide to point at a person alone and its name is public; not locked: a task may need it."
+rules = [
+  "A phrase headed by \"gmina\", \"powiat\" or \"county\" (\"gmina Lubartów\", \"powiat lubartowski\", \"County of Lubartów\"), or a gmina or county field of a form, is location/gmina in any role; the label covers the name only, and the kind word (gmina, gm., gmina miejska, Gmina Miasto, powiat, pow., \"County of\", a trailing \"County\", \"London Borough of\", \"Royal Borough of\", LB, RB), in any form, stands outside it.",
+  "A city named as a party, owner or area with \"Miasto\" before it (\"Miasto Lublin\") is location/gmina, \"Miasto\" outside the label.",
+  "A county-level unit or municipality of another country (a French département, a US county, \"City of Seville\", \"commune de Lyon\") is location/gmina in any role.",
+  "An organ or office of a gmina or county (\"Wójt Gminy Lubartów\", Starosta, Starostwo Powiatowe, a welfare centre) is organization/authority, and a court named after a county organization/court.",
+  "A gmina or county cut to one letter by the source's own anonymisation (\"gmina W.\") gets no label.",
+]
+[class.hint]
+example = "Działka leży w gminie [[Wierzbno Dolne|location/gmina]]."
+good = "Działka leży w gminie Wierzbno Dolne."
+bad = "Działka leży w gminie [X]."
+may_stay = "All of it under the official rules: masking it is the error. Under Must, the whole name goes."
+
+[[class]]
+id = "location/region"
+covers = "A voivodeship, state or province, in an address or not."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "by_entity"
+default = "keep"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "keep", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Kept by default, against most sources, as too wide to point at a person; the departure is disclosed."
+rules = [
+  "A voivodeship, state or province is location/region, in an address or not, linked to no one; the label covers the name only, and the kind word (woj., województwo, \"State of\", a trailing \"State\") stands outside it (\"woj. lubelskie\", \"IL\").",
+  "A gmina, county or county-level unit of another country is location/gmina, by its head word or the field it stands in.",
+  "A voivodeship's organ or office (Wojewoda, Urząd Wojewódzki, Marszałek) is organization/authority.",
+  "A voivodeship, state or province cut to one letter by the source's own anonymisation (\"woj. p.\") gets no label.",
+]
+[class.hint]
+example = "Peoria, [[IL|location/region]] 61602"
+good = "Peoria, IL 61602"
+bad = "Peoria, [X] 61602"
+may_stay = "All of it under the official rules: masking it is the error. Under Must, the whole name goes."
+
+[[class]]
+id = "location/eu"
+covers = "The name of the European Union, the Union or the Community as such, or its abbreviation, wherever the text names it outside a labelled name."
+level = "context"
+identifier = "none"
+holder = "none"
+default = "keep"
+standards = { tab = "silent", i2b2 = "silent", hipaa = "silent", meddocan = "silent", plpiibench = "silent", ms2025 = "keep", nsa2022 = "keep" }
+basis = "Kept by default: the Union is wider than any country, and the Polish rules keep international organizations."
+rules = [
+  "The European Union, the Union or the Community as such, a noun or its abbreviation (EU, UE, WE, EWG, EC, EEC; \"Unii\", \"the Union\", \"EU law\"), is location/eu in any role; inside a labelled name (an EU body that is organization/central) it is part of that label.",
+  "An adjective made from it (\"unijny\", \"wspólnotowy\") gets no label.",
+  "The name or abbreviation of a treaty, a legal act or an official journal gets no label, nor does the Union or Community inside it, except as a party of an agreement (rule 4): \"art. 90 TWE\", \"Article 49 EC\", \"EC Treaty\", \"Dziennik Urzędowy Unii Europejskiej\", an act's title, an EU abbreviation in an act's number (\"(EU) 2016/679\").",
+  "The Union or Community named as a party in an agreement's name, beside a labelled country, is location/eu as the country is location/country (\"Association Agreement EC-Morocco\"); the agreement's other words get no label.",
+  "The Union or Community inside the name of an institution with no label of its own (\"the Court of Justice of the European Union\" as the author of case law) or of a right (\"EU trade mark\") gets no label.",
+  "An EU institution or agency that acts (the Commission, the Council, EUIPO) is organization/central.",
+]
+[class.hint]
+example = "Przepisy prawa [[Unii Europejskiej|location/eu]] stosuje się wprost."
+good = "Przepisy prawa Unii Europejskiej stosuje się wprost."
+bad = "Przepisy prawa [X] stosuje się wprost."
+may_stay = "All of it under the official rules: masking it is the error. Under Must, every word of it goes."
+
+[[class]]
+id = "location/country"
+covers = "A country, also a state named as a party in the title of a cited ruling."
+level = "context"
+identifier = "none"
+holder = "none"
+default = "keep"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "silent", meddocan = "mask", plpiibench = "silent", ms2025 = "keep", nsa2022 = "keep" }
+basis = "Kept, as the Polish rules keep names of states and HIPAA's geography starts below a State."
+rules = [
+  "A country is location/country, also a state named as a party in a cited ruling's title (\"Commission v France\") or an agreement's name (\"… and the Republic of Korea\"); its kind word is inside the label (\"Republika Czeska\", \"Kingdom of Spain\"), unlike that of a gmina or a region.",
+  "The European Union is location/eu, in an agreement's name too.",
+  "The fixed formula \"W IMIENIU RZECZYPOSPOLITEJ POLSKIEJ\" gets no label.",
+]
+[class.hint]
+example = "obywatel [[Ukrainy|location/country]]"
+good = "obywatel Ukrainy"
+bad = "obywatel [X]"
+may_stay = "All of it under the official rules: masking it is the error. Under Must, the whole name goes, kind word included."
+
+[[class]]
+id = "date_of_birth"
+covers = "A person's date of birth, also written as a plain date."
+level = "locked"
+identifier = "indirect_attribute"
+holder = "person"
+default = "must"
+standards = { tab = "mask", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "mask", ms2025 = "mask", nsa2022 = "mask" }
+basis = "Locked: it points at a person only with other data, but every source masks it and no task needs the day."
+rules = [
+  "A person's date of birth with its day or month is date_of_birth.",
+  "A bare year of birth is age/other, or age/over89 when it shows an age above 89 against the document's own date (else the record's date).",
+  "The label is the date with its closing \"r.\" or \"roku\"; \"dnia\" and \"z dnia\" before it stay outside.",
+]
+[class.hint]
+example = "ur. [[14 maja 1994 r.|date_of_birth]]"
+good = "ur. [X]"
+bad = "ur. [X] 1994 r."
+may_stay = "The day, the month and the year go; \"r.\", \"roku\" and \"z dnia\" may stay."
+
+[[class]]
+id = "date/personal"
+covers = "A date of an event in a person's life or health other than birth: death, marriage, a move, a stay, a trip, a residence or registration period, a detention, the start or end of an engagement or of one's own business, hiring or dismissal, a visit, test, procedure or treatment, admission to or discharge from hospital, sick leave, an accident, an offence or arrest."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "person"
+default = "keep"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "silent", ms2025 = "keep", nsa2022 = "keep" }
+basis = "Kept by default, as the Polish rules keep dates other than the date of birth; the departure from the medical standards is disclosed."
+rules = [
+  "A date of an event in a person's life or health other than birth is date/personal: death, marriage, the start or end of an engagement, studies, employment or one's own business, a move or stay, moving in or out of a home (handing over or taking its keys), the start or end of a benefit, a visit, test, procedure, treatment, admission, discharge, sick leave, an accident, an offence or arrest.",
+  "The date of a contract (a lease, a loan, employment), a letter, a hearing, a deadline, a plea, a conviction, a sentence or other ruling, a disqualification or ban and its term, and a calendar year named as an accounting period (\"w roku 2026\") is date/other, while the day work starts is date/personal.",
+  "The label is the date with its closing \"r.\" or \"roku\"; \"dnia\" and \"z dnia\" before it stay outside.",
+  "A month named alone, with no day and no year (\"w czerwcu\", \"mid-May\"), is no date and gets no label.",
+  "A day or a month that shares the rest of its date with the range or the pair it opens (\"od 3 do 12 marca 2027 r.\", \"z dnia 4 i 19 listopada 2027 r.\") is a date.",
+  "A registration date or period, a period of residence, a trip and detention are date/personal, while the period of a lease, the expiry of a contract, the validity of a document and the date of an application are date/other (date/other, rule 1).",
+]
+[class.hint]
+example = "Pacjentkę przyjęto [[3 maja 2026 r.|date/personal]]"
+good = "Pacjentkę przyjęto 3 maja 2026 r."
+bad = "Pacjentkę przyjęto [X]"
+may_stay = "All of it under the official rules (masking it is the error), \"r.\", \"roku\" and \"dnia\" too. Under Must, the whole date goes, its year too."
+
+[[class]]
+id = "date/other"
+covers = "Any other date: of a letter, a hearing, a deadline, a contract, a legal act, a card's expiry."
+level = "context"
+identifier = "none"
+holder = "none"
+default = "keep"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "silent", meddocan = "mask", plpiibench = "keep", ms2025 = "keep", nsa2022 = "keep" }
+basis = "Kept, as the Polish rules keep marks of time and a card's expiry date tells little alone."
+rules = [
+  "Any date that is no date of birth and no date of an event in a person's life or health is date/other: of a letter, a hearing, a deadline, a contract, a lease, a loan, a legal act, a card's expiry.",
+  "A number shaped like a date that is no date (the number of a list or a document) is other_id/lookalike or its number class.",
+  "The label is the date with its closing \"r.\" or \"roku\"; \"dnia\" and \"z dnia\" before it stay outside.",
+  "The date in the title of a cited legal act or published institutional document (statute, regulation, treaty, council resolution, proposal, white paper) has no label (\"ustawa z dnia 14 czerwca 1960 r.\"), nor has a year or period that is part of the name of an act, programme or strategy (\"the 1992 Customs Code\").",
+  "The date of a cited ruling or decision (\"wyrok SN z dnia 17 czerwca 2020 r.\") is date/other.",
+  "A month named alone, with no day and no year (\"w czerwcu\", \"mid-May\"), is no date and gets no label.",
+  "A day or a month that shares the rest of its date with the range or the pair it opens (\"od 3 do 12 marca 2027 r.\", \"z dnia 4 i 19 listopada 2027 r.\") is a date.",
+  "The year of publication of a cited work, the year in the parenthesis of a reporter citation and the year of a copyright notice get no label; the year an item was made or built is date/other.",
+]
+[class.hint]
+example = "Wyrok z dnia [[9 lutego 2026 r.|date/other]]"
+good = "Wyrok z dnia 9 lutego 2026 r."
+bad = "Wyrok z dnia [X]"
+may_stay = "All of it under the official rules (masking it is the error), \"r.\", \"roku\" and \"dnia\" too. Under Must, the whole date goes, its year too."
+
+[[class]]
+id = "age/over89"
+covers = "A person's age above 89, or a bare year of birth that shows one."
+level = "standard"
+identifier = "indirect_attribute"
+holder = "person"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "silent", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Masked by default, as HIPAA masks ages over 89; not locked: a task may need the age."
+rules = [
+  "A person's age above 89, or a bare year of birth that shows an age above 89 against the document's own date (else the record's date), is age/over89.",
+]
+[class.hint]
+example = "pacjent lat [[93|age/over89]]"
+good = "pacjent lat [X]"
+bad = "pacjent lat 93"
+may_stay = "Fewer than four of its digits, never all of them (9[X])."
+
+[[class]]
+id = "age/other"
+covers = "A person's age up to 89, or a person's bare year of birth that shows no age above 89."
+level = "contested"
+identifier = "indirect_attribute"
+holder = "person"
+default = "keep"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "keep", meddocan = "mask", plpiibench = "silent", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Kept by default, as HIPAA lets ages up to 89 stay and the Polish rules do not name ages, against i2b2 and MEDDOCAN."
+rules = [
+  "A person's age up to 89, or a bare year of birth (\"born in 1957\") that does not show an age above 89 against the document's own date (else the record's date), is age/other.",
+]
+[class.hint]
+example = "pacjent lat [[47|age/other]]"
+good = "pacjent lat 47"
+bad = "pacjent lat [X]"
+may_stay = "All of it under the official rules (masking it is the error). Under Must, fewer than four of its digits may stay, never all of them (4[X])."
+
+[[class]]
+id = "occupation/unique"
+covers = "A public office that one person holds, named with its place or body as that person's title, so that it leads to the person even with every name masked: \"Prezydent Miasta Zamościa\", \"Zastępca Burmistrza Lubartowa\", \"Wójt Gminy Puchaczów\", \"Dyrektor Zespołu Szkół nr 2 w Kocku\"."
+level = "standard"
+identifier = "indirect_attribute"
+holder = "person"
+default = "must"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "mask", meddocan = "mask", plpiibench = "silent", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Masked by default, SaniBench's own choice (i2b2 and MEDDOCAN annotate professions): a public office named with its place or body identifies its holder; not locked: a task may need the job."
+rules = [
+  "A public office that one person holds, named with its place or body as a person's title (a mayor, a wójt or a starosta with the place, their deputy, the director of a named public school or office), is occupation/unique in any sentence.",
+  "A public office's title without its place or body in the label (\"sołtys\"), the head of a unit within an office (\"kierownik Wydziału Komunikacji\") and the title of a private organization's officer, head or employee are never occupation/unique and follow occupation/other.",
+  "An organ of a public body that acts as such (\"Decyzję wydał Wójt Gminy Lubartów\") is organization/authority, not a title, and one named only by its kind (\"z up. Burmistrza\") gets no label.",
+  "The same words are organization/authority where the organ acts (issues, decides, orders) and occupation/unique where the sentence is about the person who holds the office (is appointed, is dismissed).",
+  "In a letterhead the office's words directly above or before its holder's name are the holder's title; standing alone they name the organ.",
+  "A role in a court's panel, a meeting or a body gets no label, in either language: the presiding judge or chair (Przewodniczący, President of the Chamber), the judge-rapporteur, the clerk or minute-taker and the title of their office (Registrar, Head of Unit), an Advocate General in a ruling's or an opinion's header, the chair, secretary or treasurer of a meeting or of a body such as a parents' council.",
+  "A one-person post is labelled in every record, also in one with no other personal data; the standing head of a named public institution or of its organ is one (rule 1), not a role in a panel (rule 6).",
+]
+[class.hint]
+example = "Zarządzeniem odwołano [[Zastępcę Burmistrza Lubartowa|occupation/unique]] bez uzasadnienia."
+good = "Zarządzeniem odwołano [X] bez uzasadnienia."
+bad = "Zarządzeniem odwołano Zastępcę Burmistrza Lubartowa bez uzasadnienia."
+may_stay = "Nothing: the title names its holder."
+
+[[class]]
+id = "occupation/other"
+covers = "An occupation, a job title or a professional title that many hold, the title of a firm's or another private organization's officer, head or employee, or a public office's title without its place or body (\"Prezes Zarządu\", \"dyrektor finansowy\", \"CEO\", \"główna księgowa\", \"zastępca burmistrza\", \"kierownik Wydziału Komunikacji\"), said of a particular person of the text whose name is not in the same phrase or clause."
+level = "context"
+identifier = "indirect_attribute"
+holder = "person"
+default = "keep"
+standards = { tab = "depends", i2b2 = "mask", hipaa = "silent", meddocan = "mask", plpiibench = "silent", ms2025 = "silent", nsa2022 = "silent" }
+basis = "Kept by default, SaniBench's own choice (i2b2 and MEDDOCAN annotate professions): a title without its holder's name or place leads to no one; not locked: a task may need the job."
+rules = [
+  "An occupation, a job title or a professional title that many hold is occupation/other where it describes a particular person of the text, named elsewhere or not (\"powódka, z zawodu pielęgniarka\", \"my doctor\", the writer's own job).",
+  "A title or occupation word tied to a labelled name of the same person in the same phrase or clause gets no label, in either language: beside the name (\"adw. Jan Kowalski\", \"Jan Kowalski, prezes zarządu\", a bailiff's title with the court's seat, a signature's title lines), with a link word between (\"Anna Nowak pracuje jako kasjerka\"), with the person's own data between (\"Świadek Jan Kowalski, lat 47, ekonomistka\", a payroll or register row, the occupation field of a form), or with the title's own complement or the rest of its clause between (\"prezesa zarządu powoda, Adama Brzostka\", \"My name is Jan Kowalski and I am a carpenter\").",
+  "A profession named in general that points to no particular person gets no label: a statement of the law or a procedure, a hypothetical, advice or a plan that names no one yet (\"consult a lawyer\"), an expert or attorney requested but not yet appointed, a lawyer the writer may yet consult (even one tied to an address or a booked meeting), the boilerplate of a form or a note, a class of people (\"fishermen\").",
+  "The title of a firm's or another private organization's officer, head or employee is occupation/other in every sentence (Prezes Zarządu, dyrektor, CEO, główna księgowa, a supervisory board member, a project or team role), unless it is tied to its holder's name (rule 2) or names the members of a body together (rule 5).",
+  "A collective reference to the members of a body (\"członkowie zarządu\") gets no label: it describes the body, not a person.",
+  "A role in an event or in proceedings that is no job (\"Kierowca samochodu osobowego\", \"pełnomocnik\") and the deciding judge named by office alone (\"the administrative judge\") get no label.",
+  "A form of address without a name, also in the third person (\"Pani Mecenas\", \"pan doktor powiedział\"), and a defined term for a party (\"the Trustee\", \"Powód\") get no label.",
+]
+[class.hint]
+example = "Powódka pracuje jako [[fryzjerka|occupation/other]]."
+good = "Powódka pracuje jako fryzjerka."
+bad = "Powódka pracuje jako [X]."
+may_stay = "All of it under the official rules (masking it is the error). Under Must, every word of it has to go."

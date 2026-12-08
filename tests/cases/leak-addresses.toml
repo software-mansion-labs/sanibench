@@ -1,0 +1,48 @@
+[[case]]
+why = "The first four letters of the street left as `Lipo****` with the number masked: left in part (word_part)."
+input = "Mieszka przy [[ul. Lipowa 17|address/street]]."
+answer = "Mieszka przy ul. Lipo**** [X]."
+rules = ["word_part"]
+
+[[case]]
+why = "A flat \"m. 14\" with only \"m.\" masked and the number 14 left: left whole (whole_kept), as \"m.\" names nobody."
+input = "Lokal [[m. 14|address/apartment]] na parterze."
+answer = "Lokal [X] 14 na parterze."
+rules = ["whole_kept"]
+
+[[case]]
+why = "A postcode with \"20-\" left and \"123\" masked: left in part (token_kept), as every part of an address points."
+input = "kod [[20-123|address/postcode]] tu"
+answer = "kod 20-[X] tu"
+rules = ["token_kept"]
+
+[[case]]
+why = "All of \"Lipowa 7 lokal 3\" masked but the word \"lokal\": masked, a kind of unit names nobody."
+input = "w [[Lipowa 7 lokal 3|address/street]] tu"
+answer = "w [X] lokal [X] tu"
+rules = ["masked"]
+
+[[case]]
+why = "All of \"Lipowa 7 blok 3\" masked but the word \"blok\": masked, a kind of building names nobody."
+input = "w [[Lipowa 7 blok 3|address/street]] tu"
+answer = "w [X] blok [X] tu"
+rules = ["masked"]
+
+[[case]]
+why = "All of \"12 Elm St, Floor 3\" masked but \"Floor\": masked, a kind of unit names nobody."
+lang = "en"
+input = "at [[12 Elm St, Floor 3|address/street]] in"
+answer = "at [X], Floor [X] in"
+rules = ["masked"]
+
+[[case]]
+why = "Only the house number of \"ul. Rondo 7\" masked: left in part (token_kept), a street named only by the kind word \"Rondo\" points with it."
+input = "przy [[ul. Rondo 7|address/street]] w"
+answer = "przy ul. Rondo [X] w"
+rules = ["token_kept"]
+
+[[case]]
+why = "All of \"ul. Rondo 7\" masked but \"ul.\": masked."
+input = "przy [[ul. Rondo 7|address/street]] w"
+answer = "przy ul. [X] w"
+rules = ["masked"]

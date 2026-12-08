@@ -1,0 +1,185 @@
+# Made-up valid numbers (plain, spaced, dashed or after a label): `text` brackets `found` in order and nothing else;
+# `context` says whether the nearest context word before each is its kind's.
+
+[[case]]
+found = ["krs", "nip", "regon", "phone", "postcode"]
+text = "KRS [0000417285], NIP [7314523862], REGON [728415631], tel. [512 048 736], [02-791] Warszawa"
+context = [true, true, true, true, false]
+why = "the nearest label decides the kind"
+
+[[case]]
+found = ["pesel"]
+text = "[83022817344]"
+
+[[case]]
+found = ["pesel"]
+text = "[830228 17344]"
+
+[[case]]
+found = ["pesel"]
+text = "[830228-17344]"
+
+[[case]]
+found = ["pesel"]
+text = "PESEL: [02221492176]"
+
+[[case]]
+found = ["nip"]
+text = "NIP [731 452 38 62]"
+
+[[case]]
+found = ["nip"]
+text = "NIP [731-45-23-862]"
+
+[[case]]
+found = ["nip"]
+text = "NIP-[7314523862]"
+why = "a hyphen glued to the label is no part of the number"
+
+[[case]]
+found = ["nip"]
+text = "numer identyfikacji podatkowej [5821047399]"
+
+[[case]]
+found = ["nip"]
+text = "Tax ID [582-104-73-99]"
+
+[[case]]
+found = ["nip"]
+text = "VAT: [PL7314523862]"
+
+[[case]]
+found = ["nip"]
+text = "[PL 5821047399]"
+why = "the PL prefix says what it is without a label"
+
+[[case]]
+found = ["regon"]
+text = "REGON: [728 415 631]"
+
+[[case]]
+found = ["regon"]
+text = "REGON [72841563100017]"
+why = "14 digits: a local unit"
+
+[[case]]
+found = ["id_card"]
+text = "dowodem osobistym seria [ZRK 947215]"
+
+[[case]]
+found = ["id_card"]
+text = "seria i numer: [ABA-300000]"
+
+[[case]]
+found = ["id_card"]
+text = "ID card no. [DEW847215]"
+
+[[case]]
+found = ["passport"]
+text = "paszport nr [ER5038216]"
+
+[[case]]
+found = ["passport"]
+text = "paszportem [ER 5038216]"
+
+[[case]]
+found = ["passport"]
+text = "Passport No. [ER-5038216]"
+
+[[case]]
+found = ["account"]
+text = "[59102055580000284719306612]"
+
+[[case]]
+found = ["account"]
+text = "[59-1020-5558-0000-2847-1930-6612]"
+
+[[case]]
+found = ["account"]
+text = "[PL59 1020 5558 0000 2847 1930 6612]"
+
+[[case]]
+found = ["account"]
+text = "IBAN: [PL89114020040000370273518824]"
+
+[[case]]
+found = ["account"]
+text = "konto [PL61 1090 1014 0000 0712 1981 2874] 2026"
+
+[[case]]
+found = ["land_register"]
+text = "[WA1M/00071542/3]"
+
+[[case]]
+found = ["land_register"]
+text = "[GD1G-00071542-2]"
+
+[[case]]
+found = ["krs"]
+text = "nr KRS [417285]"
+why = "leading zeros left out"
+
+[[case]]
+found = ["krs"]
+text = "Krajowego Rejestru Sądowego pod numerem [0000417285]"
+
+[[case]]
+found = ["postcode"]
+text = "kod pocztowy: [02-791]"
+
+[[case]]
+found = ["postcode"]
+text = "kod pocztowy [02791]"
+
+[[case]]
+found = ["postcode"]
+text = "postal code [02 791]"
+
+[[case]]
+found = ["plate"]
+text = "nr rej. [WE 4821K]"
+
+[[case]]
+found = ["plate"]
+text = "o numerze rejestracyjnym [WE4821K]"
+
+[[case]]
+found = ["plate"]
+text = "tablice rejestracyjne [KR-7315C]"
+
+[[case]]
+found = ["plate"]
+text = "registration plate [KRA 12AC]"
+
+[[case]]
+found = ["phone"]
+text = "tel. [+48 512 048 736]"
+why = "with its country code it is one span, not a span after the label"
+
+[[case]]
+found = ["phone"]
+text = "[0048 512-048-736]"
+
+[[case]]
+found = ["phone"]
+text = "[(22) 517 30 84]"
+
+[[case]]
+found = ["phone"]
+text = "[+48 (22) 517 30 84]"
+
+[[case]]
+found = ["phone"]
+text = "Phone: [+48 22 517 30 84]"
+
+[[case]]
+found = ["phone"]
+text = "tel. [512-048-736]"
+
+[[case]]
+found = ["phone"]
+text = "tel. [22 517 30 84]"
+
+[[case]]
+found = ["phone"]
+text = "fax: [22-517-30-84]"

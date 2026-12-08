@@ -1,0 +1,57 @@
+# Programs of tools-programs.toml written by `files` into {tmp}.
+
+# The command is also asked with --info, so the recorded settings are those that ran.
+
+[[case]]
+why = "each record masked on its own, a failure reported with its record, an error that quotes a record keeps only its type"
+files = { "tool.py" = "numbers" }
+tool = { command = ["{python}", "{tmp}/tool.py", "{input}", "{output}"] }
+records = ["PESEL 64071503489", "boom 123", "Ala", "boom: Anna Nowak, PESEL 64071503489"]
+labelled = { "3" = ["Anna Nowak", "64071503489"] }
+answers = ["PESEL [REDACTED]", "error", "Ala", "error"]
+errors = ["", "cannot read this one", "", "ValueError, its message left out: it may quote the record"]
+spans = { "0" = [[6, 17, "num", 0.5]], "2" = [] }
+info = { fake = "1.0" }
+
+[[case]]
+why = "an answer that cannot be written fails its record and the program goes on"
+files = { "tool.py" = "unwritable" }
+tool = { command = ["{python}", "{tmp}/tool.py", "{input}", "{output}"] }
+records = ["zły", "dobry"]
+answers = ["error", "DOBRY"]
+
+[[case]]
+why = "a line that is not UTF-8 loses its record, not the batch"
+files = { "tool.py" = "bytes" }
+tool = { command = ["{python}", "{tmp}/tool.py", "{input}", "{output}"] }
+records = ["x", "y"]
+answers = ["error", "ok"]
+
+[[case]]
+why = "a program that cannot start fails every record"
+files = { "tool.py" = "not_a_program" }
+tool = { command = ["{tmp}/tool.py", "{input}", "{output}"] }
+records = ["tekst", "tekst"]
+answers = ["error", "error"]
+errors = ["the command did not start", "the command did not start"]
+
+[[case]]
+why = "a program that exits with an error fails every record and its info says so"
+files = { "tool.py" = "exits" }
+tool = { command = ["{python}", "{tmp}/tool.py", "{input}", "{output}"] }
+records = ["x", "y"]
+answers = ["error", "error"]
+errors = ["the command exited with status 2", "the command exited with status 2"]
+info = { info_error = "the command exited with status 2" }
+
+[[case]]
+why = "the info of the command itself, with its own settings"
+files = { "tool.py" = "argv" }
+tool = { command = ["{python}", "{tmp}/tool.py", "--threshold", "0.3", "{input}", "{output}"] }
+info = { argv = ["--threshold", "0.3", "--info"] }
+
+[[case]]
+why = "an info that is not an object is recorded as an error, not a crash"
+files = { "tool.py" = "null" }
+tool = { command = ["{python}", "{tmp}/tool.py", "{input}", "{output}"] }
+info = { info_error = "--info printed no JSON object: NoneType, not an object" }

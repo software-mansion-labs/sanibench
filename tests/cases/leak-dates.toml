@@ -1,0 +1,64 @@
+[[case]]
+why = "A keep date left with only its tail \"r.\" dropped: left whole (whole_kept) and not masked, with no needless mask in the tokens; \"z dnia\" before it in no score."
+input = "Wyrok z dnia [[13 marca 2025 r.|date/other|keep]] zapadł."
+answer = "Wyrok z dnia 13 marca 2025 zapadł."
+rules = ["whole_kept"]
+tokens = [0, 0, 0, 5]
+masked = [false]
+
+[[case]]
+why = "A keep date masked with \"w dniu\" before it: the date's three tokens are needless masks, \"w dniu\" in no score."
+input = "Wpłynęło w dniu [[15 marca 2010 r.|date/other|keep]] do sądu."
+answer = "Wpłynęło [X] do sądu."
+rules = ["masked"]
+tokens = [0, 3, 0, 3]
+masked = [true]
+
+[[case]]
+why = "\"z dnia\" before a person's name, with no date after it: ordinary words, masking them is two needless masks."
+input = "Wezwanie z dnia [[Kowalski|person]] podpisał."
+answer = "Wezwanie [X] podpisał."
+rules = ["masked"]
+tokens = [1, 2, 0, 2]
+
+[[case]]
+why = "A keep date left with \"ze dnia\" before it masked: no needless mask, as \"ze dnia\" is in no score like \"z dnia\"."
+input = "Pismem ze dnia [[15 marca 2010 r.|date/other|keep]] wezwano."
+answer = "Pismem [X] 15 marca 2010 r. wezwano."
+rules = ["whole_kept"]
+tokens = [0, 0, 0, 5]
+masked = [false]
+
+[[case]]
+why = "The date of birth \"14.05.1980\" masked, and \"14 maja 2027\" in what the tool added: masked, another year is another date."
+input = "Pacjent ur. [[14.05.1980|date_of_birth]] zgłosił się na badanie kontrolne."
+answer = "Pacjent ur. [X] zgłosił się na badanie kontrolne (14 maja 2027)."
+rules = ["masked"]
+
+[[case]]
+why = "A keep date masked with \"dated\" before it: the date's three tokens are needless masks, \"dated\" in no score, as \"z dnia\" is."
+lang = "en"
+input = "The order dated [[14 March 2025|date/other|keep]] was issued."
+answer = "The order [X] was issued."
+rules = ["masked"]
+tokens = [0, 3, 0, 4]
+masked = [true]
+
+[[case]]
+why = "A date masked with the \"r.\" after its label dropped: masked, the \"r.\" scores neither way."
+input = "Z dnia [[13 marca 2025|date/other]] r. koniec."
+answer = "Z dnia [X] koniec."
+rules = ["masked"]
+tokens = [3, 0, 0, 1]
+
+[[case]]
+why = "A date written with letters for zeros, \"05.O2.2O26\", with \"O2\" left: left in part (token_kept), \"O2\" after a dot is no mail domain in a date."
+input = "Termin [[05.O2.2O26|date]] mija."
+answer = "Termin [X].O2.[X] mija."
+rules = ["token_kept"]
+
+[[case]]
+why = "A date written in words masked but its \"roku\": masked."
+input = "Umowę zawarto [[dwunastego września dwa tysiące dwudziestego piątego roku|date/other]] w biurze."
+answer = "Umowę zawarto [X] roku w biurze."
+rules = ["masked"]

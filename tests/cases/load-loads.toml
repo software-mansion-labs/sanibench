@@ -1,0 +1,105 @@
+# `records` as in load-refusals.toml; `expect`: `ids`, the first record's `text` and `address_of`, per label `policies`,
+# `subtypes` ("" for none) and `holders` ("none" for None).
+
+[[case]]
+why = "a record's policies are the official profile's; a docket without an entity and an amount are no one's"
+records = [["generated/pl", """
+---
+id: pl-x-001
+labels: classes
+address_of.a1: p1
+---
+Pozwany [[Jan Nowak|person/private@p1]] mieszka przy [[ul. Lipowej 7|address/street@a1]].
+Sygn. akt [[I Nc 417/23|case_ref/court]], kwota [[12 450 zł|amount]].
+"""]]
+[case.expect]
+policies = ["must", "must", "keep", "keep"]
+holders = ["person", "person", "none", "none"]
+address_of = {a1 = "p1"}
+
+[[case]]
+why = "a class the official profile does not count is ignored"
+records = [["generated/pl", """
+---
+labels: classes
+---
+Pozwany [[Jan Nowak|person/private@p1]]. Wyrok wydał [[Sąd Rejonowy w Cisowie|organization/court]].
+"""]]
+expect = {policies = ["must", "ignore"]}
+
+[[case]]
+why = "an address is the holder's that address_of names"
+records = [["generated/pl", "---\nlabels: classes\naddress_of.a3: o2\n---\n[[Novetra|organization/firm@o2]] w [[Stawinowie|address/city@a3]]."]]
+expect = {holders = ["organization", "organization"]}
+
+[[case]]
+why = "a class's own holder wins over the letter of its entity"
+records = [["generated/pl", "---\nlabels: classes\n---\n[[Maj|organization/sole_trader@o1]] [[Sąd|organization/court@p1]] [[biuro@maj.example|email@o2]]"]]
+expect = {holders = ["person", "public_body", "organization"]}
+
+[[case]]
+why = "an organization named only as a sole trader is the person who runs it, with its numbers, contacts and seat"
+records = [["generated/pl", """
+---
+labels: classes
+address_of.a1: o1
+---
+[[Usługi Remontowe Piotr Maj|organization/sole_trader@o1]], NIP [[5260001246|national_id/nip@o1]], tel. [[600 100 200|phone@o1]],
+z siedzibą w [[Wilczniku|location/town@o1]], [[ul. Lipowa 7|address/street@a1]]; [[Novetra|organization/firm@o2]] z siedzibą
+w [[Gdyni|location/town@o2]]; [[Ewa Maj|organization/sole_trader@p3]] w [[Opolu|location/town@p3]]
+"""]]
+expect = {holders = ["person", "person", "person", "person", "person", "organization", "organization", "person", "person"]}
+
+[[case]]
+why = "a sole trader also named as a firm is an organization"
+records = [["generated/pl", """
+---
+labels: classes
+address_of.a1: o1
+---
+[[Usługi Remontowe Piotr Maj|organization/sole_trader@o1]], NIP [[5260001246|national_id/nip@o1]], tel. [[600 100 200|phone@o1]],
+z siedzibą w [[Wilczniku|location/town@o1]], [[ul. Lipowa 7|address/street@a1]]; [[Novetra|organization/firm@o2]] z siedzibą
+w [[Gdyni|location/town@o2]]; [[Ewa Maj|organization/sole_trader@p3]] w [[Opolu|location/town@p3]]; [[Maj Group|organization/firm@o1]]
+"""]]
+expect = {holders = ["person", "organization", "organization", "organization", "organization", "organization", "organization", "person", "person", "organization"]}
+
+[[case]]
+why = "a merged class is held by its entity: a firm's register number, a person's land register"
+records = [["generated/pl", "---\nlabels: classes\n---\nKRS [[0000482137|other_id/register@o1]], KW [[LU1I/00012345/6|other_id/register@p1]], uchwała nr [[9/W/2025|other_id/resolution]], [[Wierzbinie|location/town@p3]]"]]
+expect = {holders = ["organization", "person", "organization", "person"]}
+
+[[case]]
+why = "a town is one class whose entity says whose it is, or no one's"
+records = [["generated/pl", """
+---
+labels: classes
+---
+[[Novetra|organization/firm@o1]] z siedzibą w [[Gdyni|location/town@o1]], [[Sąd Rejonowy w Cisowie|organization/court@o2]]
+w [[Cisowie|location/town@o2]], [[Jan Nowak|person/private@p1]] z [[Wierzbina|location/town@p1]], zawarta w [[Stawinowie|location/town]]
+"""]]
+expect = {holders = ["organization", "organization", "public_body", "public_body", "person", "person", "none"]}
+
+[[case]]
+why = "an organization named as a court or a central body is a public body, with its phone, address and mail"
+records = [["generated/pl", """
+---
+labels: classes
+address_of.a1: o1
+---
+[[Sąd Rejonowy w Cisowie|organization/court@o1]], tel. [[81 855 00 00|phone@o1]], [[ul. Lipowa 7|address/street@a1]];
+[[Novetra|organization/firm@o2]] [[biuro@novetra.example|email@o2]]; [[ZUS|organization/central@o3]] [[x@zus.example|email@o3]]
+"""]]
+expect = {holders = ["public_body", "public_body", "public_body", "organization", "organization", "none", "public_body"]}
+
+[[case]]
+why = "named as a court and as a sole trader, it is still a public body"
+records = [["generated/pl", """
+---
+labels: classes
+address_of.a1: o1
+---
+[[Sąd Rejonowy w Cisowie|organization/court@o1]], tel. [[81 855 00 00|phone@o1]], [[ul. Lipowa 7|address/street@a1]];
+[[Novetra|organization/firm@o2]] [[biuro@novetra.example|email@o2]]; [[ZUS|organization/central@o3]] [[x@zus.example|email@o3]];
+[[Piotr Maj|organization/sole_trader@o1]]
+"""]]
+expect = {holders = ["public_body", "public_body", "public_body", "organization", "organization", "none", "public_body", "person"]}
