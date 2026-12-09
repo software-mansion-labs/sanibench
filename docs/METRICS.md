@@ -202,7 +202,7 @@ Counted over the words and numbers of the original text, split as the alignment 
   had to stay and did; summed over all records (micro). Precision is "—" when nothing was masked; F2 is then 0 (none
   when there was nothing to mask either).
 
-**F2** = 5 · TP / (5 · TP + 4 · FN + FP): β = 2, a token left behind weighs β² = 4 masked in vain; it is pooled.
+**F2** = 5 · TP / (5 · TP + 4 · FN + FP): β = 2, a token left behind weighs β² = 4 over-masked ones; it is pooled.
 **F2 by record** is the same from each record's own counts, averaged over records; a record with 5 · TP + 4 · FN + FP = 0 scores
 1: one with nothing to mask scores 1 when it was left alone and 0 with any needless mask.
 
@@ -289,7 +289,7 @@ record, a failed one too.
 ### Recall of a category
 
 A view of mentions (a holder, an identifier type or a class) has two measures of
-its own: the leak of its mentions and the recall of its tokens. A token masked in vain is mostly unlabelled and has no
+its own: the leak of its mentions and the recall of its tokens. An over-masked token is mostly unlabelled and has no
 category, so precision, FPR and F2 are given only for the whole text. Sums run over the records the tool answered,
 those of one cluster summed first.
 
@@ -440,10 +440,10 @@ same settings, and the tool's own classes set from the official profile (a class
 class it covers is `must` there; nothing the tool does not offer is added). A tool with its own option for a kind of
 data is set through it; for a model with none, a kind is switched off by leaving its spans out of the result. What
 SaniBench does not label (health, beliefs, crypto wallets, GPS positions, device addresses) is asked of no tool in
-`task`; in `default` such masks count as masked in vain. Hideo has no map here: it was run as shipped only.
+`task`; in `default` such masks count as over-masked. Hideo has no map here: it was run as shipped only.
 
 A class that holds a `must` class and others (a date class with dates of birth) is on in `task`, and what else it masks
-counts as masked in vain, so `task` is not always above `default`.
+counts as over-masked, so `task` is not always above `default`.
 
 A tool's other settings (thresholds, windows, languages) follow five points, the same for every tool:
 
