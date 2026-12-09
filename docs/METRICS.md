@@ -487,8 +487,8 @@ tool's own, and a span with a label outside the tool's map fails its record, as 
   new tool (one that rewrites, moves or inflects text, or writes a new kind of placeholder, for instance) or new
   documents may need the rules extended.
 - A product's placeholder in a form the scorer does not know (for example an unbracketed `PERSON_1`), or text a
-  product adds to every answer, is read as plain text, not as a mask. In the saved answers this changes under 0.05% of
-  any tool's verdicts.
+  product adds to every answer, is read as plain text, not as a mask. In the saved answers this affects fewer than 0.05%
+  of the verdicts for any tool.
 - Values repeated across clusters are not joined, so some intervals are a little narrow; the paired tests are
   approximate under about 100 clusters.
 
