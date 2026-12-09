@@ -5,7 +5,7 @@ A benchmark of tools that remove personal data from Polish and English texts bef
 **Built by the Velonos team at Software Mansion. Velonos ([velonos.ai](https://velonos.ai)) is one of the tools it
 measures.**
 
-[Dataset](https://huggingface.co/datasets/AndrewLas/sanibench) · [Method](docs/METRICS.md) ·
+[Results](https://huggingface.co/spaces/software-mansion/sanibench) · [Dataset](https://huggingface.co/datasets/software-mansion/sanibench) · [Method](docs/METRICS.md) ·
 [Classes](docs/CLASSES.md) · [Tools](docs/TOOLS.md)
 
 - **842 labelled records** in CORE v1, mostly legal and official documents: 569 Polish and 273 English, in 17 sets.
@@ -29,12 +29,12 @@ The models and Parawan have their own setup: [external_tools/README.md](external
 ### Data
 
 The data is not in this repository. CORE v1 is a gated dataset on Hugging Face; access is by request. Its
-[card](https://huggingface.co/datasets/AndrewLas/sanibench) describes the sets and their licences, and
-[ATTRIBUTION.md](https://huggingface.co/datasets/AndrewLas/sanibench/blob/main/ATTRIBUTION.md) credits every source.
+[card](https://huggingface.co/datasets/software-mansion/sanibench) describes the sets and their licences, and
+[ATTRIBUTION.md](https://huggingface.co/datasets/software-mansion/sanibench/blob/main/ATTRIBUTION.md) credits every source.
 
 ```bash
 pip install huggingface_hub && hf auth login
-hf download AndrewLas/sanibench --repo-type dataset --local-dir data/core-v1
+hf download software-mansion/sanibench --repo-type dataset --local-dir data/core-v1
 python run.py --benchmark passthrough --data data/core-v1    # loads it with every check
 ```
 
@@ -82,4 +82,4 @@ measurement, not legal advice ([docs/CONFIGURATION.md](docs/CONFIGURATION.md#--p
 ## Licence
 
 The code is under Apache-2.0 ([LICENSE](LICENSE)). The dataset's licences are on its
-[card](https://huggingface.co/datasets/AndrewLas/sanibench).
+[card](https://huggingface.co/datasets/software-mansion/sanibench).

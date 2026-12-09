@@ -52,7 +52,7 @@ Header keys:
 | `id` | the record's id (the file name if absent) |
 | `domain` | `com`, `fin`, `gov`, `hr`, `leg`, `med` or `tech` |
 | `form` | `message` or `document` |
-| `set` | the set the record belongs to, as the [dataset card](https://huggingface.co/datasets/AndrewLas/sanibench) lists them |
+| `set` | the set the record belongs to, as the [dataset card](https://huggingface.co/datasets/software-mansion/sanibench) lists them |
 | `cluster` | the cluster the record shares with others (below); absent, the record is its own |
 | `address_of.aN` | the person `pN` or organization `oN` of the record who holds the address `aN` |
 | `type`, `kind`, `source`, `source_url`, `licence`, `date` | descriptive |
