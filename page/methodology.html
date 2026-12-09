@@ -27,7 +27,7 @@
 <p class="subtitle">How tools that remove personal data from texts are measured</p>
 <p class="byline">The Velonos team</p>
 <p class="version">SaniBench v1, December 2026</p>
-<div class="abstract"><h2>Abstract</h2><p>SaniBench measures how much personal data a tool leaves in a text before the text reaches a language model. This document gives the measures, the statistics and the limits of the numbers.</p></div>
+<div class="abstract"><h2>Abstract</h2><p>SaniBench measures how much personal data a tool leaves in a text before the text reaches a language model. This document describes the measures, statistical methods and limitations of the reported results.</p></div>
 </header>
 <h2 id="intro"><span class="num">1</span>Introduction</h2>
 <p>Tools for removing personal data from text come in different forms: products, libraries and standalone models. They are rarely compared on the same texts by the same rules. SaniBench measures them all on one dataset with one scoring procedure; every rule is the same for every tool, and every number can be recomputed from the saved evidence.</p>
@@ -49,7 +49,7 @@
 <p>Presets are interpretations used for measurement, not legal advice: a high score does not mean a tool complies with them. The same answers can score differently under different profiles (Section 5.5).</p>
 <h2 id="tools"><span class="num">3</span>Tools</h2>
 <h3 id="tiers"><span class="num">3.1</span>Settings and tiers</h3>
-<p>Each tool gets the plain text of a record and its language, and returns a text response. Only that text is scored. The 10 tools are grouped by type: products, libraries and bare models. Two reference rows stand beside them, outside every order and test: one returns the text unchanged, the other masks identifiers by their form.</p>
+<p>Each tool gets the plain text of a record and its language, and returns a text response. Only that text is scored. The 10 tools are grouped by type: products, libraries and bare models. Two reference rows are shown separately and excluded from the ordering and from statistical tests: one returns the text unchanged, the other masks identifiers by their form.</p>
 <p>Every tool processes every record using the threshold provided or recommended by its developer, regardless of which languages it supports; SaniBench adds no recogniser. A tool with switches for the kinds of data it masks is run in two ways:</p>
 <ul class="points"><li><b>As shipped:</b> with the switches as its maker sets them.</li><li><b>Set up for the rules:</b> a switch is on only if it covers data that has to go. Switches tied to a country outside the dataset stay off, the dataset’s countries are added to phone regions, and nothing the tool does not offer is added.</li></ul>
 <p>Most bare models have no switches, so a kind is turned off by leaving its findings out of the result. A switch can also mask data that has to stay, so the second way does not always score higher. The settings of every tool are in docs/TOOLS.md of the repository.</p>
