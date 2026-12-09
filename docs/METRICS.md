@@ -398,8 +398,8 @@ clusters as its units.
   the interval has zero width: `passthrough` shows 0.0 (0.0–0.0), for any profile. **F2 by record** has the same form,
   with each cluster's sum of its records' F2 over its number of records.
 - **Indicative results.** SaniBench applies selected numerical criteria adapted from the NCHS standards for proportions
-  (Parker et al. 2017); unlike NCHS, it has no manual statistical review of estimates, those equal to 0% or 100%
-  included. A share is marked † when its
+  (Parker et al. 2017); it does not implement the manual statistical review NCHS requires for estimates based on zero
+  events or their complements (0% or 100%). A share is marked † when its
   effective sample size is under 30, its interval spans 30 points or more, it spans more than 5 points and more than
   130% of the rate itself, or it rests on fewer than 9 records or clusters (counted, not the effective number). Under a profile that counts a document set (a preset's, or `--documents`) every result, the
   whole profile and every view, is marked too when the records counted form fewer than 100 clusters (SaniBench's own rule); F2 and F2 by
