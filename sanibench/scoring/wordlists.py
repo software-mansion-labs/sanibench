@@ -18,6 +18,8 @@ them by hash.
   and frames a date written in words, and the months by number.
 - `LONG_CODES`: the two-digit starts of the three-digit ITU country codes.
 - `PLACEHOLDER_TYPES`: the words a placeholder names its type with, in any tool's.
+- `LABELS`: the numbered labels a tool writes without brackets ("Osoba 1"), as a tool's answers
+  hold them; one the record does not hold in its own text is read as a placeholder.
 """
 
 from sanibench.text import normalize
@@ -170,6 +172,14 @@ DATE_FRAME = _fold(
 )
 
 
+LABELS = frozenset(
+    (
+        "Osoba|Firma|Data|Miejscowość|Adres|Telefon|Email|URL|PESEL|IBAN|NIP|REGON|Kwota|Paszport|"
+        "Kod Pocztowy|Adres IP|Adres MAC|Numer KRS|Numer VIN|Numer KSeF|Prawo Jazdy|Dowód Osobisty|"
+        "Księga Wieczysta|Karta Kredytowa|Działka Ewidencyjna|Sygnatura Sprawy|Token Dostępowy|"
+        "Nr rejestracyjny|Profil społecznościowy"
+    ).split("|")
+)
 PLACEHOLDER_TYPES = frozenset(
     (
         "aadhaar aba abbreviation abn account acn address adm adres adresy age akt aktu alias "

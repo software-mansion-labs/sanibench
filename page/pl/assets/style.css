@@ -277,8 +277,6 @@ html.js .block[data-updating] > .view { opacity: .5; transition: opacity var(--d
 .custom .line-what strong::before { content: ""; display: inline-block; width: 0.375rem; height: 0.375rem; margin: 0 0.5rem 2px 0; border-radius: 50%;
   background: var(--amber); vertical-align: middle; }
 .line-row { font-size: 0.8125rem; line-height: 1.25rem; color: var(--muted); }
-.line-actions { font-size: 0.875rem; line-height: 1.375rem; color: var(--ink-2); }
-.line-row .sep { color: var(--muted); }
 .chip { display: inline-flex; align-items: center; max-width: 100%; min-height: var(--control); padding: 0 0.5rem 0 1rem; border-radius: 999px;
   background: var(--track); font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
 
@@ -329,6 +327,7 @@ td.num { white-space: nowrap; }
 .v { display: block; font-size: 1rem; line-height: 1.25rem; font-weight: 400; color: var(--ink); }
 .pm { display: block; margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1rem; color: var(--muted); }
 .indicative .v { color: var(--ink-2); }
+.approx { margin-right: 0.3em; font-size: 0.75em; vertical-align: 0.05em; }
 .thin { color: var(--muted); font-size: 0.8125rem; line-height: 1.125rem; }
 .thin .v { font-size: 0.8125rem; line-height: 1.25rem; color: var(--muted); }
 .val { display: block; }
@@ -369,7 +368,7 @@ details.read[open] > p { margin-top: 0.5rem; }
   .table-bar:not(.saying) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 }
 .tier-note:empty, .under:not(:has(> :not([hidden], :empty))) { display: none; }
-.folds { display: grid; }
+.folds { display: grid; grid-template-columns: minmax(0, 1fr); }
 details.more-rows[open] { padding-bottom: 0.5rem; }
 details.more-rows > .points { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.375rem; color: var(--ink-2); }
 details.more-rows > summary + .slot, details.more-rows > .points + .slot, details.more-rows > .slot + .points { margin-top: 0.75rem; }
@@ -550,6 +549,7 @@ mark.value { background: var(--amber-tint); color: inherit; padding: 0 2px; bord
   .panel-foot .btn.ghost:hover { text-decoration-color: currentColor; }
   .panel-foot .text-btn { margin-left: 0; }
 }
+@media (max-width: 22.49rem) { .panel-foot { gap: 0.75rem; } }
 
 .measure { white-space: nowrap; }
 .q.mq { position: relative; display: inline-grid; place-items: center; width: 1.125rem; height: 1.125rem; margin: 0 0 0 0.25rem; vertical-align: 1px;
@@ -716,6 +716,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 .paper .tight th, .paper .tight td { padding: 0.25rem 0.5rem; }
 .paper tbody tr + tr > * { border-top: 1px solid var(--rule); }
 .paper figure > .note { margin-top: 0.5rem; max-width: none; }
+@media (max-width: 47.99rem) { .paper table { min-width: 0; table-layout: auto; } }
 
 .stages { min-width: 30rem; }
 .stages rect, .stages line { fill: none; stroke: currentColor; stroke-width: 1; }
@@ -725,6 +726,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 
 .eq { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(2.5em, 1fr); align-items: center; overflow-x: auto; counter-increment: eq; }
 .eq math { grid-column: 2; padding: 0.3em 0; }
+@media (max-width: 63.99rem) { .eq math { min-width: max-content; } }
 .eq-no { grid-column: 3; justify-self: end; }
 .eq-no::after { content: "(" counter(eq) ")"; }
 
@@ -993,7 +995,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   background: color-mix(in srgb, var(--leak) 45%, var(--ink)); }
 .first-carousel.timed .first-dot[aria-current="true"]::after { animation: first-fill var(--first-wait, 7s) linear both; }
 @keyframes first-fill { from { width: 0; } }
-@media (max-width: 48rem) { .first-card { width: 86%; } .first-card.is-prev, .first-card.is-next { opacity: 0; pointer-events: none; } }
+@media (max-width: 48rem) { .first-track { overflow-x: clip; } .first-card { width: 86%; } .first-card.is-prev, .first-card.is-next { opacity: 0; pointer-events: none; } }
 @media (prefers-reduced-motion: reduce) { .first-card, .first-dot { transition: none; } }
 
 .release-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: stretch; gap: 1rem; margin-top: 0.5rem; }

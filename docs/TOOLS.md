@@ -18,7 +18,7 @@ How a tool is configured: [CONFIGURATION.md](CONFIGURATION.md#configtoml).
 | [OpenAI Privacy Filter](#openai-privacy-filter) | model | 8 | 8 | 8 |
 | [Parawan](#parawan) | library | 31 | 31 | 28 |
 | [Presidio](#presidio) | library | 65 | 21 | 33 |
-| [Velonos](#velonos) | product | 54 | 47 | 43 |
+| [Velonos](#velonos) | product | 57 | 47 | 45 |
 
 ## Anonimizer
 
@@ -33,7 +33,7 @@ How a tool is configured: [CONFIGURATION.md](CONFIGURATION.md#configtoml).
 | Setting | Value | Source | Note |
 |---|---|---|---|
 | output_name | zanonimizowany_{id}.txt | ours | What version 1.3.9 wrote when exporting a file `<id>.txt` (trial on three records, 7.12.2026); the public manual does not name it. |
-| mode | Etykieta | ours | Ours: readable labels (Osoba 1, PESEL 1). The scoring reads them as words of the text, so a label's number can match a digit of the value it replaced. |
+| mode | Etykieta | ours | Ours: readable labels (Osoba 1, PESEL 1). The scoring reads them as placeholders (the labels of `LABELS` in wordlists.py, those the saved answers hold), unless the record holds the label in its own text. |
 | checksum_validation | False | settings | As the app ships: off ("Tryb wyłączony (domyślny)"). |
 
 **Classes**:
@@ -535,7 +535,8 @@ Off in both tiers, tied to a country outside CORE v1: IN: IN_VOTER, IN_PAN, IN_A
 | vehicle_id | vehicle/plate, vehicle/vin | on | on | "Vehicle (plate/VIN)". |
 | land_register | other_id/register | on | on |  |
 | employee_id | other_id/reference | on | on |  |
-| other_id | other_id/reference, other_id/register, other_id/resolution, other_id/medical, other_id/professional, other_id/lookalike, case_ref/court, case_ref/cited, case_ref/insolvency, case_ref/prosecutor, case_ref/office | off | on | "Other identifier": an identifier no other type names; case numbers among them: our reading. |
+| other_id | other_id/reference, other_id/register, other_id/resolution, other_id/medical, other_id/professional, other_id/lookalike | off | on | "Other identifier": an identifier no other type names. |
+| case_number | case_ref/court, case_ref/cited, case_ref/insolvency, case_ref/prosecutor, case_ref/office | off | on | "Case number": a switch of its own. |
 | credit_card | card/number, card/last4 | on | on |  |
 | iban | account/number, account/masked | on | on |  |
 | bank_account | account/number, account/masked | on | on |  |
@@ -566,16 +567,18 @@ Off in both tiers, tied to a country outside CORE v1: IN: IN_VOTER, IN_PAN, IN_A
 | public_body | organization/court, organization/authority, organization/central | off | off | "Public institution"; our reading: courts, offices and central bodies. |
 | company_name | organization/firm, organization/cited, organization/sole_trader, organization/brand | on | on | "Company name": firms, not courts or authorities. |
 | username | online_id | on | on |  |
+| url | url/identifying, url | off | on |  |
 | ip_address | online_id, other_id/lookalike | on | on |  |
 | gps | none | on | off | No SaniBench class: a person's GPS position is not labelled. |
 | mac_address | none | on | off | No SaniBench class: device identifiers such as MAC addresses are not labelled. |
 | device_id | other_id/reference | on | on | A device's serial number, which other_id/reference covers; our reading. |
 | date_of_birth | date_of_birth | on | on |  |
+| date | date/personal, date/other | off | off |  |
 | religion, political, orientation, ethnicity | none | on | off | No SaniBench class: special categories are not labelled. |
 
 **Sources**:
 
 | Source | What | Where | Read |
 |---|---|---|---|
-| app | the app's redaction types, the types that start off, the language packs on by default | Velonos source, the app's list of redaction types and its language packs | 2026-12-01 |
+| app | the app's redaction types, the types that start off, the language packs on by default | Velonos source, the app's list of redaction types and its language packs | 2026-12-09 |
 | apps | the threshold the shipped desktop apps set for the model | Velonos source, the macOS and Windows apps' settings of the local service | 2026-12-01 |

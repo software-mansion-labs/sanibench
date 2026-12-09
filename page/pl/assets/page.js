@@ -10,7 +10,6 @@
   const LANGUAGES = [["", W.lang_all], ["pl", W.lang_pl], ["en", W.lang_en]];
   const TIERS = DATA.tiers.map((tier) => ({ ...tier, ...W.tiers.views.find((view) => view.id === tier.id) }));
   const TIER = Object.fromEntries(TIERS.map((tier) => [tier.id, tier])), TIER_IDS = TIERS.map((tier) => tier.id);
-  const SHOW = "category.show", TOOL = "tool";
   const title = (table) => BLOCKS[table].title || W.main_title;
   const first = { profile: P.copyOf(OFFICIAL), lang: "", tier: TIER_IDS[0] };
   const state = Object.fromEntries(SHOWN.map((table) => [table, first]));
@@ -21,7 +20,7 @@
 
   const motion = window.SaniMotion.make((box) => render.fitRows(box));
   const rules = window.SaniRules.make({ data: DATA, words: W, profile: P });
-  const render = window.SaniRender.make({ data: DATA, words: W, tables: T, caption, show: motion.show, onView: writeAddress });
+  const render = window.SaniRender.make({ data: DATA, words: W, tables: T, caption, show: motion.show });
   const numbers = window.SaniNumbers.make({ data: DATA, source: app.dataset.source, model, aggregate: A, tables: T,
     profile: P, state, show: (table, found) => blocks[table].show(found) });
   const settings = window.SaniSettings.make({ data: DATA, words: W, profile: P, tables: T, shown: SHOWN, current: shared,
@@ -32,27 +31,8 @@
     onClose: () => controls.gear.focus(),
     onDraft: (profile) => SHOWN.filter(near).forEach((table) => numbers.ask(table, { ...shared(), profile }, "draft")) });
 
-  function readAddress() {
-    const params = new URLSearchParams(location.hash.slice(1));
-    adopt(P.decode(params, TIER_IDS));
-    if (state.category) {
-      render.category.setView(params.get(SHOW) || T.DEFAULT_VIEW);
-      render.category.setTool(params.get(TOOL) || "");
-    }
-  }
-
   function adopt(view) {
     for (const table of SHOWN) state[table] = view;
-  }
-
-  function writeAddress() {
-    const params = new URLSearchParams();
-    P.encode(params, shared(), TIER_IDS[0]);
-    if (state.category && render.category.view() !== T.DEFAULT_VIEW) params.set(SHOW, render.category.view());
-    if (state.category && render.category.tool()) params.set(TOOL, render.category.tool());
-    const hash = params.toString();
-    if (hash) history.replaceState(null, "", "#" + hash);
-    else if (location.hash && location.hash !== "#results") history.replaceState(null, "", location.pathname + location.search);
   }
 
   function caption(table, name) {
@@ -60,17 +40,6 @@
     const profile = !preset ? W.custom_option : preset === OFFICIAL ? W.official_option : preset.title;
     const records = view.profile.documents ? SET[view.profile.documents].title : new Map(LANGUAGES).get(view.lang);
     return fill(W.caption, { table: name || title(table), profile, tier: TIER[view.tier].name, records });
-  }
-
-  function copyText(text, button) {
-    const done = () => {
-      button.textContent = W.copied;
-      statuses.main.say(W.copied);
-      setTimeout(() => { button.textContent = W.copy_link; }, 1600);
-    };
-    const failed = () => statuses.main.say(W.copy_failed);
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, failed);
-    else failed();
   }
 
   function viewControls(set) {
@@ -92,7 +61,7 @@
     const own = tabs(W.records, [...LANGUAGES, ...sets], pickDocuments, panels, true);
     const gear = h("button", { type: "button", class: "btn ghost gear", "aria-haspopup": "dialog",
       onclick: () => settings.open() }, icon(18, ICONS.sliders), W.settings);
-    const line = settingLine(set);
+    const line = settingLine();
     const about = h("p", { class: "note tier-about" });
     const tierNote = h("div", { class: "tier-note" }, about);
     const node = h("div", { class: "block bar" }, h("div", { class: "controls" }, picker.node, tierTabs && tierTabs.node, fixed.node,
@@ -118,18 +87,10 @@
     return { node, show, gear, place: () => [tierTabs, fixed, own].forEach((one) => one && one.place()) };
   }
 
-  function settingLine(set) {
-    const dot = () => h("span", { class: "sep", "aria-hidden": "true" }, " · ");
-    const download = h("a", { download: "reader.toml" }, W.download_profile);
-    const custom = h("div", { class: "profile-line custom" },
-      what(W.custom_option, W.custom, () => shared().profile),
-      h("p", { class: "line-row line-actions" },
-        h("button", { type: "button", class: "text-btn", onclick: () => set(P.chosen(OFFICIAL)) }, W.back), dot(),
-        h("button", { type: "button", class: "text-btn", onclick: (e) => copyText(location.href, e.currentTarget) }, W.copy_link),
-        dot(), download));
+  function settingLine() {
+    const custom = h("div", { class: "profile-line custom" }, what(W.custom_option, W.custom, () => shared().profile));
     const lines = new Map(PRESETS.map((preset) => [preset, presetLine(preset)]));
     const node = h("div", { class: "line-slot" }, h("p", { class: "line-loading" }, W.loading), ...lines.values(), custom);
-    let url = null;
 
     function what(name, counts, profile) {
       return h("p", { class: "line-what" }, h("strong", null, fill(W.line_title, { title: name })), " ", counts, rules.button(name, profile));
@@ -155,11 +116,6 @@
         line.inert = preset !== active;
       }
       custom.inert = Boolean(active);
-      if (!active) {
-        if (url) URL.revokeObjectURL(url);
-        url = URL.createObjectURL(new Blob([P.toml(profile, W.profile_file)], { type: "text/plain" }));
-        download.href = url;
-      }
     }
     return { node, show };
   }
@@ -173,7 +129,7 @@
     higher: () => h("span", { class: "legend-sample" }, "↑"),
     lower: () => h("span", { class: "legend-sample" }, "↓"),
     best: () => h("span", { class: "legend-sample win" }, SAMPLE),
-    indicative: () => h("span", { class: "legend-sample indicative" }, h("span", { class: "v" }, SAMPLE)),
+    indicative: () => h("span", { class: "legend-sample indicative" }, h("span", { class: "v" }, h("span", { class: "approx" }, "≈"), SAMPLE)),
     interval: () => h("span", { class: "legend-sample" }, SAMPLE, h("span", { class: "pm" }, "± 1.3")),
     product: () => h("span", { class: "legend-sample kind" }, W.kind_product),
     library: () => h("span", { class: "legend-sample kind" }, W.kind_library),
@@ -236,7 +192,6 @@
 
   function setView(change) {
     adopt({ ...shared(), ...change });
-    writeAddress();
     SHOWN.forEach((table) => update(table));
   }
 
@@ -301,7 +256,6 @@
     }
   }, { rootMargin: NEAR * 100 + "% 0px" });
 
-  readAddress();
   app.replaceChildren(controls.node, ...SHOWN.map((table) => blocks[table].node), settings.dialog);
   numbers.start();
   controls.place();
@@ -313,11 +267,6 @@
   }
   [render.main.slot, render.main.more, render.main.reference, render.detail.slot, render.category.slot, render.models.slot,
     render.models.detail].forEach((slot) => motion.watch(slot));
-  window.addEventListener("hashchange", () => {
-    if (!location.hash.includes("=")) { writeAddress(); return; }
-    readAddress();
-    SHOWN.forEach((table) => update(table));
-  });
   let fitting = 0;
   window.addEventListener("resize", () => {
     cancelAnimationFrame(fitting);

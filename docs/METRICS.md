@@ -65,7 +65,9 @@ of a tool outside the vocabulary counts as a word of the text, so it is added wi
 placeholder is a word of the text, so a value kept in one at its place is kept (`[PERSON GARRICK]` for "Garrick").
 A word joined to the type by `_` is one token with it once the type word is blanked, so `[PERSON_GARRICK]` is masked. A
 number standing as its own token in a placeholder (`[ADDRESS 1]`) is matched by the alignment like any other, which
-may read it as kept ([Known limitations](#known-limitations)). A placeholder breaks a run of digits.
+may read it as kept ([Known limitations](#known-limitations)). A placeholder breaks a run of digits. A numbered label
+that a tool writes without brackets (`Osoba 1`; a closed list, `LABELS` in `sanibench/scoring/wordlists.py`) is read as
+the placeholder `[REDACTED]`, counter included, unless the record holds that label in its own text as whole words.
 
 ### Left in part
 
@@ -377,9 +379,9 @@ clusters as its units.
 - **Effective number of clusters.** Clusters differ in size, so G clusters carry less than G independent pieces of
   evidence. With m the weight of a cluster (its mentions or its tokens; for F2, 5 · TP + 4 · FN + FP; for a paired
   difference, those of both tools together), G_eff = (Σm)² ÷ Σm² is the effective number of clusters: G when the
-  clusters are equal, less when one is large. Using it as the degrees of freedom of every t quantile below (G_eff − 1) is this benchmark's choice. Because the correlation of
-  the records inside a cluster is ignored, an interval can be a little narrow, the more so with one large cluster (99 records,
-  about 12% of the records).
+  clusters are equal, less when one is large. Using it as the degrees of freedom of every t quantile below (G_eff − 1)
+  is this benchmark's choice. Because the correlation of the records inside a cluster is ignored, an interval can be a
+  little narrow. The largest cluster holds 27 records (about 3% of the records).
 - **Intervals of shares.** Shares counted in mentions or tokens have the Korn–Graubard interval (Korn and Graubard
   1998), following `svyciprop` with method "beta" of R's survey package, except that `n_eff` is capped at the count (the
   NCHS rule) and the degrees of freedom are G_eff − 1: a Clopper–Pearson interval on the effective sample size
@@ -479,9 +481,16 @@ tool's own, and a span with a label outside the tool's map fails its record, as 
   placeholder (`[PESEL_64071503489]`).
 - The alignment can misread a word in rare cases: a kept word next to an unlabelled copy of it, a `keep` value written
   another way, a value that is itself type words inside a placeholder (`[UK]`), the counter of a placeholder
-  (`[ADDRESS 1]`).
-- One cluster holds 99 of the 842 records and values repeated across clusters are not joined, so some intervals are a
-  little narrow; the paired tests are approximate under about 100 clusters.
+  written with a space (`[ADDRESS 1]`), and a label glued to a neighbouring word (`Firma 1Osoba 2`), which is not read
+  as a placeholder.
+- The scoring rules are fitted to the answer forms of the tools measured here and do not cover every possible output: a
+  new tool (one that rewrites, moves or inflects text, or writes a new kind of placeholder, for instance) or new
+  documents may need the rules extended.
+- A product's placeholder in a form the scorer does not know (for example an unbracketed `PERSON_1`), or text a
+  product adds to every answer, is read as plain text, not as a mask. In the saved answers this changes under 0.05% of
+  any tool's verdicts.
+- Values repeated across clusters are not joined, so some intervals are a little narrow; the paired tests are
+  approximate under about 100 clusters.
 
 ## References
 

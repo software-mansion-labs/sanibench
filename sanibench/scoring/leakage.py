@@ -8,6 +8,7 @@ from sanibench.scoring.textmatch import (
     Place,
     align,
     blank_placeholders,
+    bracketed_labels,
     free_word,
     important,
     kept_words,
@@ -31,7 +32,7 @@ def judged(
 ) -> tuple[list[dict], list[tuple[int, int]]]:
     """Stage 1, free of policy: verdicts and tokens kept; `kinds` are the labels' `rules`. The
     words that name a placeholder's type (`type_blanked`) are no words of the text."""
-    output = canonical(out.text)
+    output = bracketed_labels(canonical(out.text), record.text)
     named = type_blanked(output, record.text)
     aligned = _align(record, named) if out.status == "ok" else NOTHING
     rows = _verdicts(record, out, output, named, aligned, kinds)

@@ -6,6 +6,7 @@ someone (`points`), what is left of them (`values`), and the words and numbers t
 from sanibench.scoring.textmatch.align import align, stretch, window
 from sanibench.scoring.textmatch.placeholders import (
     blank_placeholders,
+    bracketed_labels,
     placeholders_only,
     type_blanked,
     unmatched,
@@ -27,6 +28,7 @@ __all__ = [
     "Place",
     "align",
     "blank_placeholders",
+    "bracketed_labels",
     "free_word",
     "important",
     "kept_words",

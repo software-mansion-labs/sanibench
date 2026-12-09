@@ -1,17 +1,35 @@
 """A tool's placeholders and masks: [PERSON_1], <PRIVATE_PERSON>, [redacted], [ADDRESS 1] or <1>,
-whose type word may hold dots or digits ("[CONTACT.EMAIL]", "IPV4"). A mask over part of a word is
-any character but a letter, digit, space or plain punctuation, so that no list misses a new one;
-"_", "-" and "~" only as a run, repeated punctuation and dots too ("Kowa!!!!"), one mark not."""
+whose type word may hold dots or digits ("[CONTACT.EMAIL]", "IPV4"), or a numbered label without
+brackets ("Osoba 1"). A mask over part of a word is any character but a letter, digit, space or
+plain punctuation, so that no list misses a new one; "_", "-" and "~" only as a run, repeated
+punctuation and dots too ("Kowa!!!!"), one mark not."""
 
 import re
 
 from sanibench.scoring.textmatch.align import Anchor
 from sanibench.scoring.textmatch.words import BLANK, alnum
-from sanibench.scoring.wordlists import PLACEHOLDER_TYPES
+from sanibench.scoring.wordlists import LABELS, PLACEHOLDER_TYPES
 from sanibench.text import normalize
 
 PLACEHOLDER_RE = re.compile(r"\[(?:[^\W\d_]|\0)[\w .\-\0]*\]|<[\w\0][\w .\-\0]*>")
 _TYPE_WORD = re.compile(r"(?<![^\W_])\d{0,2}[^\W\d_]+(?:\d{1,2}[^\W\d_]+)*\d{0,2}(?![^\W_])")
+_LABEL_RE = re.compile(
+    r"(?<![^\W_])("
+    + "|".join(map(re.escape, sorted(LABELS, key=len, reverse=True)))
+    + r") \d{1,3}(?![^\W_])"
+)
+
+
+def bracketed_labels(output: str, original: str) -> str:
+    """The output with each numbered label of `LABELS` written as the placeholder "[REDACTED]",
+    "Osoba 1" with its counter, unless the record holds the label in its own text, as whole words:
+    a word of the record is never taken for a label."""
+
+    def read(label: re.Match) -> str:
+        own = rf"(?<![^\W_]){re.escape(label[0])}(?![^\W_])"
+        return label[0] if re.search(own, original) else "[REDACTED]"
+
+    return _LABEL_RE.sub(read, output)
 
 
 def placeholders_only(text: str) -> bool:

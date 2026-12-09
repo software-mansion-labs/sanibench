@@ -57,10 +57,11 @@ Header keys:
 | `address_of.aN` | the person `pN` or organization `oN` of the record who holds the address `aN` |
 | `type`, `kind`, `source`, `source_url`, `licence`, `date` | descriptive |
 
-**Clusters.** Records that are not independent share a `cluster`: a document in two languages, a record rewritten
-from another, a composite built from several, records about one made-up identity. A cluster is one unit in every
-interval and permutation test; the rates are those of the records. In CORE v1 the 842 records form 599 clusters, 505 of
-them of one record; the largest holds 99 records, the next 27.
+**Clusters.** Records that are not independent share a `cluster`: a document in two languages, a record and its
+rewrites (all the records made from one source document), records filled into one generator scaffold, a composite and
+the source document it is rewritten from, records about one made-up identity. A cluster is one unit in every interval
+and permutation test; the rates are those of the records. In CORE v1 the 842 records form 593 clusters, 502 of them of
+one record; the largest holds 27 records, the next 23, and ten clusters (all of the plpiibench set) hold 12 or more.
 
 **Holders.** A mention's holder is its entity; each class says how it finds it ([CLASSES.md](CLASSES.md#how-to-read-a-class)).
 A public body's town, address and phone are the public body's too. An address shared by several persons of the text is
