@@ -2,7 +2,7 @@
   "use strict";
   const DATA = window.SANIBENCH, A = window.SaniAggregate, T = window.SaniTables;
   const app = document.getElementById("app"), wordsNode = document.getElementById("words");
-  const { h, icon, ICONS, fill, rich, count, sentences, bullets, id, edges, status, tabs, dropdown, hint } = window.SaniUI;
+  const { h, icon, ICONS, fill, rich, count, decimal, sentences, bullets, id, edges, status, tabs, dropdown, hint } = window.SaniUI;
   const W = JSON.parse(wordsNode.textContent);
   const BLOCKS = W.blocks, SHOWN = Object.keys(BLOCKS).filter((table) => T.TABLES.includes(table));
   const model = A.prepare(DATA), P = window.SaniProfile.make(DATA);
@@ -124,13 +124,13 @@
     [table, table === "category" ? render.category.status : status(h("p", { class: "status", role: "status" }))]));
   const answered = Object.fromEntries(SHOWN.map((table) => [table, h("p", { class: "note", hidden: true })]));
   const points = (items, tail) => h("ul", { class: "points" }, items.map((text) => h("li", null, text)), tail && h("li", null, tail));
-  const SAMPLE = "72.5%";
+  const SAMPLE = decimal("72.5") + "%";
   const LEGEND = {
     higher: () => h("span", { class: "legend-sample" }, "↑"),
     lower: () => h("span", { class: "legend-sample" }, "↓"),
     best: () => h("span", { class: "legend-sample win" }, SAMPLE),
     indicative: () => h("span", { class: "legend-sample indicative" }, h("span", { class: "v" }, h("span", { class: "approx" }, "≈"), SAMPLE)),
-    interval: () => h("span", { class: "legend-sample" }, SAMPLE, h("span", { class: "pm" }, "± 1.3")),
+    interval: () => h("span", { class: "legend-sample" }, SAMPLE, h("span", { class: "pm" }, "± " + decimal("1.3"))),
     product: () => h("span", { class: "legend-sample kind" }, W.kind_product),
     library: () => h("span", { class: "legend-sample kind" }, W.kind_library),
     model: () => h("span", { class: "legend-sample kind" }, W.kind_model),

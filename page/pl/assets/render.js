@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const { h, icon, ICONS, fill, count, id, edges, status, tabs, dropdown, hint } = window.SaniUI;
+  const { h, icon, ICONS, fill, count, decimal, id, edges, status, tabs, dropdown, hint } = window.SaniUI;
 
   function make({ data, words: W, tables: T, caption, show }) {
     const TOOL = Object.fromEntries(data.tools.map((tool) => [tool.key, tool]));
@@ -13,10 +13,10 @@
       const shown = T.face(found), attrs = { class: ["num", classes, win && "win"].filter(Boolean).join(" "), headers };
       if (!shown) return h("td", { ...attrs, "aria-label": W.no_value }, h("span", { class: "val" }, "–"));
       if (shown.indicative) attrs.class += " indicative";
-      const interval = shown.pm !== null ? fill(W.interval, { low: shown.low, high: shown.high }) : null;
+      const interval = shown.pm !== null ? fill(W.interval, { low: decimal(shown.low), high: decimal(shown.high) }) : null;
       if (interval) attrs["data-tip"] = interval;
-      return h("td", attrs, h("span", { class: "val" }, h("span", { class: "v" }, shown.indicative ? h("span", { class: "approx" }, "≈") : null, shown.value + "%"),
-        interval ? h("span", { class: "pm", "aria-hidden": "true" }, "± " + shown.pm) : null,
+      return h("td", attrs, h("span", { class: "val" }, h("span", { class: "v" }, shown.indicative ? h("span", { class: "approx" }, "≈") : null, decimal(shown.value) + "%"),
+        interval ? h("span", { class: "pm", "aria-hidden": "true" }, "± " + decimal(shown.pm)) : null,
         interval ? h("span", { class: "visually-hidden" }, " (" + interval + ")") : null,
         win ? h("span", { class: "visually-hidden" }, ", " + W.best_cell) : null));
     }
@@ -448,7 +448,7 @@
     }
 
     const SLICE_WORDS = { masked: [W.slices_masked_title, W.slices_masked_what], leaks: [W.slices_leaks_title, W.slices_leaks_what] };
-    const pct = (rate) => T.shown(rate) + "%";
+    const pct = (rate) => decimal(T.shown(rate)) + "%";
     let sliceTool = "";
     const toolPicker = dropdown(W.slices_tool, W.slices_tool_prefix, setTool);
     const sliceMessage = h("p", { class: "note empty", hidden: true }), sliceCharts = h("div", { class: "charts" });
