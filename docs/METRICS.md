@@ -377,11 +377,12 @@ Records that share a `cluster` are one cluster ([DATA.md](DATA.md#a-record)); ev
 clusters as its units.
 
 - **Effective number of clusters.** Clusters differ in size, so G clusters carry less than G independent pieces of
-  evidence. With m the weight of a cluster (its mentions or its tokens; for F2, 5 · TP + 4 · FN + FP; for a paired
-  difference, those of both tools together), G_eff = (Σm)² ÷ Σm² is the effective number of clusters: G when the
-  clusters are equal, less when one is large. Using it as the degrees of freedom of every t quantile below (G_eff − 1)
-  is this benchmark's choice. Because the correlation of the records inside a cluster is ignored, an interval can be a
-  little narrow. The largest cluster holds 27 records (about 3% of the records).
+  evidence. With m the weight of a cluster (its mentions, persons or tokens; its records for F2 by record; for F2, 5 ·
+  TP + 4 · FN + FP; for a paired difference, those of both tools together), G_eff = (Σm)² ÷ Σm² is the effective
+  number of clusters: G when the clusters are equal, less when one is large. Using it as the degrees of freedom of
+  every t quantile below (G_eff − 1) is this benchmark's own approximation; the variance of every interval comes from
+  cluster-level contributions (but see the exact interval at zero variance, below). The largest cluster holds 27
+  records (about 3% of the records).
 - **Intervals of shares.** Shares counted in mentions or tokens have the Korn–Graubard interval (Korn and Graubard
   1998), following `svyciprop` with method "beta" of R's survey package, except that `n_eff` is capped at the count (the
   NCHS rule) and the degrees of freedom are G_eff − 1: a Clopper–Pearson interval on the effective sample size
