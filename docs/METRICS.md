@@ -480,8 +480,8 @@ tool's own, and a span with a label outside the tool's map fails its record, as 
   beside it. A failed record can raise precision: read it with the failed share.
 - Not labelled: special categories (health, beliefs, orientation), a town named only in a citation, a trade mark or
   a product's make or model (but for the name of a person or firm of the text inside it).
-- Not read: a value a tool moves, rewrites, re-inflects or writes again elsewhere, and a value written inside a
-  placeholder (`[PESEL_64071503489]`).
+- Not read: a value a tool moves, rewrites, re-inflects or writes again elsewhere, and a value joined to a
+  placeholder's type word by `_` (`[PESEL_64071503489]`).
 - The alignment can misread a word in rare cases: a kept word next to an unlabelled copy of it, a `keep` value written
   another way, a value that is itself type words inside a placeholder (`[UK]`), the counter of a placeholder
   written with a space (`[ADDRESS 1]`), and a label glued to a neighbouring word (`Firma 1Osoba 2`), which is not read
