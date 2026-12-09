@@ -49,7 +49,7 @@
 <h3 id="profile-file"><span class="num">3.1</span>What a profile sets</h3>
 <p>A profile is a small file that sets:</p>
 <ul class="points"><li>the policy of each class that is not locked;</li><li>whether what organisations hold counts (if it does not, what public bodies hold does not either);</li><li>whether what public bodies hold counts;</li><li>optionally, the documents that count, such as the records of one country.</li></ul>
-<p>A profile never lets part of a value stay. HIPAA Safe Harbor generally allows the year to remain in dates related to an individual. SaniBench’s HIPAA preset instead requires the entire labelled personal date to be masked.</p>
+<p>A policy applies to a whole value: a profile cannot exempt a part of it that counts, such as the year of a date. HIPAA Safe Harbor generally allows the year to remain in dates related to an individual. SaniBench’s HIPAA preset instead requires the entire labelled personal date to be masked.</p>
 <h3 id="locking"><span class="num">3.2</span>The locking rule</h3>
 <p>A class is locked (Must in every profile) only if all four of these hold:</p>
 <ul class="points"><li>it identifies a natural person or is a secret;</li><li>at least two of the five reference standards mask it and none leaves it (a secret needs no count);</li><li>no court publication rule keeps it public;</li><li>the task does not need the literal value.</li></ul>
@@ -78,7 +78,7 @@
 <h3 id="parts"><span class="num">4.5</span>Parts left</h3>
 <p><b>A mention is left in part when, at the value’s place, one of three things holds:</b></p>
 <ul class="points"><li><b>A token that counts is kept</b> (how many are enough is given below).</li><li><b>Four digits that count stand in a row</b>, across the value’s own separators but not from one number to the next.</li><li><b>A piece of a word that counts stands beside a mask or a placeholder</b>; this does not apply to a number, a date or an IP address. A word that counts is masked only whole.</li></ul>
-<p><b>How many kept tokens that count are enough for a “left in part” verdict depends on the type of value:</b></p>
+<p><b>In the first case, how many such tokens are enough depends on the type of value:</b></p>
 <ul class="points"><li>one, for a value that is not a number;</li><li>one, for a date, a card, an IP address, a case, file or other number, or a letter of a phone number;</li><li>four of its digits, or all that count, for the other numbers;</li><li>all the words of the number, for an amount in words.</li></ul>
 <p>A word that only starts like a word of the value (“John” for “Johnson”) does not count.</p>
 <h3 id="free"><span class="num">4.6</span>Words of no score and word lists</h3>
