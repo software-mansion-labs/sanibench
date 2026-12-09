@@ -266,8 +266,8 @@ SaniBench's **leak** is a share of `must` mentions left whole or in part.
 
 ### Persons leaked
 
-**Persons leaked** (`persons_leaked`) applies an entity rule (an entity is protected
-only when all of its mentions are masked) to persons and reports the complement, L ÷ P, counted in each record (a
+**Persons leaked** (`persons_leaked`) counts a person as protected only when every `must` mention of their direct
+identifiers is masked, and reports the complement, L ÷ P, counted in each record (a
 person in two records counts twice): P = the persons of the texts that have at least one mention in a `must` group of direct identifiers held by a
 person, L = those of them with at least one such mention left whole or in part. A person is protected only when every
 such mention of theirs is masked. A person is an entity (`@pN`; a mention with no entity is named by its value, so
@@ -397,7 +397,9 @@ clusters as its units.
   and the interval F ± t[G_eff − 1] · √variance, within 0 and 1. When every cluster has the same ratio (F2 at 0 or 1)
   the interval has zero width: `passthrough` shows 0.0 (0.0–0.0), for any profile. **F2 by record** has the same form,
   with each cluster's sum of its records' F2 over its number of records.
-- **Indicative results.** After the NCHS standards for proportions (Parker et al. 2017), a share is marked † when its
+- **Indicative results.** SaniBench applies selected numerical criteria adapted from the NCHS standards for proportions
+  (Parker et al. 2017); unlike NCHS, it has no manual statistical review of estimates, those equal to 0% or 100%
+  included. A share is marked † when its
   effective sample size is under 30, its interval spans 30 points or more, it spans more than 5 points and more than
   130% of the rate itself, or it rests on fewer than 9 records or clusters (counted, not the effective number). Under a profile that counts a document set (a preset's, or `--documents`) every result, the
   whole profile and every view, is marked too when the records counted form fewer than 100 clusters (SaniBench's own rule); F2 and F2 by
