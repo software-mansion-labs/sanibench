@@ -19,9 +19,6 @@
     const segment = h("div", { class: "p-seg", role: "group", "aria-label": W.phone_sections },
       SUBS.map((sub) => h("button", { type: "button", "data-sub": sub, onclick: () => go({ sub }) }, W["phone_sub_" + sub])));
     app.prepend(h("div", { class: "phone-view" }, segment, context));
-    const sets = document.querySelector(".lead-hero li:nth-child(2)");
-    const [kinds, genres] = sets ? sets.textContent.split(/(?=, )/) : [];
-    if (genres) sets.replaceChildren(kinds, h("span", { class: "lead-more" }, genres));
 
     const sheetHead = h("div", { class: "sheet-head" }, h("h2", null, W.phone_sheet_title),
       h("button", { type: "button", class: "sheet-done", onclick: () => history.back() }, W.phone_done));
@@ -108,7 +105,8 @@
       function mark() {
         const one = box();
         if (!one || !columns(one).length) return;
-        const pages = Math.ceil(columns(one).length / PAGE), at = Math.round(one.scrollLeft / step(one));
+        const pages = Math.ceil(columns(one).length / PAGE), width = step(one), end = one.scrollWidth - one.clientWidth;
+        const at = !width ? 0 : one.scrollLeft >= end - 2 ? pages - 1 : Math.round(one.scrollLeft / width);
         if (dots.children.length !== pages) {
           dots.replaceChildren(...Array.from({ length: pages }, (_, i) => h("button", { type: "button",
             "aria-label": fill(W.phone_page, { n: i + 1, total: pages }),
@@ -118,7 +116,8 @@
         [...dots.children].forEach((dot, i) => dot.toggleAttribute("aria-current", i === at));
       }
       slot.addEventListener("scroll", mark, { capture: true, passive: true });
-      new MutationObserver(mark).observe(slot, { childList: true });
+      new MutationObserver(mark).observe(slot, { childList: true, subtree: true });
+      new ResizeObserver(mark).observe(slot);
       addEventListener("resize", mark);
       mark();
     }

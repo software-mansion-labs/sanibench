@@ -305,3 +305,5 @@ html.js[data-tab="results"] body.app { padding-bottom: calc(var(--tab-h) + 40px)
 
 .table-box thead th { hyphens: auto; overflow-wrap: anywhere; }
 input, select, textarea { font-size: 16px; }
+
+.paper nav.contents h2.plain, .paper .abstract h2, nav.contents .num, nav.contents .name, .tool-group code.version { font-size: 12px; }
