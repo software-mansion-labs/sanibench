@@ -235,14 +235,15 @@
       const ids = { name: id("name"), meta: id("meta"), why: id("why") };
       const reason = blocked(P.toggle(draft, sw));
       const control = onOff(ids.name, meta ? ids.meta : null, now, () => redraft(P.toggle(draft, sw)), W, reason, ids.why);
-      const [button, box] = hintToggle(sw.name, () => switchHint(sw, meta));
+      const [button, box] = hintToggle(sw.name, () => switchHint(sw, meta, now));
       return h("div", { class: "row" }, rowName(sw.name, meta, ids),
         h("div", { class: "row-control" }, control, ...(reason ? lock(ids.why, sw.name, [[null, reason]]) : []), button), box);
     }
 
-    function switchHint(sw, meta) {
+    function switchHint(sw, meta, state) {
       const now = P.switchCategories(sw).map((cat) => [h("dt", null, cat.name), h("dd", null, settingOf(cat))]);
-      return h("div", { class: "hint" }, meta ? h("p", null, h("strong", null, meta)) : null, h("p", null, sw.hint),
+      return h("div", { class: "hint" }, meta ? h("p", null, h("strong", null, meta)) : null,
+        state === "mixed" ? h("p", null, W.switch_mixed_how) : null, h("p", null, sw.hint),
         h("dl", { class: "example" }, h("dt", null, W.example), h("dd", null, sw.example),
           h("dt", null, W.on), h("dd", null, example(sw.switched))),
         h("p", { class: "label" }, W.switch_now), h("dl", { class: "example" }, now));

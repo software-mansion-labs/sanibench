@@ -202,7 +202,7 @@ Counted over the words and numbers of the original text, split as the alignment 
   had to stay and did; summed over all records (micro). Precision is "—" when nothing was masked; F2 is then 0 (none
   when there was nothing to mask either).
 
-**F2** = 5 · TP / (5 · TP + 4 · FN + FP): β = 2, a token left behind weighs β² = 4 masked in vain; it is pooled.
+**F2** = 5 · TP / (5 · TP + 4 · FN + FP): β = 2, a token left behind weighs β² = 4 over-masked ones; it is pooled.
 **F2 by record** is the same from each record's own counts, averaged over records; a record with 5 · TP + 4 · FN + FP = 0 scores
 1: one with nothing to mask scores 1 when it was left alone and 0 with any needless mask.
 
@@ -266,8 +266,8 @@ SaniBench's **leak** is a share of `must` mentions left whole or in part.
 
 ### Persons leaked
 
-**Persons leaked** (`persons_leaked`) applies an entity rule (an entity is protected
-only when all of its mentions are masked) to persons and reports the complement, L ÷ P, counted in each record (a
+**Persons leaked** (`persons_leaked`) counts a person as protected only when every `must` mention of their direct
+identifiers is masked, and reports the complement, L ÷ P, counted in each record (a
 person in two records counts twice): P = the persons of the texts that have at least one mention in a `must` group of direct identifiers held by a
 person, L = those of them with at least one such mention left whole or in part. A person is protected only when every
 such mention of theirs is masked. A person is an entity (`@pN`; a mention with no entity is named by its value, so
@@ -289,7 +289,7 @@ record, a failed one too.
 ### Recall of a category
 
 A view of mentions (a holder, an identifier type or a class) has two measures of
-its own: the leak of its mentions and the recall of its tokens. A token masked in vain is mostly unlabelled and has no
+its own: the leak of its mentions and the recall of its tokens. An over-masked token is mostly unlabelled and has no
 category, so precision, FPR and F2 are given only for the whole text. Sums run over the records the tool answered,
 those of one cluster summed first.
 
@@ -377,11 +377,12 @@ Records that share a `cluster` are one cluster ([DATA.md](DATA.md#a-record)); ev
 clusters as its units.
 
 - **Effective number of clusters.** Clusters differ in size, so G clusters carry less than G independent pieces of
-  evidence. With m the weight of a cluster (its mentions or its tokens; for F2, 5 · TP + 4 · FN + FP; for a paired
-  difference, those of both tools together), G_eff = (Σm)² ÷ Σm² is the effective number of clusters: G when the
-  clusters are equal, less when one is large. Using it as the degrees of freedom of every t quantile below (G_eff − 1)
-  is this benchmark's choice. Because the correlation of the records inside a cluster is ignored, an interval can be a
-  little narrow. The largest cluster holds 27 records (about 3% of the records).
+  evidence. With m the weight of a cluster (its mentions, persons or tokens; its records for F2 by record; for F2, 5 ·
+  TP + 4 · FN + FP; for a paired difference, those of both tools together), G_eff = (Σm)² ÷ Σm² is the effective
+  number of clusters: G when the clusters are equal, less when one is large. Using it as the degrees of freedom of
+  every t quantile below (G_eff − 1) is this benchmark's own approximation; the variance of every interval comes from
+  cluster-level contributions (but see the exact interval at zero variance, below). The largest cluster holds 27
+  records (about 3% of the records).
 - **Intervals of shares.** Shares counted in mentions or tokens have the Korn–Graubard interval (Korn and Graubard
   1998), following `svyciprop` with method "beta" of R's survey package, except that `n_eff` is capped at the count (the
   NCHS rule) and the degrees of freedom are G_eff − 1: a Clopper–Pearson interval on the effective sample size
@@ -397,7 +398,9 @@ clusters as its units.
   and the interval F ± t[G_eff − 1] · √variance, within 0 and 1. When every cluster has the same ratio (F2 at 0 or 1)
   the interval has zero width: `passthrough` shows 0.0 (0.0–0.0), for any profile. **F2 by record** has the same form,
   with each cluster's sum of its records' F2 over its number of records.
-- **Indicative results.** After the NCHS standards for proportions (Parker et al. 2017), a share is marked † when its
+- **Indicative results.** SaniBench applies selected numerical criteria adapted from the NCHS standards for proportions
+  (Parker et al. 2017); it does not implement the manual statistical review NCHS requires for estimates based on zero
+  events or their complements (0% or 100%). A share is marked † when its
   effective sample size is under 30, its interval spans 30 points or more, it spans more than 5 points and more than
   130% of the rate itself, or it rests on fewer than 9 records or clusters (counted, not the effective number). Under a profile that counts a document set (a preset's, or `--documents`) every result, the
   whole profile and every view, is marked too when the records counted form fewer than 100 clusters (SaniBench's own rule); F2 and F2 by
@@ -440,10 +443,10 @@ same settings, and the tool's own classes set from the official profile (a class
 class it covers is `must` there; nothing the tool does not offer is added). A tool with its own option for a kind of
 data is set through it; for a model with none, a kind is switched off by leaving its spans out of the result. What
 SaniBench does not label (health, beliefs, crypto wallets, GPS positions, device addresses) is asked of no tool in
-`task`; in `default` such masks count as masked in vain. Hideo has no map here: it was run as shipped only.
+`task`; in `default` such masks count as over-masked. Hideo has no map here: it was run as shipped only.
 
 A class that holds a `must` class and others (a date class with dates of birth) is on in `task`, and what else it masks
-counts as masked in vain, so `task` is not always above `default`.
+counts as over-masked, so `task` is not always above `default`.
 
 A tool's other settings (thresholds, windows, languages) follow five points, the same for every tool:
 
@@ -477,8 +480,8 @@ tool's own, and a span with a label outside the tool's map fails its record, as 
   beside it. A failed record can raise precision: read it with the failed share.
 - Not labelled: special categories (health, beliefs, orientation), a town named only in a citation, a trade mark or
   a product's make or model (but for the name of a person or firm of the text inside it).
-- Not read: a value a tool moves, rewrites, re-inflects or writes again elsewhere, and a value written inside a
-  placeholder (`[PESEL_64071503489]`).
+- Not read: a value a tool moves, rewrites, re-inflects or writes again elsewhere, and a value joined to a
+  placeholder's type word by `_` (`[PESEL_64071503489]`).
 - The alignment can misread a word in rare cases: a kept word next to an unlabelled copy of it, a `keep` value written
   another way, a value that is itself type words inside a placeholder (`[UK]`), the counter of a placeholder
   written with a space (`[ADDRESS 1]`), and a label glued to a neighbouring word (`Firma 1Osoba 2`), which is not read
@@ -487,8 +490,8 @@ tool's own, and a span with a label outside the tool's map fails its record, as 
   new tool (one that rewrites, moves or inflects text, or writes a new kind of placeholder, for instance) or new
   documents may need the rules extended.
 - A product's placeholder in a form the scorer does not know (for example an unbracketed `PERSON_1`), or text a
-  product adds to every answer, is read as plain text, not as a mask. In the saved answers this changes under 0.05% of
-  any tool's verdicts.
+  product adds to every answer, is read as plain text, not as a mask. In the saved answers this affects fewer than 0.05%
+  of the verdicts for any tool.
 - Values repeated across clusters are not joined, so some intervals are a little narrow; the paired tests are
   approximate under about 100 clusters.
 

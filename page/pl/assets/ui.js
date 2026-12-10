@@ -54,6 +54,8 @@
   function bullets(lines, attrs) { return h("ul", { class: "points", ...attrs }, lines.map((line) => h("li", null, line))); }
 
   function count(n) { return n.toLocaleString(document.documentElement.lang); }
+
+  function decimal(text) { return Number(text).toLocaleString(document.documentElement.lang, { minimumFractionDigits: 1 }); }
   let uid = 0;
   function id(prefix) { uid += 1; return prefix + "-" + uid; }
 
@@ -293,6 +295,6 @@
     addEventListener("scroll", hide, { passive: true, capture: true });
   }
 
-  window.SaniUI = { h, icon, ICONS, token, ms, fill, rich, count, sentences, bullets, id, edges, status, tabs, dropdown, hint };
+  window.SaniUI = { h, icon, ICONS, token, ms, fill, rich, count, decimal, sentences, bullets, id, edges, status, tabs, dropdown, hint };
   tips();
 })();
