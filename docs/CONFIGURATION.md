@@ -51,9 +51,9 @@ Keys of each adapter (`passthrough`, `patterns` and `presidio` have none; `sourc
 
 `folder` reads the answers of a product run by hand in its own window: for each record, the file the app wrote, named
 by the map's `output_name` with `{id}` the record's id. The folder is this machine's, so it is set in
-`config.local.toml` beside `config.toml` (git ignores it), in the section's own `[tools.<section>]`, as `folder`; a
-relative path counts from the folder of `config.toml`. A section without one is unavailable, and a missing or empty
-file fails its record.
+`config.local.toml` beside `config.toml` (git ignores it), in the section's own `[tools.<section>]`, as `folder`: each
+derived section, such as `anonimizer-default`, needs its own. `~` is expanded, and a relative path counts from the
+folder of `config.toml`. A section without one is unavailable, and a missing or empty file fails its record.
 
 ## Run folders
 

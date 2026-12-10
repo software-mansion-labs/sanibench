@@ -37,7 +37,7 @@ note = "What version 1.3.9 wrote when exporting a file `<id>.txt` (trial on thre
 [setting.mode]
 value = "Etykieta"
 source = "ours"
-note = "Ours: readable labels (Osoba 1, PESEL 1). The scoring reads them as words of the text, so a label's number can match a digit of the value it replaced."
+note = "Ours: readable labels (Osoba 1, PESEL 1). The scoring reads them as placeholders (the labels of `LABELS` in wordlists.py, those the saved answers hold), unless the record holds the label in its own text."
 
 [setting.checksum_validation]
 value = false

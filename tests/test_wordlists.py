@@ -22,7 +22,7 @@ def _digest() -> str:
 
 
 def test_the_word_lists_are_the_frozen_ones():
-    assert _digest() == "d8a2ad9a0f0be75f236c95ab83b2453a09754c9027a8b4980d687950d2cf9db7"
+    assert _digest() == "f2afd85b075f3cd27494a3ca8f5fdcb148a8836f05b87a425f78b7e073101063"
 
 
 def test_every_word_of_a_class_name_and_of_the_placeholders_the_tools_write_names_a_type():

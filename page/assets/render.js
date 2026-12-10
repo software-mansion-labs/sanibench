@@ -2,7 +2,7 @@
   "use strict";
   const { h, icon, ICONS, fill, count, id, edges, status, tabs, dropdown, hint } = window.SaniUI;
 
-  function make({ data, words: W, tables: T, caption, show, onView }) {
+  function make({ data, words: W, tables: T, caption, show }) {
     const TOOL = Object.fromEntries(data.tools.map((tool) => [tool.key, tool]));
     const REFERENCE = T.listed(data, "main").filter((tool) => tool.kind === "reference");
     const TAB_NAME = Object.fromEntries(data.tabs.map((tab) => [tab.id, tab.name]));
@@ -15,7 +15,7 @@
       if (shown.indicative) attrs.class += " indicative";
       const interval = shown.pm !== null ? fill(W.interval, { low: shown.low, high: shown.high }) : null;
       if (interval) attrs["data-tip"] = interval;
-      return h("td", attrs, h("span", { class: "val" }, h("span", { class: "v" }, shown.value + "%"),
+      return h("td", attrs, h("span", { class: "val" }, h("span", { class: "v" }, shown.indicative ? h("span", { class: "approx" }, "≈") : null, shown.value + "%"),
         interval ? h("span", { class: "pm", "aria-hidden": "true" }, "± " + shown.pm) : null,
         interval ? h("span", { class: "visually-hidden" }, " (" + interval + ")") : null,
         win ? h("span", { class: "visually-hidden" }, ", " + W.best_cell) : null));
@@ -158,16 +158,17 @@
     const inGroups = () => catSort.by === "mentions" || catSort.by === "settings";
 
     const viewTabs = tabs(fill(W.for_table, { control: W.show, table: W.category_title }),
-      Object.keys(VIEWS).map((show) => [show, viewWords(show).name]), (show) => { setView(show); onView(); }, "category-table");
+      Object.keys(VIEWS).map((show) => [show, viewWords(show).name]), setView, "category-table");
     const viewLines = Object.fromEntries(Object.keys(VIEWS).map((show) => {
       const words = viewWords(show), direction = VIEWS[show].higher ? W.higher : W.lower;
       return [show, h("p", { class: "line-what" }, h("strong", null, fill(W.view_title, { name: words.name, direction })), " ", words.what)];
     }));
     const viewLine = h("div", { class: "line-slot view-line" }, Object.values(viewLines));
+    setView(catShow);
 
     function setView(show) {
       const was = catShow;
-      catShow = Object.hasOwn(VIEWS, show) ? show : T.DEFAULT_VIEW;
+      catShow = show;
       viewTabs.set(catShow);
       for (const [one, line] of Object.entries(viewLines)) line.inert = one !== catShow;
       if (catNumbers && catShow !== was) resort();
@@ -449,13 +450,13 @@
     const SLICE_WORDS = { masked: [W.slices_masked_title, W.slices_masked_what], leaks: [W.slices_leaks_title, W.slices_leaks_what] };
     const pct = (rate) => T.shown(rate) + "%";
     let sliceTool = "";
-    const toolPicker = dropdown(W.slices_tool, W.slices_tool_prefix, (key) => { setTool(key); onView(); });
+    const toolPicker = dropdown(W.slices_tool, W.slices_tool_prefix, setTool);
     const sliceMessage = h("p", { class: "note empty", hidden: true }), sliceCharts = h("div", { class: "charts" });
     const slicePanel = h("div", { class: "slices", hidden: true }, h("div", { class: "section-head" }, h("h" + W.level, { class: "block-title" }, W.slices_title),
         hint(fill(W.hint_for, { name: W.slices_title }), W.slices_lead, W.slices_title)), h("div", { class: "toolbar" }, toolPicker.node), sliceMessage, sliceCharts);
 
     function setTool(key) {
-      sliceTool = Object.hasOwn(TOOL, key) ? key : "";
+      sliceTool = key;
       if (catNumbers) renderSlices();
     }
 
@@ -539,7 +540,7 @@
       main: { slot: mainSlot, more: moreSlot, reference: referenceSlot, show: showMain },
       detail: { slot: detailSlot, show: showDetail },
       category: { toolbar, line: viewLine, slot: categorySlot, empty: emptyNode, all: allLine, status: shown, show: showCategory,
-        view: () => catShow, setView, slices: slicePanel, tool: () => sliceTool, setTool },
+        slices: slicePanel },
       models: { slot: modelsSlot, detail: modelsDetailSlot, show: showModels },
       columnsButton, fitRows, tapToSay,
     };

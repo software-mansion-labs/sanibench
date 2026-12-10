@@ -32,3 +32,10 @@ lang = "en"
 input = "Seen at [[Central Bank|organization]] today."
 answer = "Seen at [CENTRAL BANK] today."
 rules = ["masked"]
+
+[[case]]
+why = "\"Jan Kowal\" and \"Lipowej 1\" replaced by the unbracketed labels `Osoba 1` and `Adres 1`: masked, the counter \"1\" is no kept word of the street; the record's own \"Data 2\" kept is no label (tokens [4, 0, 0, 6])."
+input = "Pan [[Jan Kowal|person]] mieszka przy [[Lipowej 1|address/street]]. Data 2 maja."
+answer = "Pan Osoba 1 mieszka przy Adres 1. Data 2 maja."
+rules = ["masked", "masked"]
+tokens = [4, 0, 0, 6]

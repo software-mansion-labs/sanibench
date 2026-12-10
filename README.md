@@ -8,7 +8,9 @@ measures.**
 [Results](https://huggingface.co/spaces/software-mansion/sanibench) · [Dataset](https://huggingface.co/datasets/software-mansion/sanibench) · [Method](docs/METRICS.md) ·
 [Classes](docs/CLASSES.md) · [Tools](docs/TOOLS.md)
 
-- **842 labelled records** in CORE v1, mostly legal and official documents: 569 Polish and 273 English, in 17 sets.
+- **842 labelled records** in CORE v1, mostly legal and official documents: 569 Polish and 273 English, in 17 sets
+  and 593 clusters (records of one source document, one generator scaffold or one made-up identity count as one in
+  every interval and test).
 - **Each tool gets the plain text of a record.** Its answer is scored by what is left of every labelled value.
 - **Results under a profile**, with intervals and paired tests between tools.
 
