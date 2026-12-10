@@ -83,5 +83,6 @@ measurement, not legal advice ([docs/CONFIGURATION.md](docs/CONFIGURATION.md#--p
 
 ## Licence
 
-The code is under Apache-2.0 ([LICENSE](LICENSE)). The dataset's licences are on its
-[card](https://huggingface.co/datasets/software-mansion/sanibench).
+- Code: [Apache-2.0](LICENSE)
+- Dataset: [Software Mansion AI License](https://ai.swmansion.com/license/v1.0) for our texts, labels and the EXTRA
+  sets; every other text keeps its source's licence ([card](https://huggingface.co/datasets/software-mansion/sanibench))

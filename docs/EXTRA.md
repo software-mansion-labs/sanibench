@@ -10,7 +10,7 @@ code is in `sanibench/extra/`; there is no Extra 2.
 | Extra 3 | `inflection` | is the name put back in the right form? | Velonos only |
 | Extra 4 | `attack` | can an LLM still pick the person? | any configured tool |
 
-The EXTRA sets are made up for the benchmark and are under CC BY-NC 4.0.
+The EXTRA sets are made up for the benchmark and are under the [Software Mansion AI License](https://ai.swmansion.com/license/v1.0).
 
 ## Running
 
