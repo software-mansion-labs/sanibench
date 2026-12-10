@@ -35,11 +35,15 @@
     for (const table of SHOWN) state[table] = view;
   }
 
-  function caption(table, name) {
-    const view = state[table], preset = P.presetOf(view.profile);
+  function describe(view) {
+    const preset = P.presetOf(view.profile);
     const profile = !preset ? W.custom_option : preset === OFFICIAL ? W.official_option : preset.title;
     const records = view.profile.documents ? SET[view.profile.documents].title : new Map(LANGUAGES).get(view.lang);
-    return fill(W.caption, { table: name || title(table), profile, tier: TIER[view.tier].name, records });
+    return { profile, tier: TIER[view.tier].name, records };
+  }
+
+  function caption(table, name) {
+    return fill(W.caption, { table: name || title(table), ...describe(state[table]) });
   }
 
   function viewControls(set) {
@@ -171,7 +175,7 @@
       lead ? hint(fill(W.hint_for, { name: heading }), lead, heading) : null)] : [];
     const node = heading ? h("section", { class: "block", "aria-labelledby": table + "-title" }, head, view)
       : h("div", { class: "block" }, view);
-    return { node, view, show: (found) => { drawn[table] = state[table]; updating(table, false); render[table].show(found); } };
+    return { node, view, show: (found) => { drawn[table] = state[table]; updating(table, false); render[table].show(found); if (phone) phone.show(table, found); } };
   }
 
   function renderNotes(table) {
@@ -192,6 +196,7 @@
 
   function setView(change) {
     adopt({ ...shared(), ...change });
+    if (phone) phone.sync(describe(shared()));
     SHOWN.forEach((table) => update(table));
   }
 
@@ -257,11 +262,13 @@
   }, { rootMargin: NEAR * 100 + "% 0px" });
 
   app.replaceChildren(controls.node, ...SHOWN.map((table) => blocks[table].node), settings.dialog);
+  const phone = window.SaniPhone && window.SaniPhone.start({ data: DATA, words: W, tables: T, controls: controls.node, settings });
   numbers.start();
   controls.place();
+  if (phone) phone.sync(describe(shared()));
   for (const table of SHOWN) {
     watcher.observe(blocks[table].node);
-    render.tapToSay(blocks[table].view, (text) => statuses[table].say(text));
+    render.tapToSay(blocks[table].view, (text) => { if (!(phone && phone.say(text))) statuses[table].say(text); });
     if (numbers.loaded(state[table])) numbers.compute(table, state[table]);
     update(table, true);
   }

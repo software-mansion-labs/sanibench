@@ -1023,3 +1023,5 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 .table-box.scroll tr.lift > * { transform: translateY(var(--dy, 0)); }
 .table-box.scroll tr.slide > * { transition: transform .45s var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { .table-box.scroll { transition: none; } }
+
+.tabbar, .phone-view, .sheet-head, .sheet-foot, .scrim, .push, .p-pager, .demo-seg, .mpop-close, .groups-nav { display: none; }

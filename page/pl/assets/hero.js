@@ -51,13 +51,20 @@
       if (event.key === "ArrowRight") go(at + 1);
       if (event.key === "ArrowLeft") go(at - 1);
     });
+    let from = 0;
+    carousel.addEventListener("touchstart", (event) => { from = event.touches[0].clientX; }, { passive: true });
+    carousel.addEventListener("touchend", (event) => {
+      const moved = event.changedTouches[0].clientX - from;
+      if (matchMedia("(max-width: 47.99rem)").matches && Math.abs(moved) > 40) go(at + (moved < 0 ? 1 : -1));
+    });
     addEventListener("resize", fit);
     fit();
     show(0);
     play();
   }
   const demo = document.querySelector("[data-demo]");
-  if (!demo || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+  if (!demo) return;
+  const moving = matchMedia("(prefers-reduced-motion: no-preference)").matches;
   const counter = demo.querySelector("[data-count]");
   const bars = [...demo.querySelectorAll(".cv-bar")];
   let covered = 0;
@@ -65,6 +72,24 @@
   function show() {
     counter.textContent = counter.dataset.count.replace("{n}", covered).replace("{total}", bars.length);
   }
+
+  const choose = (view) => {
+    demo.dataset.view = view;
+    for (const button of control.children) button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  };
+  const control = document.createElement("div");
+  control.className = "demo-seg";
+  ["in", "out"].forEach((view) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.view = view;
+    button.textContent = demo.querySelector(".pane-" + view + " .pane-cap").textContent;
+    button.addEventListener("click", () => choose(view));
+    control.append(button);
+  });
+  demo.prepend(control);
+  choose("in");
+  if (!moving) return;
 
   function grown(bar) {
     const running = bar.getAnimations();

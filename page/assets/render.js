@@ -433,7 +433,10 @@
 
     function fitRows(node = categorySlot.firstElementChild) {
       if (!node || !node.classList.contains("scroll") || !node.offsetWidth) return;
-      fitColumns(node);
+      if (PHONE.matches) {
+        node.style.removeProperty("--measure-col");
+        node.style.scrollPaddingLeft = "";
+      } else fitColumns(node);
       let top = node.querySelector("thead").getBoundingClientRect().height;
       for (const row of node.querySelectorAll("tbody.pinned tr")) {
         row.style.setProperty("--pin", top + "px");
