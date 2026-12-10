@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 message: "If you use SaniBench, please cite it as below."
-title: "SaniBench: a benchmark of tools that remove personal data from text before it reaches an LLM"
+title: "SaniBench: a benchmark of tools that remove personal data before text reaches an LLM"
 version: 1.0.0
+date-released: 2026-12-10
 type: software
 license: Apache-2.0
 authors:
   - name: "The Velonos team, Software Mansion"
-# repository-code: ""
+repository-code: "https://github.com/software-mansion-labs/sanibench"
 abstract: >-
   SaniBench scores tools that sanitise Polish and English texts, mostly legal and official documents, by reading what
   is left of each labelled value in the text a tool returns. Measures: leak, persons leaked, token precision, recall
