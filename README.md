@@ -30,7 +30,7 @@ The models and Parawan have their own setup: [external_tools/README.md](external
 
 ### Data
 
-The data is not in this repository. CORE v1 is a gated dataset on Hugging Face; access is by request. Its
+The data is not in this repository. CORE v1 is a public dataset on Hugging Face. Its
 [card](https://huggingface.co/datasets/software-mansion/sanibench) describes the sets and their licences, and
 [ATTRIBUTION.md](https://huggingface.co/datasets/software-mansion/sanibench/blob/main/ATTRIBUTION.md) credits every source.
 
@@ -57,7 +57,7 @@ Scoring saved answers again under another profile, packing the evidence and read
 
 Velonos, Parawan, Presidio, bards.ai EU PII v3, NVIDIA GLiNER-PII, lexedit HerBERT and OpenAI Privacy Filter run
 from config.toml. Anonimizer and Beznazwisk were run by hand in their own app windows, with their switches set as their
-maps say. Hideo was run as shipped only, with its factory settings, through its desktop application (backend 1.0.7).
+maps say. Hideo was run as shipped only, with its factory settings, through its desktop application, in the version available on 7.12.2026.
 
 - Each tool's classes, settings and sources: [docs/TOOLS.md](docs/TOOLS.md).
 - Adding a tool: [external_tools/README.md](external_tools/README.md#adding-a-tool).
