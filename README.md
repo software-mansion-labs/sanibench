@@ -16,7 +16,7 @@ measures.**
 
 ## Getting started
 
-Needs Python 3.12 or newer.
+Needs Python 3.12 or newer; it does not install on Python 3.15 yet (a pinned dependency has no build for it).
 
 ### Install
 
