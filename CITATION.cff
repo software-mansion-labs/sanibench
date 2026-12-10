@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use SaniBench, please cite it as below."
-title: "SaniBench: a benchmark of tools that remove personal data from text before it reaches an LLM"
+title: "SaniBench: a benchmark of tools that remove personal data before text reaches an LLM"
 version: 1.0.0
 date-released: 2026-12-10
 type: software
